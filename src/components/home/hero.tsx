@@ -6,7 +6,7 @@ import styles from "./hero.module.css";
 
 export function Hero() {
   return (
-    <section className="pt-group tablet:pt-intro">
+    <section id="hero" className="pt-group tablet:pt-intro">
       <StudioStatus />
       <div className="page-grid mt-(--hero-gap) items-center gap-y-group">
         <h1 className={`col-span-full desktop:col-span-11 ${styles.title}`}>

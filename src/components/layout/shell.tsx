@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUp } from "lucide-react";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { ArrowUp, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { TextLink } from "@/components/ui/text-link";
 import { MobileMenu } from "./mobile-menu";
@@ -47,6 +48,7 @@ export function Header() {
 }
 
 export function Footer({ email }: { email: string | null }) {
+  const chat = buildWhatsAppLink({ type: "general" });
   return (
     <footer
       id="navigasi"
@@ -56,14 +58,34 @@ export function Footer({ email }: { email: string | null }) {
       <Container className="flex flex-col items-start justify-between gap-group py-intro tablet:flex-row tablet:flex-wrap">
         <Brand />
         <Navigation placement="footer" />
-        {email && (
-          <TextLink
-            className="max-w-full text-brand-on-dark [overflow-wrap:anywhere]"
-            href={`mailto:${email}`}
-          >
-            {email}
-          </TextLink>
-        )}
+        <div className="grid w-full max-w-description min-w-0 gap-label tablet:w-72">
+          {chat.href ? (
+            <>
+              <TextLink href={chat.href} className="w-fit text-brand-on-dark">
+                Konsultasi via WhatsApp <ArrowUpRight aria-hidden size={20} />
+              </TextLink>
+              <p className="text-help text-text-inverse-muted">
+                Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
+              </p>
+            </>
+          ) : (
+            <details>
+              <summary className="flex min-h-target w-fit cursor-pointer list-none items-center gap-label text-control text-brand-on-dark underline underline-offset-4 [&::-webkit-details-marker]:hidden">
+                <MessageCircle aria-hidden size={20} />
+                Pratinjau pesan
+              </summary>
+              <p className="mt-label numeric">{chat.message}</p>
+            </details>
+          )}
+          {email && (
+            <TextLink
+              className="max-w-full text-brand-on-dark [overflow-wrap:anywhere]"
+              href={`mailto:${email}`}
+            >
+              {email}
+            </TextLink>
+          )}
+        </div>
         <TextLink href="#atas">
           Kembali ke atas <ArrowUp aria-hidden size={20} />
         </TextLink>

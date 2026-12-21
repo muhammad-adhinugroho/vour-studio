@@ -1,0 +1,15 @@
+@supports (interpolate-size: allow-keywords) {
+  @media (prefers-reduced-motion: no-preference) {
+    .item::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      block-size: 0;
+      transition:
+        block-size var(--motion-faq) var(--ease-enter),
+        content-visibility var(--motion-faq) allow-discrete;
+    }
+    .item[open]::details-content {
+      block-size: auto;
+    }
+  }
+}

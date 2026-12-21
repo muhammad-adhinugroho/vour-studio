@@ -1,0 +1,10 @@
+.trigger {
+  position: fixed;
+  right: calc(env(safe-area-inset-right, 0px) + var(--spacing-safe));
+  bottom: calc(env(safe-area-inset-bottom, 0px) + var(--spacing-safe));
+  visibility: hidden;
+}
+
+.trigger[data-visible]:not(:global(body:has(dialog[open])) *) {
+  visibility: visible;
+}
