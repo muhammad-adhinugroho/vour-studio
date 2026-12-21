@@ -7,7 +7,6 @@ it("renders all five destinations but links only to available content", () => {
   const html = renderToStaticMarkup(createElement(Navigation));
   for (const label of [
     "Beranda",
-    "Tentang Kami",
     "Projects",
     "Artikel",
     "Kontak",
@@ -15,6 +14,7 @@ it("renders all five destinations but links only to available content", () => {
   ]) {
     expect(html).toContain(label);
   }
+  expect(html).toMatch(/<a [^>]*href="\/tentang-kami"[^>]*>Tentang Kami<\/a>/);
   expect(
     [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
   ).toEqual(["/", "/tentang-kami", "/#kontak", "/#kontak"]);
