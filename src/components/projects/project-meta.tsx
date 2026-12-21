@@ -1,6 +1,6 @@
 import type { Project } from "@/lib/projects";
 
-const services = {
+export const services = {
   website: "Website",
   "web-app": "Web App",
   pwa: "PWA",

@@ -1,0 +1,30 @@
+---
+title: Ruang Barber
+summary: Rancangan reservasi potong rambut dengan satu kalender untuk memilih hari dan jam kunjungan.
+cover: /images/ruang-barber.webp
+coverAlt: Pilihan tanggal dan jam untuk potong rambut selama 45 menit dengan tombol Lanjutkan.
+published: true
+publishedAt: "2026-12-21T09:00:00+07:00"
+featured: true
+featuredOrder: 3
+kind: concept
+service: website
+industry: Perawatan rambut
+features:
+  - Kalender reservasi untuk satu kursi
+  - Pilihan jam berdasarkan durasi layanan
+  - Pemeriksaan ulang jadwal sebelum konfirmasi
+stack: [Next.js, TypeScript, PostgreSQL]
+---
+
+## Skenario
+
+Kamu punya waktu satu jam untuk potong rambut saat istirahat siang. Kamu perlu tahu kapan layanan bisa dimulai dan apakah durasinya sesuai dengan waktu luangmu.
+
+## Tantangan
+
+Dalam skenario satu kursi, jeda setengah jam di antara dua reservasi tidak cukup untuk layanan selama 45 menit. Dua orang juga bisa memilih waktu yang sama sebelum salah satunya mengonfirmasi.
+
+## Pendekatan
+
+Kami menampilkan durasi layanan di samping pilihan hari. Kalender dirancang untuk menawarkan jam yang cukup panjang dan memeriksa ulang ketersediaan saat konfirmasi. Bila jam itu sudah terisi, kamu bisa memilih waktu lain pada hari yang sama.

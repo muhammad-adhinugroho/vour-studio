@@ -1,10 +1,12 @@
+import Link from "next/link";
+import type { Project } from "@/lib/projects";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { StudioStatus } from "./studio-status";
 import styles from "./hero.module.css";
 
-export function Hero() {
+export function Hero({ project }: { project: Project | undefined }) {
   return (
     <section id="hero" className="pt-group tablet:pt-intro">
       <StudioStatus />
@@ -27,22 +29,29 @@ export function Hero() {
           </Button>
         </div>
       </div>
-      <figure id="projects" tabIndex={-1} className="mt-(--showcase-gap)">
-        <div className="relative aspect-(--showcase-ratio) overflow-hidden bg-surface">
-          <Image
-            src="/images/arunika-living.webp"
-            alt="Beranda Arunika Living dengan tautan koleksi furnitur dan ilustrasi kursi santai di samping lampu lantai."
-            fill
-            sizes="(min-width: 1600px) 1440px, (min-width: 768px) 90vw, 125vw"
-            preload
-            className={`object-cover ${styles.showcase}`}
-          />
-        </div>
-        <figcaption className="mt-field flex flex-wrap items-center justify-between gap-label">
-          <span className="font-medium">Arunika Living</span>
-          <span className="metadata text-text-muted">Concept Project</span>
-        </figcaption>
-      </figure>
+      {project && (
+        <Link
+          href={`/projects/${project.slug}`}
+          className="mt-(--showcase-gap) block"
+        >
+          <figure>
+            <div className="relative aspect-(--showcase-ratio) overflow-hidden rounded-image bg-surface">
+              <Image
+                src={project.cover}
+                alt={project.coverAlt}
+                fill
+                sizes="(min-width: 1600px) 1440px, (min-width: 768px) 90vw, 125vw"
+                preload
+                className={`object-cover ${styles.showcase}`}
+              />
+            </div>
+            <figcaption className="mt-field flex flex-wrap items-center justify-between gap-label">
+              <span className="font-medium">{project.title}</span>
+              <span className="metadata text-text-muted">Concept Project</span>
+            </figcaption>
+          </figure>
+        </Link>
+      )}
     </section>
   );
 }

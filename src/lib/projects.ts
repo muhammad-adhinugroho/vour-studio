@@ -55,7 +55,7 @@ export function publishedProjects() {
     const path = join(directory, name);
     return { path, source: readFileSync(path, "utf8") };
   });
-  return selectPublishedProjects(sources);
+  return selectPublishedProjects(sources).sort(editorialOrder);
 }
 
 export function selectPublishedProjects(
@@ -82,4 +82,15 @@ export function selectPublishedProjects(
       throw new Error(`${path}: slug "${slug}" harus sama dengan nama berkas`);
   }
   return projects;
+}
+
+function editorialOrder(a: Project, b: Project) {
+  return a.featuredOrder - b.featuredOrder || a.slug.localeCompare(b.slug);
+}
+
+export function featuredProjects(projects: Project[]) {
+  return projects
+    .filter((project) => project.featured)
+    .sort(editorialOrder)
+    .slice(0, 4);
 }

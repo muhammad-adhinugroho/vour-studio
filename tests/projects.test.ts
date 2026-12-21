@@ -1,5 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
-import { selectPublishedProjects } from "../src/lib/projects";
+import { featuredProjects, selectPublishedProjects } from "../src/lib/projects";
 
 vi.mock("server-only", () => ({}));
 
@@ -60,4 +62,54 @@ it("rejects publication times without a time zone", () => {
       cutoff,
     ),
   ).toThrow(/local\.mdx:.*publishedAt/s);
+});
+
+it("limits Home to four featured projects in editorial order with slug ties", () => {
+  const projects = selectPublishedProjects(
+    ["zulu", "echo", "alpha", "charlie", "delta", "bravo"].map((slug) =>
+      project(slug, true, "2025-01-01T00:00:00Z"),
+    ),
+    cutoff,
+  );
+  projects[0].featured = false;
+  projects[1].featuredOrder = 2;
+  projects[2].featuredOrder = 3;
+  expect(featuredProjects(projects).map(({ slug }) => slug)).toEqual([
+    "bravo",
+    "charlie",
+    "delta",
+    "echo",
+  ]);
+});
+
+it("links the hero and four featured concepts to published details from Home", async () => {
+  const { default: Home } = await import("../src/app/page");
+  const html = renderToStaticMarkup(createElement(Home));
+  const hero = html.split('id="hero"')[1].split("</section>")[0];
+  expect(hero).toContain('href="/projects/arunika-living"');
+  expect(hero).toContain("Concept Project");
+  const showcase = html.split('id="projects"')[1].split("</section>")[0];
+  expect(
+    [...showcase.matchAll(/href="\/projects\/([^"]+)"/g)].map(
+      (match) => match[1],
+    ),
+  ).toEqual(["rona-coffee", "arunika-living", "ruang-barber", "forma-supply"]);
+  expect(showcase).toContain('href="/projects"');
+});
+
+it("offers all service filters and links each concept once on the Projects page", async () => {
+  const { default: Projects } = await import("../src/app/projects/page");
+  const html = renderToStaticMarkup(createElement(Projects));
+  expect(html.match(/type="radio"/g)).toHaveLength(5);
+  expect(html).toContain("Tampilkan semua proyek");
+  expect(
+    [...html.matchAll(/href="\/projects\/([^"]+)"/g)].map((match) => match[1]),
+  ).toEqual([
+    "rona-coffee",
+    "arunika-living",
+    "ruang-barber",
+    "forma-supply",
+    "nusa-goods",
+    "stockly",
+  ]);
 });

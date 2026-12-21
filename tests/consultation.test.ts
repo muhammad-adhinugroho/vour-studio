@@ -1,5 +1,6 @@
-import { expect, it } from "vitest";
+import { expect, it, vi } from "vitest";
 import { changeGoal, recommend } from "../src/lib/consultation";
+vi.mock("server-only", () => ({}));
 
 it("keeps relevant infrastructure but changes the recommendation and chat when checkout is needed", () => {
   const first = { goal: "katalog-produk", answer: "none" };

@@ -1,0 +1,13 @@
+.gallery:has(input[value="website"]:checked) li:not([data-service="website"]),
+.gallery:has(input[value="web-app"]:checked) li:not([data-service="web-app"]),
+.gallery:has(input[value="pwa"]:checked) li:not([data-service="pwa"]),
+.gallery:has(input[value="mobile"]:checked) li:not([data-service="mobile"]),
+.gallery:has(input[data-empty="true"]:checked) ul,
+.empty {
+  display: none;
+}
+
+.gallery:has(input[data-empty="true"]:checked) .empty {
+  display: block;
+  margin-top: var(--spacing-intro);
+}

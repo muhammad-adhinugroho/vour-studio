@@ -1,3 +1,6 @@
+import Link from "next/link";
+import { featuredProjects, publishedProjects } from "@/lib/projects";
+import { ProjectGrid } from "@/components/projects/project-grid";
 import { WebsiteCatalog } from "@/components/home/website-catalog";
 import { Benefits, Workflow } from "@/components/home/studio";
 import { Technologies } from "@/components/home/technologies";
@@ -13,13 +16,18 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { readSite } from "@/config/site";
 
 export default function Home() {
+  const projects = publishedProjects();
+  const featured = featuredProjects(projects);
+  const hero =
+    projects.find((project) => project.slug === "arunika-living") ??
+    featured[0];
   const { email } = readSite(process.env);
   const chat = buildWhatsAppLink({ type: "general" });
 
   return (
     <>
       <Container>
-        <Hero />
+        <Hero project={hero} />
         <Technologies items={technologies} />
         <section id="konsultasi" tabIndex={-1} className="mt-section">
           <div className="page-grid items-start gap-y-group">
@@ -85,6 +93,17 @@ export default function Home() {
         </section>
         <Benefits />
         <WebsiteCatalog />
+        <section id="projects" tabIndex={-1} className="mt-section">
+          <div className="flex flex-wrap items-center justify-between gap-field">
+            <h2>Proyek pilihan</h2>
+            <Button asChild variant="link">
+              <Link href="/projects">
+                Lihat semua Projects <ArrowUpRight aria-hidden />
+              </Link>
+            </Button>
+          </div>
+          {featured.length > 0 && <ProjectGrid projects={featured} featured />}
+        </section>
         <Workflow />
         <Faq />
       </Container>
