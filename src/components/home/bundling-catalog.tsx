@@ -11,8 +11,12 @@ import {
   defaultBundleMonths,
 } from "@/config/maintenance";
 import { websitePackages } from "@/config/pricing";
-import { estimate, formatRupiah, type EstimateInput } from "@/lib/pricing";
-import { buildWhatsAppLink, type WhatsAppContext } from "@/lib/whatsapp";
+import { formatRupiah, type EstimateInput } from "@/lib/pricing";
+import {
+  buildWhatsAppLink,
+  estimatePackage,
+  type PackageContext,
+} from "@/lib/whatsapp";
 
 const packages = {
   online: [
@@ -88,28 +92,20 @@ function Cost({
   );
 }
 
-type PackageContext = Extract<
-  WhatsAppContext,
-  { type: "online" | "bundle" | "maintenance" }
->;
-
-function calculate(context: PackageContext) {
-  if (context.type === "maintenance") {
-    const { serviceId, careId } = context;
-    return estimate({ mode: "care", serviceId, careId });
-  }
-  return context.type === "online"
-    ? estimate({ ...context.input, mode: "online" })
-    : estimate({ ...context.input, mode: "bundle" });
+function totalLabel(hosting: Hosting) {
+  if (hosting === "unknown") return "Total tanpa domain dan hosting";
+  if (hosting === "unverified")
+    return "Total tahun pertama jika hosting sesuai";
+  return "Total tahun pertama";
 }
 
 function Breakdown({
   result,
-  includesHosting,
+  hostingStatus,
   ownsDomain,
 }: {
-  result: NonNullable<ReturnType<typeof calculate>["alternative"]>;
-  includesHosting: boolean;
+  result: NonNullable<ReturnType<typeof estimatePackage>["alternative"]>;
+  hostingStatus: Hosting;
   ownsDomain: boolean;
 }) {
   const {
@@ -126,6 +122,7 @@ function Breakdown({
     total,
     notes,
   } = result;
+  const includesHosting = hostingStatus === "none";
   const hosting = annualRates.hosting[requiredHosting];
   const infrastructureLabel = includesHosting
     ? (ownsDomain ? "Hosting " : "Domain + hosting ") + requiredHosting
@@ -141,7 +138,7 @@ function Breakdown({
           <p key={note}>{note}</p>
         ))}
       <dl className="grid gap-label">
-        {<Cost label="Jasa pembuatan" amount={service.price} />}
+        <Cost label="Jasa pembuatan" amount={service.price} />
         {discount > 0 && result.serviceNet !== null && (
           <>
             <Cost label="Diskon jasa" amount={discount} />
@@ -178,7 +175,11 @@ function Breakdown({
           />
         ))}
         {total !== null && (
-          <Cost label="Total tahun pertama" amount={total} minimum={minimum} />
+          <Cost
+            label={totalLabel(hostingStatus)}
+            amount={total}
+            minimum={minimum}
+          />
         )}
       </dl>
       {(annualRenewal > 0 || care) && (
@@ -238,11 +239,12 @@ function BundleCard({
     : mode === "bundle"
       ? { type: mode, input: { ...input, careId, months } }
       : { type: mode, input };
-  const result = calculate(context);
+  const result = estimatePackage(context);
   const { care, total, alternative } = result;
   const chat = buildWhatsAppLink(context);
 
-  const period = standalone ? "Per bulan" : "Total tahun pertama";
+  const period = standalone ? "Per bulan" : totalLabel(hosting);
+  const minimumHosting = annualRates.hosting[website.hosting].kind === "from";
   return (
     <Card className="flex flex-col">
       <article className="flex flex-1 flex-col gap-glyph numeric">
@@ -259,9 +261,7 @@ function BundleCard({
               hosting === "unverified" &&
               "Hosting perlu diperiksa. "}
             {result.infrastructure > 0 &&
-              `Infrastruktur ${price(result.infrastructure, hosting === "none" && website.hosting === "dynamic")}. `}
-            {alternative &&
-              `Alternatif dengan hosting baru, ${price(alternative.total ?? alternative.infrastructure, alternative.kind === "from" || website.hosting === "dynamic")}. `}
+              `Infrastruktur ${price(result.infrastructure, hosting === "none" && minimumHosting)}. `}
             {care && `Care ${care.name}. `}
             {!standalone &&
               result.dueAtStart !== null &&
@@ -271,12 +271,19 @@ function BundleCard({
             <p className="text-package">Minta penawaran paket</p>
           ) : (
             <>
-              {result.kind === "from" && (
-                <p className="text-help text-text-muted">Mulai</p>
-              )}
+              <p className="min-h-[1lh] text-help text-text-muted">
+                {result.kind === "from" && "Mulai"}
+              </p>
               <p className="price">{formatRupiah(total)}</p>
               <p className="text-help text-text-muted">{period}</p>
             </>
+          )}
+          {alternative && (
+            <p className="text-help">
+              {alternative.total === null
+                ? `Infrastruktur dengan hosting baru · ${price(alternative.infrastructure, minimumHosting)}`
+                : `Total tahun pertama dengan hosting baru · ${price(alternative.total, alternative.kind === "from")}`}
+            </p>
           )}
           {care && !standalone && (
             <p className="text-help">
@@ -366,18 +373,23 @@ function BundleCard({
             domain dan hosting terpisah.
           </p>
         ) : (
-          <Breakdown
-            result={result}
-            includesHosting={hosting === "none"}
-            ownsDomain={ownsDomain}
-          />
-        )}
-        {alternative && (
-          <Breakdown
-            result={alternative}
-            includesHosting
-            ownsDomain={ownsDomain}
-          />
+          <details open>
+            <summary className="min-h-action cursor-pointer text-control">
+              Rincian biaya
+            </summary>
+            <Breakdown
+              result={result}
+              hostingStatus={hosting}
+              ownsDomain={ownsDomain}
+            />
+            {alternative && (
+              <Breakdown
+                result={alternative}
+                hostingStatus="none"
+                ownsDomain={ownsDomain}
+              />
+            )}
+          </details>
         )}
         {!standalone && (
           <p className="text-help">

@@ -74,14 +74,26 @@ function assets(input: OnlineInput) {
   return domain + " " + hosting;
 }
 
+export type PackageContext = Extract<
+  WhatsAppContext,
+  { type: "online" | "bundle" | "maintenance" }
+>;
+
+export function estimatePackage(context: PackageContext) {
+  if (context.type === "maintenance") {
+    const { serviceId, careId } = context;
+    return estimate({ mode: "care", serviceId, careId });
+  }
+  return context.type === "online"
+    ? estimate({ ...context.input, mode: "online" })
+    : estimate({ ...context.input, mode: "bundle" });
+}
+
 function onlineMessage(
   context: Extract<WhatsAppContext, { type: "online" | "bundle" }>,
 ) {
   const input = context.input;
-  const result =
-    context.type === "online"
-      ? estimate({ ...input, mode: "online" })
-      : estimate({ ...input, mode: "bundle" });
+  const result = estimatePackage(context);
   const minimum = result.kind === "from";
   const lines = [`Saya memilih ${result.service.name}.`, assets(input)];
   const needsHosting = input.hosting === "none";
@@ -104,7 +116,12 @@ function onlineMessage(
   }
   if (result.total === null)
     return [...lines, "Boleh saya minta penawaran paket?"];
-  const period = result.care ? "total paket" : "tahun pertama";
+  const period =
+    input.hosting === "unknown"
+      ? "tanpa domain dan hosting"
+      : result.care
+        ? "total paket"
+        : "tahun pertama";
   lines.push(`Estimasi ${period} ${price(result.total, minimum)}.`);
   if (result.dueAtStart !== null)
     lines.push(`Tagihan awal ${price(result.dueAtStart, minimum)}.`);
@@ -153,11 +170,7 @@ function messageParts(context: WhatsAppContext): string[] {
     case "bundle":
       return onlineMessage(context);
     case "maintenance": {
-      const result = estimate({
-        mode: "care",
-        serviceId: context.serviceId,
-        careId: context.careId,
-      });
+      const result = estimatePackage(context);
       if (!result.care) throw new RangeError("Pilihan Care tidak valid.");
       const system = clean(context.system) || result.service.name;
       return [
