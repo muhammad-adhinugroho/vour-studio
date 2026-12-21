@@ -22,9 +22,9 @@ export function Faq() {
           <p>
             Biayanya tergantung pada fitur dan infrastruktur yang kamu butuhkan.
             Misalnya, jasa pembuatan {service.name} seharga{" "}
-            {formatRupiah(service.price)}. Dengan domain baru dan hosting
-            {example.requiredHosting}, total tahun pertama menjadi{" "}
-            {formatRupiah(example.total)}.
+            {formatRupiah(service.price)}. Dengan domain baru dan hosting{" "}
+            {example.requiredHosting === "static" ? "statis" : "dinamis"}, total
+            tahun pertama menjadi {formatRupiah(example.total)}.
           </p>
           <p>
             Setelah itu, biaya perpanjangan domain dan hosting diperkirakan{" "}
@@ -81,8 +81,9 @@ export function Faq() {
             Ajukan pembatalan secara tertulis lewat email atau WhatsApp. DP
             tidak otomatis hangus. Kami merinci pekerjaan yang selesai dan bukti
             biaya pihak ketiga, lalu mengembalikan bagian yang belum terpenuhi.
-            Pengembalian dana yang disetujui diproses paling lambat 7 hari kerja
-            atau lebih cepat jika diwajibkan.
+            Pengembalian dana yang disetujui diproses paling lambat{" "}
+            {websiteTerms.refundWorkingDays} hari kerja atau lebih cepat jika
+            diwajibkan.
           </p>
         </FaqItem>
         <FaqItem question="Apa saja yang ditanggung garansi?">

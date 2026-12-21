@@ -64,7 +64,7 @@ export function Footer({ email }: { email: string | null }) {
               <TextLink href={chat.href} className="w-fit text-brand-on-dark">
                 Konsultasi via WhatsApp <ArrowUpRight aria-hidden size={20} />
               </TextLink>
-              <p className="text-help text-text-inverse-muted">
+              <p id="chat-hint" className="text-help text-text-inverse-muted">
                 Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
               </p>
             </>

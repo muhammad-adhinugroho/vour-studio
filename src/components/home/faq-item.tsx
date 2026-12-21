@@ -23,7 +23,7 @@ export function FaqItem({
     >
       <summary
         aria-expanded={expanded}
-        className="flex min-h-action w-full cursor-pointer list-none items-center justify-between gap-field py-glyph text-lead font-medium focus-visible:outline-offset-0 [&::-webkit-details-marker]:hidden"
+        className="flex min-h-action w-full cursor-pointer list-none items-center justify-between gap-field py-glyph text-lead font-medium [&::-webkit-details-marker]:hidden"
       >
         {question}
         <span className="shrink-0 motion-safe:transition-transform motion-safe:duration-(--motion-faq) group-open:rotate-90">

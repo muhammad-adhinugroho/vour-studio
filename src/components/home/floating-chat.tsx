@@ -18,6 +18,7 @@ export function FloatingChat({
     const button = trigger.current;
     const hero = document.getElementById("hero");
     const footer = document.getElementById("navigasi");
+    const contact = document.getElementById("kontak");
     const main = document.getElementById("utama");
     if (!button || !hero || !footer || !main) return;
 
@@ -25,10 +26,17 @@ export function FloatingChat({
     const update = () => {
       const pastHero = hero.getBoundingClientRect().bottom <= 0;
       const aboveFooter =
-        footer.getBoundingClientRect().top >= window.innerHeight;
+        footer.getBoundingClientRect().top > window.innerHeight;
+      const contactBox = contact?.matches(":target")
+        ? contact.getBoundingClientRect()
+        : null;
+      const atContact =
+        contactBox &&
+        contactBox.bottom > 0 &&
+        contactBox.top < window.innerHeight;
       button.toggleAttribute(
         "data-visible",
-        pastHero && aboveFooter && !overlap.size,
+        pastHero && aboveFooter && !atContact && !overlap.size,
       );
     };
 
@@ -60,17 +68,20 @@ export function FloatingChat({
     const edges = new IntersectionObserver(update);
     edges.observe(hero);
     edges.observe(footer);
+    if (contact) edges.observe(contact);
     const changes = new MutationObserver(observeControls);
     changes.observe(main, { childList: true, subtree: true });
     observeControls();
     main.addEventListener("focusin", observeControls);
     window.addEventListener("resize", observeControls);
+    window.addEventListener("hashchange", update);
     return () => {
       corner.disconnect();
       edges.disconnect();
       changes.disconnect();
       main.removeEventListener("focusin", observeControls);
       window.removeEventListener("resize", observeControls);
+      window.removeEventListener("hashchange", update);
     };
   }, []);
   const icon = <MessageCircle aria-hidden />;
@@ -103,11 +114,7 @@ export function FloatingChat({
           </button>
         )}
       </div>
-      {href ? (
-        <span className="sr-only" id="chat-hint">
-          Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
-        </span>
-      ) : (
+      {!href && (
         <dialog
           ref={dialog}
           aria-labelledby="chat-title"

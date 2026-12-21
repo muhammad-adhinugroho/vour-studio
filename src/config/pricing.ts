@@ -1,6 +1,7 @@
 export const pricingVersion = 4;
 
 export const websiteTerms = {
+  refundWorkingDays: 7,
   included: [
     "Template sesuai brand dan tampilan responsif",
     "Animasi dasar dan WhatsApp",
