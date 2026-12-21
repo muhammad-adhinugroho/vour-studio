@@ -9,7 +9,8 @@ import { buildWhatsAppLink } from "../src/lib/whatsapp";
 it("serves six packages with their scope and contextual chat before hydration", () => {
   const html = renderToStaticMarkup(createElement(WebsiteCatalog));
   expect(html.match(/Rekomendasi/g)).toHaveLength(1);
-  const cards = html.split("<article").slice(1);
+  const websitePanel = html.split('role="tabpanel"')[1];
+  const cards = websitePanel.split("<article").slice(1);
   expect(cards).toHaveLength(6);
   websitePackages.forEach((item, i) => {
     const card = cards[i].split("</article>")[0].replaceAll("&amp;", "&");

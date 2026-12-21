@@ -10,8 +10,14 @@ const tabs = [
   ["bundling", "Bundling & Maintenance"],
 ] as const;
 
-export function PricingTabs({ children }: { children: ReactNode }) {
-  const [active, setActive] = useState("website");
+export function PricingTabs({
+  children,
+  custom,
+}: {
+  children: ReactNode;
+  custom: ReactNode;
+}) {
+  const [active, setActive] = useState<string | null>(null);
   const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -40,7 +46,7 @@ export function PricingTabs({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Tabs.Root value={active} onValueChange={select}>
+    <Tabs.Root value={active ?? "website"} onValueChange={select}>
       <Tabs.List
         ref={list}
         aria-label="Kategori layanan"
@@ -62,11 +68,21 @@ export function PricingTabs({ children }: { children: ReactNode }) {
         <Tabs.Content key={id} value={id} className={styles.panel}>
           {id === "website" ? (
             children
+          ) : id === "custom" ? (
+            custom
           ) : (
             <p className="text-text-muted">Rincian {label} belum tersedia.</p>
           )}
         </Tabs.Content>
       ))}
+      {active === null && (
+        <details className="mt-group">
+          <summary className="min-h-action cursor-pointer text-control">
+            Website Custom &amp; Aplikasi
+          </summary>
+          {custom}
+        </details>
+      )}
     </Tabs.Root>
   );
 }

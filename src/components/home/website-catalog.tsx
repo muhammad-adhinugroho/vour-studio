@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { websitePackages, websiteTerms } from "@/config/pricing";
 import { estimate, formatRupiah } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { CustomCatalog } from "./custom-catalog";
 import { PackageDetails } from "./package-details";
 import { PricingTabs } from "./pricing-tabs";
 
@@ -160,7 +161,7 @@ export function WebsiteCatalog() {
   return (
     <section id="harga" className="mt-section">
       <h2 className="mb-intro">Layanan dan harga</h2>
-      <PricingTabs>
+      <PricingTabs custom={<CustomCatalog />}>
         <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-3">
           {websitePackages.map((item) => (
             <WebsiteCard key={item.id} item={item} />
