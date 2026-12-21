@@ -14,23 +14,21 @@ export function ArticleSection({
   if (!articles.length) return null;
   return (
     <section className="mt-section">
-      <div className="flex flex-wrap items-center justify-between gap-field">
-        <h2>{latest ? "Artikel terbaru" : "Artikel terkait"}</h2>
-        {latest && (
-          <Button asChild variant="link">
-            <Link href="/artikel">
-              Lihat semua artikel <ArrowUpRight aria-hidden />
-            </Link>
-          </Button>
-        )}
-      </div>
-      <ul className="mt-intro grid gap-x-gutter gap-y-intro desktop:grid-cols-3">
+      <h2>{latest ? "Artikel terbaru" : "Artikel terkait"}</h2>
+      <ul className="mt-intro grid gap-x-gutter gap-y-intro tablet:grid-cols-2 desktop:grid-cols-3">
         {articles.map((article) => (
           <li key={article.slug}>
             <ArticleCard article={article} heading="h3" />
           </li>
         ))}
       </ul>
+      {latest && (
+        <Button asChild variant="link" className="mt-group">
+          <Link href="/artikel">
+            Lihat semua artikel <ArrowUpRight aria-hidden />
+          </Link>
+        </Button>
+      )}
     </section>
   );
 }

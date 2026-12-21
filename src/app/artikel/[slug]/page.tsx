@@ -1,3 +1,4 @@
+import { WebsitePrice } from "@/components/articles/website-price";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { ArticleSection } from "@/components/articles/article-section";
 import Image from "next/image";
@@ -98,7 +99,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
               />
             </div>
             <div className="space-y-field [overflow-wrap:anywhere] [&_a]:text-link [&_a]:underline [&_h2]:mt-intro [&_h2]:text-feature [&_h3]:mt-group [&_h3]:text-package [&_ol]:list-decimal [&_ol]:ps-glyph [&_pre]:overflow-auto [&_ul]:list-disc [&_ul]:ps-glyph">
-              <Story />
+              <Story components={{ WebsitePrice }} />
             </div>
             <footer className="mt-group border-t border-separator pt-field">
               {share && (
