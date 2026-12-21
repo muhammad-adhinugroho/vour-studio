@@ -71,6 +71,16 @@ export function Consultation() {
               {note}
             </p>
           ))}
+          {result.excluded && (
+            <div className="mt-field text-help numeric">
+              <h4 className="font-semibold">Di luar paket</h4>
+              <ul className="mt-label list-disc space-y-label ps-5 text-text-muted">
+                {result.excluded.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="mt-group flex flex-wrap items-start gap-actions">
             <Button variant="secondary" onClick={edit}>
               <ArrowLeft aria-hidden />

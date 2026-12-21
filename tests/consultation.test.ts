@@ -115,3 +115,23 @@ it("serves the two-step entry and a contact fallback without asking for personal
   expect(section.match(/type="radio"/g)).toHaveLength(10);
   expect(section).not.toMatch(/type="(tel|email|text)"/);
 });
+
+it("separates excluded features and third-party fees from the recommendation", () => {
+  expect(recommend({ goal: "custom", answer: "pwa" }).excluded).toContain(
+    "Penulisan data saat offline, sinkronisasi dan penanganan konflik",
+  );
+  expect(recommend({ goal: "toko-online", answer: "none" }).excluded).toContain(
+    "Persetujuan akun merchant, biaya transaksi dan layanan pihak ketiga",
+  );
+});
+it("shows the later instalments once when the visitor's hosting needs verification", () => {
+  const { costs } = recommend({ goal: "toko-online", answer: "hosting" });
+  expect(
+    costs.filter(
+      ([label]) => label === "Termin kedua" || label === "Pelunasan",
+    ),
+  ).toEqual([
+    ["Termin kedua", "Rp 1.650.000"],
+    ["Pelunasan", "Rp 1.650.000"],
+  ]);
+});

@@ -342,3 +342,20 @@ export function estimate(input: EstimateInput): Result {
   }
   return scenario(domain, input.hosting === "none");
 }
+
+export function minimumCareQuote(systemId: string) {
+  if (systemId === "app") {
+    const custom = carePlans.find((plan) => plan.id === "custom");
+    if (!custom) throw new RangeError("Care aplikasi belum tersedia.");
+    return { system: "aplikasi", plan: custom };
+  }
+  const website = websitePackages.find((item) => item.id === systemId);
+  if (!website) throw new RangeError("Jenis sistem tidak dikenal.");
+  const result = estimate({
+    mode: "care",
+    serviceId: website.id,
+    careId: website.minimumCare,
+  });
+  if (!result.care) throw new RangeError("Pilihan Care tidak valid.");
+  return { system: website.name, plan: result.care };
+}

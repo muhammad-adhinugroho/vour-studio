@@ -22,7 +22,7 @@ export default function Home() {
         <div className="page-grid items-start gap-y-group">
           <div className="col-span-full desktop:col-span-5">
             <h2>Website atau aplikasi seperti apa yang kamu butuhkan?</h2>
-            <p className="mt-field max-w-description text-text-muted">
+            <p className="mt-field max-w-description text-text-muted [@media(scripting:none)]:hidden">
               Jawab dua pertanyaan untuk melihat rekomendasi dan perkiraan biaya
               tanpa mengisi data kontak.
             </p>

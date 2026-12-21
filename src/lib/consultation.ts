@@ -1,4 +1,4 @@
-import { carePlans, careTerms } from "@/config/maintenance";
+import { careTerms } from "@/config/maintenance";
 import {
   customPackages,
   customTerms,
@@ -6,7 +6,7 @@ import {
   studentTerms,
   websitePackages,
 } from "@/config/pricing";
-import { estimate, formatRupiah } from "./pricing";
+import { estimate, formatRupiah, minimumCareQuote } from "./pricing";
 import { buildWhatsAppLink } from "./whatsapp";
 
 type Choice = { id: string; label: string };
@@ -18,6 +18,7 @@ type Recommendation = {
   reason: string;
   costs: Cost[];
   notes: string[];
+  excluded?: readonly string[];
   chat: ReturnType<typeof buildWhatsAppLink>;
 };
 
@@ -191,11 +192,8 @@ export function recommend({ goal, answer }: Answers): Recommendation {
         ["Jasa pembuatan", price(item.price, true)],
         ["Pengerjaan", days(item.workingDays)],
       ],
-      notes: [
-        result.terms.quotation,
-        ...customTerms.excluded.map((text) => text + " terpisah."),
-        ...item.excluded,
-      ],
+      notes: [result.terms.quotation],
+      excluded: [...customTerms.excluded, ...item.excluded],
       chat: buildWhatsAppLink({
         type: "widget",
         goal: need[0].toLowerCase() + need.slice(1),
@@ -216,37 +214,24 @@ export function recommend({ goal, answer }: Answers): Recommendation {
         ["Bayar penuh di awal", price(result.total)],
         ["Penyediaan", days(service.workingDays)],
       ],
-      notes: [
-        studentTerms.learning,
-        "Tidak termasuk pengerjaan tugas, hosting atau desain dari nol.",
-      ],
+      notes: [studentTerms.learning],
+      excluded: studentTerms.excluded,
       chat: buildWhatsAppLink({ type: "student", serviceId: answer }),
     };
   }
   if (goal === "maintenance") {
-    const system = websitePackages.find((item) => item.id === answer);
-    const plan = carePlans.find(
-      (item) => item.id === (answer === "app" ? "custom" : system?.minimumCare),
-    );
-    if (!plan) throw new RangeError("Jenis sistem tidak dikenal.");
-    const name = "Care " + plan.name;
-    const amount = price(plan.monthly, plan.kind === "from");
+    const { system, plan } = minimumCareQuote(answer);
     return {
-      name,
-      reason: `Perawatan minimum untuk ${system?.name ?? "aplikasi"}. ${plan.included.at(-1)}.`,
-      costs: [["Bayar di awal per bulan", amount]],
+      name: "Care " + plan.name,
+      reason: `Perawatan minimum untuk ${system}. ${plan.included.at(-1)}.`,
+      costs: [
+        ["Bayar di awal per bulan", price(plan.monthly, plan.kind === "from")],
+      ],
       notes: [
         careTerms[1],
         "Website dari penyedia lain perlu diaudit terlebih dahulu.",
       ],
-      chat: buildWhatsAppLink(
-        system
-          ? { type: "maintenance", serviceId: system.id, careId: plan.id }
-          : {
-              type: "widget",
-              goal: `perawatan aplikasi dengan ${name}, ${amount.replace("Mulai", "mulai")} per bulan`,
-            },
-      ),
+      chat: buildWhatsAppLink({ type: "widget", careSystem: answer }),
     };
   }
   if (goal === "unsure") {
@@ -330,14 +315,21 @@ function recommendWebsite(goal: string, answer: string): Recommendation {
         (input.ownsDomain ? "." : " dan domain baru."),
     );
   }
+  result.laterPayments.forEach((value, index) => {
+    costs.push([
+      index === result.laterPayments.length - 1 ? "Pelunasan" : "Termin kedua",
+      price(value),
+    ]);
+  });
   costs.push(["Pengerjaan", days(website.workingDays)]);
   if (result.infrastructure || result.alternative)
     notes.push(
       "Tagihan awal mencakup DP jasa dan biaya infrastruktur baru untuk satu tahun.",
     );
-  notes.push("Perawatan rutin dan fitur tambahan belum termasuk.");
+
   return {
     name: website.name,
+    excluded: ["Perawatan rutin dan fitur tambahan", ...website.excluded],
     reason,
     costs,
     notes,

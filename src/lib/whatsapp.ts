@@ -1,5 +1,10 @@
 import { businessWhatsApp, publicOrigin } from "@/config/site";
-import { estimate, formatRupiah, type EstimateInput } from "./pricing";
+import {
+  estimate,
+  formatRupiah,
+  minimumCareQuote,
+  type EstimateInput,
+} from "./pricing";
 
 type OnlineInput = Pick<
   EstimateInput,
@@ -10,6 +15,7 @@ type Publication = { title: string; publishedSlug?: string };
 
 export type WhatsAppContext =
   | { type: "general" }
+  | { type: "widget"; careSystem: string }
   | { type: "widget"; goal?: string; input?: EstimateInput }
   | { type: "website"; serviceId: string }
   | { type: "custom"; serviceId: string; goal?: string }
@@ -137,6 +143,14 @@ function onlineMessage(
   return [...lines, "Bisa dibantu?"];
 }
 
+function careMessage(
+  plan: ReturnType<typeof minimumCareQuote>["plan"],
+  system: string,
+) {
+  return [
+    `Saya ingin konsultasi Care ${plan.name} dengan tarif ${price(plan.monthly, plan.kind === "from")} per bulan untuk ${system}.`,
+  ];
+}
 function messageParts(context: WhatsAppContext): string[] {
   switch (context.type) {
     case "general":
@@ -173,9 +187,7 @@ function messageParts(context: WhatsAppContext): string[] {
       const result = estimatePackage(context);
       if (!result.care) throw new RangeError("Pilihan Care tidak valid.");
       const system = clean(context.system) || result.service.name;
-      return [
-        `Saya ingin konsultasi Care ${result.care.name} dengan tarif ${price(result.monthlyCare, result.kind === "from")} per bulan untuk ${system}.`,
-      ];
+      return careMessage(result.care, system);
     }
     case "student": {
       const result = estimate({
@@ -191,6 +203,10 @@ function messageParts(context: WhatsAppContext): string[] {
       ];
     }
     case "widget": {
+      if ("careSystem" in context) {
+        const { system, plan } = minimumCareQuote(context.careSystem);
+        return careMessage(plan, system);
+      }
       const { input } = context;
       const lines = [sentence(context.goal, "Saya membutuhkan ")];
       if (input) {
