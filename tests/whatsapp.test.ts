@@ -188,3 +188,21 @@ it("keeps the monthly minimum for Care in a widget", () => {
   expect(message).toContain("mulai Rp 1.000.000 per bulan");
   expect(message).not.toContain("6.000.000");
 });
+
+it("shares only the public article URL without a predefined recipient", () => {
+  const context = {
+    type: "share-article",
+    title: "Kopi & teh",
+    publishedSlug: "kopi",
+  } as const;
+  const url = new URL(buildWhatsAppLink(context).href!);
+  expect(url.origin + url.pathname).toBe("https://wa.me/");
+  expect(url.searchParams.get("text")).toBe(
+    "Kopi & teh https://studio.id/artikel/kopi",
+  );
+  expect(
+    buildWhatsAppLink({ ...context, publishedSlug: "../draft" }).href,
+  ).toBeNull();
+  vi.stubEnv("NEXT_PUBLIC_SITE_URL", "http://localhost:3000");
+  expect(buildWhatsAppLink(context).href).toBeNull();
+});

@@ -6,7 +6,6 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArticleMeta } from "@/components/articles/article-meta";
 import { FloatingChat } from "@/components/home/floating-chat";
-import { publicOrigin } from "@/config/site";
 import { publishedArticles } from "@/lib/articles";
 import { renderArticle } from "@/lib/render-article";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -32,14 +31,14 @@ export async function generateMetadata(props: PageProps<"/artikel/[slug]">) {
 export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
   const article = await getArticle(props);
   const { Story, headings } = renderArticle(article.body);
-  const origin = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-  const share = origin
-    ? `https://wa.me/?text=${encodeURIComponent(article.title + " " + origin + "/artikel/" + article.slug)}`
-    : null;
+  const publication = { title: article.title, publishedSlug: article.slug };
+  const { href: share } = buildWhatsAppLink({
+    type: "share-article",
+    ...publication,
+  });
   const chat = buildWhatsAppLink({
     type: "article",
-    title: article.title,
-    publishedSlug: article.slug,
+    ...publication,
     topic:
       article.category === "Tentang vourdev"
         ? "cara kerja vourdev"
@@ -101,12 +100,17 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
             </div>
             <footer className="mt-group border-t border-separator pt-field">
               {share && (
-                <Button asChild variant="link">
-                  <a href={share}>
-                    <Share2 aria-hidden />
-                    Bagikan via WhatsApp
-                  </a>
-                </Button>
+                <div>
+                  <Button asChild variant="link">
+                    <a href={share}>
+                      <Share2 aria-hidden />
+                      Bagikan via WhatsApp
+                    </a>
+                  </Button>
+                  <p className="text-help text-text-muted">
+                    Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
+                  </p>
+                </div>
               )}
               <h2 className="mt-group mb-field text-package">
                 Ingin membahas topik ini?

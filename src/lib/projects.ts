@@ -20,10 +20,12 @@ const projectSchema = publication.extend({
 
 export type Project = z.infer<typeof projectSchema>;
 
+export function projectSources() {
+  return sourcesIn("content/projects");
+}
+
 export function publishedProjects() {
-  return selectPublishedProjects(sourcesIn("content/projects")).sort(
-    editorialOrder,
-  );
+  return selectPublishedProjects(projectSources()).sort(editorialOrder);
 }
 
 export function selectPublishedProjects(sources: Source[], cutoff?: number) {

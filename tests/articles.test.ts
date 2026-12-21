@@ -57,3 +57,18 @@ it("links each section to its rendered heading, including repeated titles", asyn
   const html = renderToStaticMarkup(createElement(Story));
   for (const { id } of headings) expect(html).toContain(`id="${id}"`);
 });
+
+it.each([
+  "[Baca](/artikel/privat?asal=artikel)",
+  "[Lihat](../projects/privat)",
+  '<a href="/artikel/privat">Baca</a>',
+])("rejects private body links in public MDX: %s", (link) => {
+  const item = article("panduan", true, "2025-01-01T00:00:00Z");
+  item.source += "\n" + link;
+  expect(() =>
+    selectPublishedArticles([
+      item,
+      article("privat", false, "2024-01-01T00:00:00Z"),
+    ]),
+  ).toThrow(/panduan.*privat/);
+});

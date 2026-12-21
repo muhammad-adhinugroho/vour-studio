@@ -13,7 +13,7 @@ type OnlineInput = Pick<
 type CareId = NonNullable<EstimateInput["careId"]>;
 type Publication = { title: string; publishedSlug?: string };
 
-export type WhatsAppContext =
+type ChatContext =
   | { type: "general" }
   | { type: "widget"; careSystem: string }
   | { type: "widget"; goal?: string; input?: EstimateInput }
@@ -36,6 +36,9 @@ export type WhatsAppContext =
       target?: string;
       approved?: boolean;
     };
+
+export type WhatsAppContext =
+  ChatContext | ({ type: "share-article" } & Publication);
 
 const general = "Saya ingin konsultasi tentang proyek saya. Bisa dibantu?";
 
@@ -151,7 +154,14 @@ function careMessage(
     `Saya ingin konsultasi Care ${plan.name} dengan tarif ${price(plan.monthly, plan.kind === "from")} per bulan untuk ${system}.`,
   ];
 }
-function messageParts(context: WhatsAppContext): string[] {
+function publicationUrl(section: "projects" | "artikel", slug?: string) {
+  const origin = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+  return origin && slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+    ? `${origin}/${section}/${slug}`
+    : null;
+}
+
+function messageParts(context: ChatContext): string[] {
   switch (context.type) {
     case "general":
       return [general];
@@ -245,12 +255,11 @@ function messageParts(context: WhatsAppContext): string[] {
       const project = context.type === "project";
       const title = clean(context.title);
       if (!title) return [general];
-      const origin = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
-      const slug = context.publishedSlug;
-      const url =
-        origin && slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
-          ? ` di ${origin}/${project ? "projects" : "artikel"}/${slug}`
-          : "";
+      const link = publicationUrl(
+        project ? "projects" : "artikel",
+        context.publishedSlug,
+      );
+      const url = link ? " di " + link : "";
       return project
         ? [
             `Saya melihat ${title} (Concept Project)${url}.`,
@@ -274,6 +283,14 @@ function messageParts(context: WhatsAppContext): string[] {
 }
 
 export function buildWhatsAppLink(context: WhatsAppContext) {
+  if (context.type === "share-article") {
+    const link = publicationUrl("artikel", context.publishedSlug);
+    if (!link) return { href: null, message: "" };
+    const message = [clean(context.title), link].filter(Boolean).join(" ");
+    const url = new URL("https://wa.me/");
+    url.searchParams.set("text", message);
+    return { href: url.href, message };
+  }
   const message = ["Halo vourdev!", ...messageParts(context)]
     .filter(Boolean)
     .join(" ");
