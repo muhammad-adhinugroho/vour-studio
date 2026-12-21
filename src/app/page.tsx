@@ -1,17 +1,12 @@
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { landingPageFee } from "@/config/pricing";
+import { estimate, formatRupiah } from "@/lib/pricing";
 import { readSite } from "@/config/site";
-
-const rupiah = new Intl.NumberFormat("id-ID", {
-  style: "currency",
-  currency: "IDR",
-  maximumFractionDigits: 0,
-});
 
 export default function Preview() {
   const { email } = readSite(process.env);
+  const landingPage = estimate({ serviceId: "landing-page", mode: "service" });
   return (
     <Container>
       <div className="page-grid gap-y-group py-section">
@@ -31,9 +26,9 @@ export default function Preview() {
       >
         <div className="@container w-full">
           <p className="metadata mb-label text-text-muted">
-            Jasa pembuatan Landing Page
+            Jasa pembuatan {landingPage.service.name}
           </p>
-          <p className="price">{rupiah.format(landingPageFee)}</p>
+          <p className="price">{formatRupiah(landingPage.total)}</p>
         </div>
         {email ? (
           <Button asChild>
