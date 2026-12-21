@@ -2,7 +2,7 @@
 export const contactHref = "/#kontak";
 export const destinations = [
   { label: "Beranda", href: "/" },
-  { label: "Tentang Kami", href: null },
+  { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "Projects", href: null },
   { label: "Artikel", href: null },
   { label: "Kontak", href: contactHref },

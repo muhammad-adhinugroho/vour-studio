@@ -17,7 +17,7 @@ it("renders all five destinations but links only to available content", () => {
   }
   expect(
     [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
-  ).toEqual(["/", "/#kontak", "/#kontak"]);
+  ).toEqual(["/", "/tentang-kami", "/#kontak", "/#kontak"]);
 });
 
 it("keeps the footer usable without a duplicate project action", () => {
