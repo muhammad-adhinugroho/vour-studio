@@ -31,3 +31,12 @@ it("serves six packages with their scope and contextual chat before hydration", 
   expect(cards[5]).toContain(formatRupiah(2200000));
   expect(cards[5].split(formatRupiah(1650000))).toHaveLength(3);
 });
+
+it("links to Student Pack once after all three catalog panels", () => {
+  const html = renderToStaticMarkup(createElement(WebsiteCatalog));
+  expect(html.match(/href="\/student-pack"/g)).toHaveLength(1);
+  expect(html.lastIndexOf('href="/student-pack"')).toBeGreaterThan(
+    html.lastIndexOf('role="tabpanel"'),
+  );
+  expect(html).toContain("Mulai " + formatRupiah(300000));
+});

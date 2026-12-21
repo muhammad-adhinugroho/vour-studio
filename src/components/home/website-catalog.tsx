@@ -1,7 +1,12 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { websitePackages, websiteTerms } from "@/config/pricing";
+import {
+  studentPackages,
+  websitePackages,
+  websiteTerms,
+} from "@/config/pricing";
 import { estimate, formatRupiah } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { CustomCatalog } from "./custom-catalog";
@@ -168,6 +173,27 @@ export function WebsiteCatalog() {
           ))}
         </div>
       </PricingTabs>
+      <aside className="inverse mt-group flex flex-col items-start gap-group rounded-card p-card tablet:flex-row tablet:items-center tablet:justify-between">
+        <div>
+          <h3>Student Pack</h3>
+          <p className="mt-label">
+            Belajar membuat aplikasi dengan template dan pendampingan.
+          </p>
+        </div>
+        <div className="flex shrink-0 flex-col gap-field desktop:flex-row desktop:items-center desktop:gap-group">
+          <p className="numeric font-semibold">
+            Mulai{" "}
+            {formatRupiah(
+              Math.min(...studentPackages.map((item) => item.price)),
+            )}
+          </p>
+          <Button asChild variant="inverse">
+            <Link href="/student-pack">
+              Lihat Student Pack <ArrowRight aria-hidden />
+            </Link>
+          </Button>
+        </div>
+      </aside>
     </section>
   );
 }
