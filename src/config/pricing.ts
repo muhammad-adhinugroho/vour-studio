@@ -1,4 +1,4 @@
-export const pricingVersion = 2;
+export const pricingVersion = 3;
 
 export const websiteTerms = {
   included: [

@@ -1,3 +1,10 @@
+import {
+  carePlans,
+  careTerms,
+  bundleDiscountPercent,
+  defaultBundleMonths,
+  promoRatesApproved,
+} from "@/config/maintenance";
 import { annualRates } from "@/config/infrastructure";
 import {
   paymentTiers,
@@ -9,13 +16,13 @@ import {
 
 export type EstimateInput = {
   serviceId: string;
-  mode: "service" | "online" | "bundle" | "care" | "student";
+  mode: "service" | "online" | "infrastructure" | "bundle" | "care" | "student";
   ownsDomain?: boolean;
   cms?: boolean;
   backend?: boolean;
   hosting?: "none" | "compatible" | "unverified" | "unknown";
-  careId?: "basic" | "business" | "pro" | "custom";
-  months?: 3 | 6 | 12;
+  careId?: (typeof carePlans)[number]["id"];
+  months?: keyof typeof bundleDiscountPercent;
 };
 
 type PaymentSchedule = {
@@ -83,19 +90,23 @@ export function developmentPayments(serviceNet: number): PaymentSchedule {
 
 function validateWebsiteInput(input: EstimateInput) {
   const { mode, ownsDomain, hosting, cms, backend, careId, months } = input;
-  if (careId !== undefined || months !== undefined) {
+  if (
+    mode !== "bundle" &&
+    mode !== "care" &&
+    (careId !== undefined || months !== undefined)
+  ) {
     throw new RangeError("Pilihan Care tidak berlaku untuk paket ini.");
   }
-  if (mode === "service") {
+  if (mode === "service" || mode === "care") {
     if (
       [ownsDomain, hosting, cms, backend].some((value) => value !== undefined)
     ) {
-      throw new RangeError("Pilihan tidak sesuai dengan mode Website Only.");
+      throw new RangeError("Pilihan tidak sesuai dengan mode ini.");
     }
     return;
   }
   if (
-    mode !== "online" ||
+    !["online", "bundle", "infrastructure"].includes(mode) ||
     !hosting ||
     !["none", "compatible", "unverified", "unknown"].includes(hosting) ||
     (hosting !== "unknown" && ownsDomain === undefined) ||
@@ -103,27 +114,65 @@ function validateWebsiteInput(input: EstimateInput) {
       (value) => value !== undefined && typeof value !== "boolean",
     )
   ) {
-    throw new RangeError("Pilihan Siap Online tidak valid.");
+    throw new RangeError("Pilihan infrastruktur tidak valid.");
   }
 }
 
-type WebsiteScenario = Extract<Estimate, { kind: "fixed" | "from" }> &
-  PaymentSchedule & {
-    service: WebsitePackage;
-    terms: typeof websiteTerms;
-    requiredHosting: WebsitePackage["hosting"];
-    dueAtStart: number;
-  };
+function selectCare(input: EstimateInput, service: WebsitePackage) {
+  if (input.mode !== "care" && input.mode !== "bundle") return;
+  const index = carePlans.findIndex((plan) => plan.id === input.careId);
+  if (index < carePlans.findIndex((plan) => plan.id === service.minimumCare)) {
+    throw new RangeError(
+      "Tingkat Care tidak valid atau di bawah minimum paket.",
+    );
+  }
+  const { months = input.mode === "bundle" ? defaultBundleMonths : 1 } = input;
+  if (
+    typeof months !== "number" ||
+    (input.months !== undefined &&
+      !Object.hasOwn(bundleDiscountPercent, input.months))
+  ) {
+    throw new RangeError("Durasi Care tidak valid.");
+  }
+  return { ...carePlans[index], months, terms: careTerms };
+}
 
-export function estimate(input: EstimateInput): WebsiteScenario & {
-  alternative?: WebsiteScenario;
-} {
+type WebsiteScenario = Estimate & {
+  service: WebsitePackage;
+  terms: typeof websiteTerms;
+  requiredHosting: WebsitePackage["hosting"];
+  care?: ReturnType<typeof selectCare>;
+};
+
+type PricedScenario = WebsiteScenario &
+  PaymentSchedule & { dueAtStart: number; total: number };
+
+export function estimate(
+  input: EstimateInput & {
+    mode: "service" | "online" | "care" | "infrastructure";
+  },
+): PricedScenario & { alternative?: PricedScenario };
+export function estimate(
+  input: EstimateInput,
+): WebsiteScenario & { alternative?: WebsiteScenario };
+export function estimate(
+  input: EstimateInput,
+): WebsiteScenario & { alternative?: WebsiteScenario } {
   validateWebsiteInput(input);
   const service = websitePackages.find(({ id }) => id === input.serviceId);
   if (!service) throw new RangeError("ID paket website tidak dikenal.");
 
-  const serviceNet = service.price;
-  const schedule = developmentPayments(serviceNet);
+  const care = selectCare(input, service);
+  const monthlyCare = care?.monthly ?? 0;
+  const prepaidCare = monthlyCare * (care?.months ?? 0);
+  const standalone = input.mode === "care" || input.mode === "infrastructure";
+  const bundle = input.mode === "bundle";
+  const percent =
+    bundle && promoRatesApproved
+      ? bundleDiscountPercent[input.months ?? defaultBundleMonths]
+      : 0;
+  const discount = Math.round((service.price * percent) / 100);
+  const serviceNet = standalone ? 0 : service.price - discount;
   const hostingClass = input.cms || input.backend ? "dynamic" : service.hosting;
 
   const scenario = (
@@ -138,25 +187,47 @@ export function estimate(input: EstimateInput): WebsiteScenario & {
         "Biaya aktual penyedia domain atau hosting perlu diverifikasi.",
       );
     }
-    return {
+    const common = {
       service,
       terms: websiteTerms,
       requiredHosting: hostingClass,
       pricingVersion,
-      kind: hosting?.kind ?? "fixed",
-      serviceNet,
-      discount: 0,
+      discount,
       infrastructure,
-      prepaidCare: 0,
-      total: serviceNet + infrastructure,
-      ...schedule,
-      dueAtStart: schedule.developmentDP + infrastructure,
       annualRenewal: infrastructure,
-      monthlyCare: 0,
+      care,
+      monthlyCare,
+      prepaidCare,
       notes,
+    };
+    if (bundle && !promoRatesApproved) {
+      notes.push("Minta penawaran paket");
+      return {
+        ...common,
+        kind: "quote",
+        serviceNet: null,
+        total: null,
+        developmentDP: null,
+        dueAtStart: null,
+        laterPayments: [],
+      };
+    }
+    const schedule = standalone
+      ? { developmentDP: 0, laterPayments: [] }
+      : developmentPayments(serviceNet);
+    const upfront = infrastructure + prepaidCare;
+    return {
+      ...common,
+      kind:
+        hosting?.kind === "from" || care?.kind === "from" ? "from" : "fixed",
+      serviceNet,
+      total: serviceNet + upfront,
+      ...schedule,
+      dueAtStart: schedule.developmentDP + upfront,
     };
   };
 
+  if (input.mode === "care") return scenario(0, false);
   if (input.mode === "service") {
     return scenario(0, false, "Domain dan hosting terpisah.");
   }
@@ -167,9 +238,13 @@ export function estimate(input: EstimateInput): WebsiteScenario & {
       ...scenario(
         0,
         false,
-        "Jasa saja. Kepemilikan infrastruktur belum pasti.",
+        "Kepemilikan infrastruktur belum pasti. Biaya domain dan hosting belum dihitung.",
       ),
-      alternative: scenario(domain, true, "Simulasi Siap Online."),
+      alternative: scenario(
+        domain,
+        true,
+        "Simulasi dengan infrastruktur yang diperlukan.",
+      ),
     };
   }
   if (input.hosting === "unverified") {
