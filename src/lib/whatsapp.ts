@@ -58,7 +58,7 @@ function price(amount: number, minimum: boolean) {
 }
 
 function assets(input: OnlineInput) {
-  if (input.hosting === "unknown")
+  if (input.hosting === "unknown" && input.ownsDomain === undefined)
     return "Saya belum tahu status infrastruktur saya.";
   const domain = input.ownsDomain
     ? "Saya sudah punya domain."
@@ -66,9 +66,11 @@ function assets(input: OnlineInput) {
   const hosting =
     input.hosting === "none"
       ? "Saya membutuhkan hosting."
-      : input.hosting === "unverified"
-        ? "Hosting saya perlu diperiksa."
-        : "Hosting saya sudah kompatibel.";
+      : input.hosting === "unknown"
+        ? "Saya belum tahu status hosting saya."
+        : input.hosting === "unverified"
+          ? "Hosting saya perlu diperiksa."
+          : "Hosting saya sudah kompatibel.";
   return domain + " " + hosting;
 }
 

@@ -2,6 +2,7 @@
 
 import * as Tabs from "@radix-ui/react-tabs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
+import { BundlingCatalog } from "./bundling-catalog";
 import styles from "./pricing-tabs.module.css";
 
 const tabs = [
@@ -41,7 +42,7 @@ export function PricingTabs({
     const url = new URL(location.href);
     url.searchParams.set("tab", value);
     url.hash = "harga";
-    history.pushState(null, "", url);
+    if (url.href !== location.href) history.pushState(null, "", url);
     setActive(value);
   }
 
@@ -64,24 +65,35 @@ export function PricingTabs({
           </Tabs.Trigger>
         ))}
       </Tabs.List>
-      {tabs.map(([id, label]) => (
-        <Tabs.Content key={id} value={id} className={styles.panel}>
-          {id === "website" ? (
-            children
-          ) : id === "custom" ? (
-            custom
-          ) : (
-            <p className="text-text-muted">Rincian {label} belum tersedia.</p>
-          )}
-        </Tabs.Content>
-      ))}
+      <Tabs.Content value="website" className={styles.panel}>
+        {children}
+      </Tabs.Content>
+      <Tabs.Content value="custom" className={styles.panel}>
+        {custom}
+      </Tabs.Content>
+      <Tabs.Content
+        value="bundling"
+        className={styles.panel}
+        forceMount
+        hidden={active !== "bundling"}
+      >
+        {active !== null && <BundlingCatalog interactive />}
+      </Tabs.Content>
       {active === null && (
-        <details className="mt-group">
-          <summary className="min-h-action cursor-pointer text-control">
-            Website Custom &amp; Aplikasi
-          </summary>
-          {custom}
-        </details>
+        <>
+          <details className="mt-group">
+            <summary className="min-h-action cursor-pointer text-control">
+              Website Custom &amp; Aplikasi
+            </summary>
+            {custom}
+          </details>
+          <details className="mt-group">
+            <summary className="min-h-action cursor-pointer text-control">
+              Bundling &amp; Maintenance
+            </summary>
+            <BundlingCatalog />
+          </details>
+        </>
       )}
     </Tabs.Root>
   );
