@@ -1,4 +1,4 @@
-export const pricingVersion = 3;
+export const pricingVersion = 4;
 
 export const websiteTerms = {
   included: [
@@ -189,4 +189,160 @@ export const paymentTiers = [
   { maxNet: 5_000_000, dpPercent: 50, milestonePercent: 0 },
   { maxNet: 15_000_000, dpPercent: 40, milestonePercent: 30 },
   { maxNet: Number.MAX_SAFE_INTEGER, dpPercent: 30, milestonePercent: 40 },
+] as const;
+
+export const quotationTerms = {
+  payment: websiteTerms.payment,
+  quotation:
+    "Ruang lingkup ditetapkan secara tertulis. Biaya infrastruktur dan DP akhir menunggu penawaran.",
+};
+
+export const customTerms = {
+  ...quotationTerms,
+  designRevisions: 2,
+  included: [
+    "Analisis dan desain sesuai paket, termasuk file Figma untuk desain yang dibuat",
+    "Source code setelah pelunasan",
+  ],
+  excluded: ["Server, domain, langganan eksternal dan maintenance"],
+};
+
+const applicationStandards = [
+  "Validasi server, otorisasi, perlindungan kredensial, HTTPS dan pembatasan laju permintaan",
+  "Penanganan error, pengujian alur utama, UAT, dokumentasi, pelatihan dan deployment sesuai kontrak",
+  "Backup mengikuti infrastruktur. Audit keamanan independen terpisah.",
+];
+
+const applicationScope = [
+  ...applicationStandards,
+  "3 modul sederhana, 2 peran pengguna, autentikasi dan otorisasi",
+  "Dashboard, CRUD, filter, paginasi dan CSV",
+  "API, database, unggah berkas sederhana dan log aktivitas penting",
+  "Dokumentasi dan satu sesi pelatihan 60 menit",
+];
+
+const pwaUpgrade = {
+  id: "pwa-upgrade",
+  name: "Upgrade PWA",
+  price: 2_000_000,
+  workingDays: [5, 10],
+  warrantyDays: 14,
+  included: [
+    "Audit kode sumber aplikasi yang sudah ada",
+    "Instalasi, ikon, cache aset, halaman cadangan saat offline dan panduan",
+  ],
+  excluded: [
+    "Backend baru, notifikasi push, desain ulang besar dan data offline khusus",
+  ],
+} as const;
+
+export const customPackages = [
+  {
+    id: "custom-website",
+    name: "Custom Website",
+    price: 3_500_000,
+    workingDays: [14, 21],
+    developmentRevisions: 2,
+    warrantyDays: 30,
+    included: [
+      "5 halaman informasi, wireframe, desain Figma dari nol dan komponen dasar",
+      "Interaksi khusus sederhana, formulir email, SEO dan analitik",
+      "Aksesibilitas dasar dan optimasi performa",
+    ],
+    excluded: ["CMS, backend dan animasi kompleks sesuai penawaran"],
+  },
+  {
+    id: "web-app",
+    name: "Web Application",
+    price: 7_500_000,
+    workingDays: [21, 35],
+    developmentRevisions: 3,
+    warrantyDays: 60,
+    included: applicationScope,
+    excluded: [],
+  },
+  {
+    id: "pwa",
+    name: "PWA",
+    price: 9_500_000,
+    workingDays: [25, 40],
+    developmentRevisions: 3,
+    warrantyDays: 60,
+    included: [
+      ...applicationScope,
+      "Desain mobile-first, manifest, service worker, instalasi dan cache aset",
+      "Halaman cadangan saat offline, akses baca untuk data tertentu dan indikator koneksi",
+      "Satu jenis notifikasi push sesuai dukungan perangkat dan izin pengguna",
+    ],
+    excluded: [
+      "Penulisan data saat offline, sinkronisasi dan penanganan konflik",
+    ],
+    upgrade: pwaUpgrade,
+  },
+  {
+    id: "mobile",
+    name: "Mobile Application · Android",
+    price: 12_000_000,
+    workingDays: [30, 45],
+    developmentRevisions: 3,
+    warrantyDays: 90,
+    included: [
+      ...applicationStandards,
+      "Flutter atau React Native, 15 layar aplikasi unik, 3 modul sederhana dan 2 peran pengguna",
+      "Autentikasi, profil, cache, tampilan cadangan, satu jenis notifikasi push dan unggah berkas",
+      "Backend, database dan dashboard web standar di luar kuota layar",
+      "Dua sesi pelatihan masing-masing 60 menit",
+      "Build, penandatanganan aplikasi, listing, tangkapan layar dasar dan pengajuan awal ke Play Store",
+    ],
+    excluded: [
+      "Akun developer Play Store atas nama klien. Klien menanggung biaya publikasi.",
+      "Peninjauan dan persetujuan Play Store di luar kendali studio.",
+    ],
+  },
+] as const;
+
+export const customServices = [...customPackages, pwaUpgrade] as const;
+
+const studentScope = [
+  "Template fullstack siap pakai, source code, README dan bantuan instalasi",
+  "Login, dashboard, pencarian, paginasi, migration dan seeder",
+] as const;
+
+export const studentTerms = {
+  stack: ["Laravel", "Blade", "MySQL"],
+  learning:
+    "Mahasiswa mengembangkan tugas sendiri. Pendampingan terbatas pada pembelajaran teknis.",
+  excluded: [
+    "Pengerjaan ujian, laporan atau tugas untuk dikumpulkan sebagai karya sendiri",
+    "Jaminan nilai, hosting dan desain dari nol",
+  ],
+  payment:
+    "Student Pack dibayar 100% di muka. Pembayaran awal menggantikan DP.",
+};
+
+export const studentPackages = [
+  {
+    id: "student-basic",
+    name: "Student Basic",
+    price: 300_000,
+    workingDays: [1, 1],
+    supportDays: 3,
+    crudExamples: 1,
+    roles: 1,
+    included: studentScope,
+  },
+  {
+    id: "student-plus",
+    name: "Student Plus",
+    price: 500_000,
+    workingDays: [1, 2],
+    supportDays: 7,
+    crudExamples: 3,
+    roles: 2,
+    included: [
+      ...studentScope,
+      "Contoh unggah berkas dan PDF",
+      "Sesi penjelasan 60 menit",
+    ],
+  },
 ] as const;

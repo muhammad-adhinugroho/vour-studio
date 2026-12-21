@@ -7,6 +7,11 @@ import {
 } from "@/config/maintenance";
 import { annualRates } from "@/config/infrastructure";
 import {
+  customServices,
+  customTerms,
+  quotationTerms,
+  studentPackages,
+  studentTerms,
   paymentTiers,
   pricingVersion,
   websitePackages,
@@ -88,7 +93,7 @@ export function developmentPayments(serviceNet: number): PaymentSchedule {
   };
 }
 
-function validateWebsiteInput(input: EstimateInput) {
+function validateInput(input: EstimateInput) {
   const { mode, ownsDomain, hosting, cms, backend, careId, months } = input;
   if (
     mode !== "bundle" &&
@@ -97,7 +102,7 @@ function validateWebsiteInput(input: EstimateInput) {
   ) {
     throw new RangeError("Pilihan Care tidak berlaku untuk paket ini.");
   }
-  if (mode === "service" || mode === "care") {
+  if (mode === "service" || mode === "care" || mode === "student") {
     if (
       [ownsDomain, hosting, cms, backend].some((value) => value !== undefined)
     ) {
@@ -147,19 +152,97 @@ type WebsiteScenario = Estimate & {
 type PricedScenario = WebsiteScenario &
   PaymentSchedule & { dueAtStart: number; total: number };
 
+const baseEstimate = {
+  pricingVersion,
+  discount: 0,
+  infrastructure: 0,
+  prepaidCare: 0,
+  annualRenewal: 0,
+  monthlyCare: 0,
+};
+
+function estimateStudent(serviceId: string) {
+  const service = studentPackages.find(({ id }) => id === serviceId);
+  if (!service) throw new RangeError("ID Student Pack tidak dikenal.");
+  return {
+    ...baseEstimate,
+    service,
+    terms: studentTerms,
+    kind: "fixed",
+    serviceNet: service.price,
+    total: service.price,
+    developmentDP: 0,
+    dueAtStart: service.price,
+    laterPayments: [],
+    notes: [studentTerms.payment],
+  } satisfies Estimate & {
+    service: typeof service;
+    terms: typeof studentTerms;
+  };
+}
+
+function estimateCustom(serviceId: string) {
+  const service = customServices.find(({ id }) => id === serviceId);
+  if (!service && serviceId !== "custom")
+    throw new RangeError("ID layanan tidak dikenal.");
+  const common = {
+    ...baseEstimate,
+    terms: quotationTerms,
+    infrastructurePending: true,
+    developmentDP: null,
+    dueAtStart: null,
+    laterPayments: [] as [],
+    notes: [quotationTerms.quotation],
+  };
+  if (!service)
+    return {
+      ...common,
+      service: { id: "custom", name: "Proyek custom" },
+      kind: "quote" as const,
+      serviceNet: null,
+      total: null,
+    };
+  return {
+    ...common,
+    service,
+    terms: service.id === "pwa-upgrade" ? quotationTerms : customTerms,
+    kind: "from" as const,
+    serviceNet: service.price,
+    total: service.price,
+  };
+}
+
+type WebsiteResult = WebsiteScenario & { alternative?: WebsiteScenario };
+type CustomResult = ReturnType<typeof estimateCustom>;
+type StudentResult = ReturnType<typeof estimateStudent>;
+type Result = WebsiteResult | CustomResult | StudentResult;
+
+export function estimate(
+  input: EstimateInput & { mode: "student" },
+): StudentResult;
 export function estimate(
   input: EstimateInput & {
-    mode: "service" | "online" | "care" | "infrastructure";
+    mode: "service";
+    serviceId: (typeof customServices)[number]["id"] | "custom";
   },
+): CustomResult;
+export function estimate(
+  input: EstimateInput &
+    (
+      | { mode: "service"; serviceId: (typeof websitePackages)[number]["id"] }
+      | { mode: "online" | "care" | "infrastructure" }
+    ),
 ): PricedScenario & { alternative?: PricedScenario };
 export function estimate(
-  input: EstimateInput,
-): WebsiteScenario & { alternative?: WebsiteScenario };
-export function estimate(
-  input: EstimateInput,
-): WebsiteScenario & { alternative?: WebsiteScenario } {
-  validateWebsiteInput(input);
+  input: EstimateInput & { mode: "bundle" },
+): WebsiteResult;
+export function estimate(input: EstimateInput): Result;
+export function estimate(input: EstimateInput): Result {
+  validateInput(input);
+  if (input.mode === "student") return estimateStudent(input.serviceId);
   const service = websitePackages.find(({ id }) => id === input.serviceId);
+  if (!service && input.mode === "service")
+    return estimateCustom(input.serviceId);
   if (!service) throw new RangeError("ID paket website tidak dikenal.");
 
   const care = selectCare(input, service);
