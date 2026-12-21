@@ -1,0 +1,30 @@
+import { expect, it } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import { createElement } from "react";
+import { Navigation } from "../src/components/layout/navigation";
+
+it("renders all five destinations but links only to available content", () => {
+  const html = renderToStaticMarkup(createElement(Navigation));
+  for (const label of [
+    "Beranda",
+    "Tentang Kami",
+    "Projects",
+    "Artikel",
+    "Kontak",
+    "Mulai proyek",
+  ]) {
+    expect(html).toContain(label);
+  }
+  expect(
+    [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
+  ).toEqual(["/", "/#kontak", "/#kontak"]);
+});
+
+it("keeps the footer usable without a duplicate project action", () => {
+  const html = renderToStaticMarkup(
+    createElement(Navigation, { placement: "footer" }),
+  );
+  expect(html).toContain('href="/"');
+  expect(html).toContain('href="/#kontak"');
+  expect(html).not.toContain("Mulai proyek");
+});

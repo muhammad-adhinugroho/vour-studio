@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { readSite } from "@/config/site";
+import { Header, Footer } from "@/components/layout/shell";
 import "./globals.css";
 
 const inter = localFont({
@@ -46,7 +47,20 @@ export default function RootLayout({
       lang="id"
       className={`${inter.variable} ${space.variable} ${plex.variable}`}
     >
-      <body>{children}</body>
+      <body
+        id="atas"
+        className="flex min-h-dvh flex-col has-[dialog:modal]:overflow-hidden"
+      >
+        <Header />
+        <main
+          id="utama"
+          tabIndex={-1}
+          className="flex-1 focus-visible:-outline-offset-4"
+        >
+          {children}
+        </main>
+        <Footer email={readSite(process.env).email} />
+      </body>
     </html>
   );
 }
