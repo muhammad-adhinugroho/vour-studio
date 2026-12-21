@@ -1,3 +1,5 @@
+import { ArticleSection } from "@/components/articles/article-section";
+import { publishedArticles } from "@/lib/articles";
 import Link from "next/link";
 import { featuredProjects, publishedProjects } from "@/lib/projects";
 import { ProjectGrid } from "@/components/projects/project-grid";
@@ -105,6 +107,7 @@ export default function Home() {
           {featured.length > 0 && <ProjectGrid projects={featured} featured />}
         </section>
         <Workflow />
+        <ArticleSection articles={publishedArticles().slice(0, 3)} latest />
         <Faq />
       </Container>
       <FinalCallToAction />

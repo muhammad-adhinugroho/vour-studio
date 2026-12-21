@@ -1,3 +1,5 @@
+import { ProjectGrid } from "@/components/projects/project-grid";
+import { ArticleSection } from "@/components/articles/article-section";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -6,7 +8,7 @@ import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArticleMeta } from "@/components/articles/article-meta";
 import { FloatingChat } from "@/components/home/floating-chat";
-import { publishedArticles } from "@/lib/articles";
+import { publishedArticles, relatedArticles } from "@/lib/articles";
 import { renderArticle } from "@/lib/render-article";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -144,6 +146,13 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
           </div>
         </div>
       </article>
+      {article.relatedProjects.length > 0 && (
+        <section className="mt-section">
+          <h2>Proyek terkait</h2>
+          <ProjectGrid projects={article.relatedProjects} featured />
+        </section>
+      )}
+      <ArticleSection articles={relatedArticles(article)} />
       <FloatingChat {...chat} />
     </Container>
   );

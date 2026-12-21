@@ -1,3 +1,5 @@
+import { ArticleSection } from "@/components/articles/article-section";
+import { articlesForProject } from "@/lib/articles";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -118,6 +120,7 @@ export default async function ProjectDetail(
           </>
         )}
       </details>
+      <ArticleSection articles={articlesForProject(project.slug)} />
       <nav
         aria-label="Navigasi proyek"
         className="mt-intro flex flex-wrap items-center justify-between gap-group border-t border-separator pt-group"

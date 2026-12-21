@@ -1,0 +1,30 @@
+---
+title: Belajar membangun aplikasi fullstack dari template
+author: vourdev
+category: Tips & Insight
+summary: Ikuti perjalanan satu data barang dari formulir ke database, lalu uji perubahan kecil pada template latihanmu.
+cover: /images/stockly.webp
+coverAlt: Tabel inventaris Stockly berisi nama barang, SKU, stok, dan satuan di bawah kolom pencarian.
+published: true
+publishedAt: "2026-12-21T16:00:00+07:00"
+featured: false
+relatedProjects: [stockly]
+---
+
+## Mulai dari satu barang
+
+Gunakan tabel inventaris pada konsep Stockly sebagai contoh latihan. Target pertamamu sederhana. Ketik nama barang dan jumlah stok di formulir, simpan, lalu pastikan barang itu masih terlihat setelah halaman dimuat ulang.
+
+Jalankan template di komputer sendiri mengikuti README. Pakai database latihan dengan data contoh. Jika template menyediakan contoh pengelolaan data lain, coba dulu fitur tambah, lihat, ubah, dan hapus sebelum mengganti apa pun.
+
+## Telusuri tombol Simpan
+
+Pada template Laravel dengan Blade dan MySQL, buka formulir Blade dan catat nama kolom serta tujuan pengirimannya. Cari rute yang menerima permintaan itu. Ikuti kode yang memeriksa isian dan menyimpan data, lalu cocokkan nama kolom dengan definisi tabel di berkas migrasi.
+
+Coba simpan lima buku catatan. Buka kembali formulir untuk mengubah jumlahnya menjadi empat. Di bagian mana aplikasi menentukan baris yang harus diperbarui? Tambahkan barang kedua agar kamu bisa memeriksa apakah jumlahnya ikut berubah.
+
+## Uji satu aturan baru
+
+Tetapkan aturan bahwa stok harus berupa bilangan bulat nol atau lebih. Coba masukkan nol, angka negatif, dan pecahan. Nol seharusnya tersimpan. Dua masukan lainnya perlu ditolak dengan petunjuk yang jelas dan jumlah sebelumnya tetap utuh.
+
+Tutup kode sumber lalu gambarkan alur permintaan tadi dengan kata-katamu sendiri. Jika ada bagian yang belum bisa kamu jelaskan, buka kembali berkas itu dan ulangi percobaan dengan data berbeda.

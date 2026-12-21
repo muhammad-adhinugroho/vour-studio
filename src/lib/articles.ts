@@ -76,19 +76,23 @@ export function selectPublishedArticles(
     ),
   });
   const articles = selectPublished(sources, schema, cutoff);
+  const visibleProjects = selectPublishedProjects(projects, cutoff).sort(
+    newestFirst,
+  );
   const paths = new Set([
     ...articles.map(({ metadata }) => "/artikel/" + metadata.slug),
-    ...selectPublishedProjects(projects, cutoff).map(
-      (project) => "/projects/" + project.slug,
-    ),
+    ...visibleProjects.map((project) => "/projects/" + project.slug),
   ]);
   return articles
     .map(({ metadata, body }) => ({
       ...metadata,
+      relatedProjects: visibleProjects.filter((project) =>
+        metadata.relatedProjects.includes(project.slug),
+      ),
       body,
       minutes: inspectBody(body, metadata.slug, paths),
     }))
-    .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
+    .sort(newestFirst);
 }
 
 export const publishedArticles = cache(() =>
@@ -98,3 +102,34 @@ export const publishedArticles = cache(() =>
     projectSources(),
   ),
 );
+
+function newestFirst(a: { publishedAt: string }, b: { publishedAt: string }) {
+  return Date.parse(b.publishedAt) - Date.parse(a.publishedAt);
+}
+
+export type Article = ReturnType<typeof publishedArticles>[number];
+
+const articlesByProject = cache(() => {
+  const index = new Map<string, Article[]>();
+  for (const article of publishedArticles()) {
+    for (const { slug } of article.relatedProjects) {
+      const entries = index.get(slug) ?? [];
+      entries.push(article);
+      index.set(slug, entries);
+    }
+  }
+  return index;
+});
+
+export function articlesForProject(slug: string) {
+  return articlesByProject().get(slug) ?? [];
+}
+
+export function relatedArticles(article: Article) {
+  const projects = new Set(article.relatedProjects.map(({ slug }) => slug));
+  return publishedArticles().filter(
+    (item) =>
+      item.slug !== article.slug &&
+      item.relatedProjects.some(({ slug }) => projects.has(slug)),
+  );
+}
