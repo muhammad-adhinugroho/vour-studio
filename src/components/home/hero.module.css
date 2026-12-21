@@ -1,0 +1,21 @@
+@keyframes rise {
+  from {
+    transform: translateY(var(--shift-enter));
+  }
+}
+
+@keyframes settle {
+  from {
+    transform: scale(var(--scale-showcase));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: rise var(--motion-hero) var(--ease-enter);
+  }
+
+  .showcase {
+    animation: settle var(--motion-showcase) var(--ease-enter);
+  }
+}
