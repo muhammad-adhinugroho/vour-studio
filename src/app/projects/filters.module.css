@@ -11,3 +11,8 @@
   display: block;
   margin-top: var(--spacing-intro);
 }
+
+.gallery label:has(input:focus-visible) {
+  outline: var(--focus-width) solid var(--ring);
+  outline-offset: var(--focus-offset);
+}

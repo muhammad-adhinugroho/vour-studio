@@ -36,7 +36,7 @@ export default function Projects() {
                 ([value, label]) => (
                   <label
                     key={value}
-                    className="relative flex min-h-action cursor-pointer items-center border-b-2 border-transparent text-control text-text-muted hover:text-link has-checked:border-action has-checked:text-link has-focus-visible:outline-2 has-focus-visible:outline-offset-4 has-focus-visible:outline-focus"
+                    className="relative flex min-h-action min-w-target cursor-pointer items-center justify-center border-b-2 border-transparent text-control text-text-muted hover:text-link has-checked:border-action has-checked:text-link"
                   >
                     <input
                       type="radio"

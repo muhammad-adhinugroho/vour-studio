@@ -82,6 +82,12 @@ it("limits Home to four featured projects in editorial order with slug ties", ()
   ]);
 });
 
+function linkedProjects(html: string) {
+  return [...html.matchAll(/href="\/projects\/([^"]+)"/g)].map(
+    (match) => match[1],
+  );
+}
+
 it("links the hero and four featured concepts to published details from Home", async () => {
   const { default: Home } = await import("../src/app/page");
   const html = renderToStaticMarkup(createElement(Home));
@@ -89,22 +95,23 @@ it("links the hero and four featured concepts to published details from Home", a
   expect(hero).toContain('href="/projects/arunika-living"');
   expect(hero).toContain("Concept Project");
   const showcase = html.split('id="projects"')[1].split("</section>")[0];
-  expect(
-    [...showcase.matchAll(/href="\/projects\/([^"]+)"/g)].map(
-      (match) => match[1],
-    ),
-  ).toEqual(["rona-coffee", "arunika-living", "ruang-barber", "forma-supply"]);
+  expect(linkedProjects(showcase)).toEqual([
+    "rona-coffee",
+    "arunika-living",
+    "ruang-barber",
+    "forma-supply",
+  ]);
   expect(showcase).toContain('href="/projects"');
 });
 
 it("offers all service filters and links each concept once on the Projects page", async () => {
   const { default: Projects } = await import("../src/app/projects/page");
   const html = renderToStaticMarkup(createElement(Projects));
-  expect(html.match(/type="radio"/g)).toHaveLength(5);
+  for (const service of ["Semua", "Website", "Web App", "PWA", "Mobile App"]) {
+    expect(html).toContain(service + "</label>");
+  }
   expect(html).toContain("Tampilkan semua proyek");
-  expect(
-    [...html.matchAll(/href="\/projects\/([^"]+)"/g)].map((match) => match[1]),
-  ).toEqual([
+  expect(linkedProjects(html)).toEqual([
     "rona-coffee",
     "arunika-living",
     "ruang-barber",
