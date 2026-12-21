@@ -30,7 +30,11 @@
     "next": "^16.5.3",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "tailwind-merge": "^3.7.3"
+    "remark-frontmatter": "^5.0.0",
+    "server-only": "^0.0.1",
+    "tailwind-merge": "^3.7.3",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.5",

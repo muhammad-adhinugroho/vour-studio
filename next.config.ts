@@ -4,6 +4,10 @@ import { readSite } from "./src/config/site";
 
 readSite(process.env);
 const config: NextConfig = {
+  // Use the same publication cutoff in all static rendering workers.
+  env: { PROJECT_BUILD_TIME: new Date().toISOString() },
   pageExtensions: ["js", "jsx", "ts", "tsx", "mdx"],
 };
-export default createMDX()(config);
+export default createMDX({
+  options: { remarkPlugins: ["remark-frontmatter"] },
+})(config);
