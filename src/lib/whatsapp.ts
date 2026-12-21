@@ -196,6 +196,24 @@ function messageParts(context: WhatsAppContext): string[] {
       if (input) {
         const result = estimate(input);
         if (input.hosting) lines.push(assets(input));
+        if (input.mode === "online" && "requiredHosting" in result) {
+          const scope =
+            input.hosting === "unknown"
+              ? "untuk jasa saja"
+              : input.hosting === "unverified"
+                ? "jika hosting sesuai"
+                : `untuk tahun pertama dengan hosting ${result.requiredHosting}`;
+          if (result.total !== null)
+            lines.push(
+              `Rekomendasinya ${result.service.name} dengan estimasi ${price(result.total, result.kind === "from")} ${scope}.`,
+            );
+          const alt = result.alternative;
+          if (alt?.total)
+            lines.push(
+              `Dengan hosting ${result.requiredHosting} baru, estimasi tahun pertama ${price(alt.total, alt.kind === "from")}.`,
+            );
+          return [...lines, "Boleh diskusi?"];
+        }
         const care = input.mode === "care" && "care" in result && result.care;
         const name = care ? "Care " + care.name : result.service.name;
         const amount = care ? result.monthlyCare : result.total;

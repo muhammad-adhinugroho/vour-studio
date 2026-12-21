@@ -1,0 +1,15 @@
+@media (scripting: none) {
+  .widget {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: enter var(--motion-panel) var(--ease-enter);
+  }
+}
+@keyframes enter {
+  from {
+    transform: translateY(var(--shift-panel));
+  }
+}
