@@ -1,0 +1,234 @@
+@import "tailwindcss" source("../");
+:root {
+  --neutral-0: #ffffff;
+  --neutral-50: #f5f5f5;
+  --neutral-200: #e5e5e5;
+  --neutral-500: #808080;
+  --neutral-650: #626262;
+  --neutral-950: #171717;
+  --blue-600: #3548ff;
+  --blue-700: #2937cb;
+  --cyan-300: #54dee5;
+  --green-600: #16834a;
+  --green-700: #126f40;
+  --red-700: #b42318;
+}
+@theme static {
+  --color-*: initial;
+  --color-canvas: var(--neutral-0);
+  --color-text-on-action: var(--neutral-0);
+  --color-text-inverse: var(--neutral-0);
+  --color-surface: var(--neutral-50);
+  --color-hover-neutral: var(--neutral-50);
+  --color-separator: var(--neutral-200);
+  --color-text-inverse-muted: var(--neutral-200);
+  --color-control-border: var(--neutral-500);
+  --color-text-muted: var(--neutral-650);
+  --color-text-hint: var(--neutral-650);
+  --color-text: var(--neutral-950);
+  --color-surface-inverse: var(--neutral-950);
+  --color-text-on-brand: var(--neutral-950);
+  --color-action: var(--blue-600);
+  --color-link: var(--blue-600);
+  --color-focus: var(--blue-600);
+  --color-action-hover: var(--blue-700);
+  --color-action-pressed: var(--blue-700);
+  --color-brand-on-dark: var(--cyan-300);
+  --color-focus-inverse: var(--cyan-300);
+  --color-availability-mark: var(--green-600);
+  --color-success-text: var(--green-700);
+  --color-error-text: var(--red-700);
+  --color-error-border: var(--red-700);
+  --text-*: initial;
+  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
+  --text-hero--line-height: 1.08;
+  --text-hero--letter-spacing: -0.02em;
+  --text-hero--font-weight: 500;
+  --text-section: clamp(2.25rem, 1.25rem + 4vw, 5rem);
+  --text-section--line-height: 1.12;
+  --text-section--letter-spacing: -0.02em;
+  --text-section--font-weight: 500;
+  --text-feature: clamp(1.75rem, 1.25rem + 2vw, 3rem);
+  --text-feature--line-height: 1.2;
+  --text-feature--letter-spacing: -0.015em;
+  --text-feature--font-weight: 600;
+  --text-package: clamp(1.375rem, 1rem + 1vw, 2rem);
+  --text-package--line-height: 1.25;
+  --text-package--letter-spacing: -0.01em;
+  --text-package--font-weight: 600;
+  --text-price: clamp(1.5rem, 1rem + 3cqi, 2.5rem);
+  --text-price--line-height: 1.2;
+  --text-price--letter-spacing: 0em;
+  --text-price--font-weight: 600;
+  --text-lead: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.5;
+  --text-lead--letter-spacing: 0em;
+  --text-lead--font-weight: 400;
+  --text-body: clamp(1rem, 0.925rem + 0.25vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-body--letter-spacing: 0em;
+  --text-body--font-weight: 400;
+  --text-control: 1rem;
+  --text-control--line-height: 1.5;
+  --text-control--letter-spacing: 0em;
+  --text-control--font-weight: 500;
+  --text-help: 0.875rem;
+  --text-help--line-height: 1.5;
+  --text-help--letter-spacing: 0em;
+  --text-help--font-weight: 400;
+  --text-meta: clamp(0.8125rem, 0.75rem + 0.15vw, 0.875rem);
+  --text-meta--line-height: 1.4;
+  --text-meta--letter-spacing: 0.01em;
+  --text-meta--font-weight: 500;
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 70rem;
+  --container-page: 90rem;
+  --container-article: 68ch;
+  --container-description: 48ch;
+  --spacing-label: 8px;
+  --spacing-field: 16px;
+  --spacing-group: 32px;
+  --spacing-intro: clamp(48px, 5vw, 64px);
+  --spacing-target: 44px;
+  --spacing-action: 48px;
+  --spacing-button: 24px;
+  --spacing-actions: 12px;
+  --spacing-glyph: 24px;
+  --spacing-card: clamp(24px, 2vw, 32px);
+  --spacing-safe: 16px;
+  --spacing-logo: clamp(24px, 2vw, 32px);
+  --spacing-strip: 48px;
+  --radius-card: 16px;
+  --radius-image: clamp(12px, 1.4vw, 20px);
+  --radius-input: 12px;
+  --radius-pill: 9999px;
+  --divider: 1px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --tab-indicator: 3px;
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-header: 300ms;
+  --motion-menu: 350ms;
+  --motion-hero: 800ms;
+  --motion-stagger: 70ms;
+  --motion-showcase: 900ms;
+  --motion-action: 200ms;
+  --motion-marquee: 32s;
+  --motion-section: 500ms;
+  --motion-project: 500ms;
+  --motion-panel: 280ms;
+  --motion-price: 350ms;
+  --motion-faq: 300ms;
+  --motion-page: 200ms;
+  --shift-enter: 12px;
+  --shift-panel: 8px;
+  --shift-arrow: 3px;
+  --scale-showcase: 1.015;
+  --scale-project: 1.025;
+  --rotate-faq: 90deg;
+}
+
+@theme inline {
+  --font-sans: var(--inter), system-ui, sans-serif;
+  --font-heading: var(--space), system-ui, sans-serif;
+  --font-mono: var(--plex), ui-monospace, monospace;
+  --spacing-section: var(--section-gap);
+  --spacing-gutter: var(--gutter);
+  --spacing-margin: var(--margin);
+  --spacing-header: var(--header);
+  --spacing-floating: var(--floating);
+}
+
+@layer base {
+  :root {
+    --columns: 4;
+    --margin: clamp(20px, 5vw, 24px);
+    --gutter: 16px;
+    --section-gap: clamp(72px, 14vw, 96px);
+    --header: 64px;
+    --floating: 48px;
+    --hero-gap: 20px;
+    --showcase-gap: 32px;
+    --showcase-ratio: 4/3;
+    --ring: var(--color-focus);
+  }
+  @media (width >= 48rem) {
+    :root {
+      --columns: 8;
+      --margin: 5vw;
+      --gutter: 24px;
+      --section-gap: 96px;
+      --header: 80px;
+      --floating: 56px;
+      --hero-gap: 32px;
+      --showcase-gap: 64px;
+      --showcase-ratio: 16/9;
+    }
+  }
+  @media (width >= 70rem) {
+    :root {
+      --columns: 12;
+      --gutter: clamp(24px, 2vw, 32px);
+      --section-gap: clamp(120px, 10vw, 160px);
+    }
+  }
+  html {
+    scroll-padding-block-start: calc(var(--header) + var(--spacing-field));
+  }
+  body {
+    @apply bg-canvas text-text font-sans text-body;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading text-balance;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    @apply text-hero;
+  }
+  h2 {
+    @apply text-section;
+  }
+  h3 {
+    @apply text-feature;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  svg {
+    flex-shrink: 0;
+  }
+  :focus-visible {
+    outline: var(--focus-width) solid var(--ring);
+    outline-offset: var(--focus-offset);
+  }
+}
+@utility inverse {
+  --ring: var(--color-focus-inverse);
+  @apply bg-surface-inverse text-text-inverse;
+}
+@utility page-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  column-gap: var(--gutter);
+  & > * {
+    min-inline-size: 0;
+  }
+}
+@utility numeric {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+@utility metadata {
+  @apply font-mono text-meta numeric;
+}
+@utility price {
+  @apply text-price numeric whitespace-nowrap;
+}
+@utility action-transition {
+  @media (prefers-reduced-motion: no-preference) {
+    transition-property: background-color, color, border-color;
+    transition-duration: var(--motion-action);
+  }
+}
