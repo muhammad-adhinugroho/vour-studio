@@ -4,6 +4,6 @@ export const destinations = [
   { label: "Beranda", href: "/" },
   { label: "Tentang Kami", href: "/tentang-kami" },
   { label: "Projects", href: "/projects" },
-  { label: "Artikel", href: null },
+  { label: "Artikel", href: "/artikel" },
   { label: "Kontak", href: contactHref },
 ];

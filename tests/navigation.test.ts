@@ -12,7 +12,14 @@ it("renders all five destinations but links only to available content", () => {
   expect(html).toMatch(/<a [^>]*href="\/projects"[^>]*>Projects<\/a>/);
   expect(
     [...html.matchAll(/href="([^"]*)"/g)].map((match) => match[1]),
-  ).toEqual(["/", "/tentang-kami", "/projects", "/#kontak", "/#kontak"]);
+  ).toEqual([
+    "/",
+    "/tentang-kami",
+    "/projects",
+    "/artikel",
+    "/#kontak",
+    "/#kontak",
+  ]);
 });
 
 it("keeps the footer usable without a duplicate project action", () => {
