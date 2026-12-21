@@ -33,7 +33,7 @@ export default function Projects() {
           {projects.map((project, index) => (
             <li key={project.slug}>
               <Link className="group block" href={`/projects/${project.slug}`}>
-                <div className="relative mb-field aspect-4/3 overflow-hidden bg-surface">
+                <div className="relative mb-field aspect-4/3 overflow-hidden rounded-image bg-surface">
                   <Image
                     src={project.cover}
                     alt={project.coverAlt}

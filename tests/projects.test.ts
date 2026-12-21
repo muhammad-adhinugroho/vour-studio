@@ -1,19 +1,30 @@
-import { readFileSync } from "node:fs";
 import { expect, it, vi } from "vitest";
 import { selectPublishedProjects } from "../src/lib/projects";
 
 vi.mock("server-only", () => ({}));
 
-const example = readFileSync("content/projects/arunika-living.mdx", "utf8");
 const cutoff = Date.parse("2026-01-01T00:00:00Z");
 
 function project(slug: string, published: boolean, at: string) {
   return {
     path: slug + ".mdx",
-    source: example
-      .replace(/^slug:.*/m, "slug: " + slug)
-      .replace(/^published:.*/m, "published: " + published)
-      .replace(/^publishedAt:.*/m, "publishedAt: " + at),
+    source: `---
+slug: ${slug}
+title: Contoh interior
+summary: Profil studio interior
+cover: /images/arunika-living.webp
+coverAlt: Ilustrasi kursi dan lampu
+published: ${published}
+publishedAt: "${at}"
+featured: true
+featuredOrder: 1
+kind: concept
+service: website
+industry: Interior
+features: [Galeri]
+stack: [Next.js]
+---
+`,
   };
 }
 
@@ -30,16 +41,16 @@ it("publishes only approved concepts at or before the build instant", () => {
 });
 
 it("reports both sources of a duplicate slug even for a draft", () => {
-  const draft = project("arunika-living", false, "2025-01-01T00:00:00Z");
+  const draft = project("interior", false, "2025-01-01T00:00:00Z");
   expect(() =>
     selectPublishedProjects(
       [
-        { path: "arunika-living.mdx", source: example },
+        project("interior", true, "2025-01-01T00:00:00Z"),
         { ...draft, path: "copy.mdx" },
       ],
       cutoff,
     ),
-  ).toThrow(/Slug duplikat "arunika-living".*arunika-living\.mdx.*copy\.mdx/);
+  ).toThrow(/Slug duplikat "interior".*interior\.mdx.*copy\.mdx/);
 });
 
 it("rejects publication times without a time zone", () => {

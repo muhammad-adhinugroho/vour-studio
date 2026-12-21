@@ -46,7 +46,7 @@ export default async function ProjectDetail(
           <p className="mt-group max-w-description text-lead text-text-muted">
             {project.summary}
           </p>
-          <div className="relative mt-(--showcase-gap) aspect-(--showcase-ratio) overflow-hidden bg-surface">
+          <div className="relative mt-(--showcase-gap) aspect-(--showcase-ratio) overflow-hidden rounded-image bg-surface">
             <Image
               src={project.cover}
               alt={project.coverAlt}
@@ -58,7 +58,7 @@ export default async function ProjectDetail(
           </div>
         </header>
         <div className="page-grid mt-section gap-y-intro">
-          <div className="col-span-full desktop:col-span-7 [&_h2:not(:first-child)]:mt-intro [&_p]:mt-field [&_p]:max-w-description [&_p]:text-text-muted">
+          <div className="col-span-full desktop:col-span-7 [&_h2:not(:first-child)]:mt-intro [&_p]:mt-field [&_p]:max-w-article [&_p]:text-text-muted">
             <Story />
           </div>
           <div className="col-span-full space-y-intro desktop:col-span-4 desktop:col-start-9">
