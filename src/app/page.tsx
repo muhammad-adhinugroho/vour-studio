@@ -1,3 +1,6 @@
+import { Benefits, Workflow } from "@/components/home/studio";
+import { Technologies } from "@/components/home/technologies";
+import { technologies } from "@/config/technologies";
 import { Hero } from "@/components/home/hero";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -13,6 +16,7 @@ export default function Home() {
   return (
     <Container>
       <Hero />
+      <Technologies items={technologies} />
       <section id="konsultasi" tabIndex={-1} className="mt-section">
         <h2 className="mb-group">Konsultasi proyek</h2>
         <div
@@ -60,6 +64,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+      <Benefits />
+      <Workflow />
     </Container>
   );
 }
