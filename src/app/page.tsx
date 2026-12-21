@@ -2,10 +2,12 @@ import { ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { estimate, formatRupiah } from "@/lib/pricing";
+import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { readSite } from "@/config/site";
 
 export default function Preview() {
   const { email } = readSite(process.env);
+  const chat = buildWhatsAppLink({ type: "general" });
   const landingPage = estimate({ serviceId: "landing-page", mode: "service" });
   return (
     <Container>
@@ -30,26 +32,38 @@ export default function Preview() {
           </p>
           <p className="price">{formatRupiah(landingPage.total)}</p>
         </div>
-        {email ? (
-          <Button asChild>
-            <a className="tablet:justify-self-end" href={`mailto:${email}`}>
-              Kirim email <ArrowUpRight aria-hidden="true" />
+        <div className="w-full max-w-description tablet:justify-self-end">
+          {chat.href ? (
+            <>
+              <Button asChild>
+                <a href={chat.href}>
+                  Konsultasi via WhatsApp <ArrowUpRight aria-hidden="true" />
+                </a>
+              </Button>
+              <p className="mt-field">
+                Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
+              </p>
+            </>
+          ) : (
+            <details className="group">
+              <Button asChild>
+                <summary className="list-none tablet:ms-auto w-fit flex! [&::-webkit-details-marker]:hidden">
+                  Pratinjau pesan{" "}
+                  <Plus aria-hidden="true" className="group-open:rotate-45" />
+                </summary>
+              </Button>
+              <p className="mt-field">{chat.message}</p>
+            </details>
+          )}
+          {email && (
+            <a
+              className="mt-field block w-fit underline"
+              href={`mailto:${email}`}
+            >
+              Kirim email
             </a>
-          </Button>
-        ) : (
-          <details className="group w-full max-w-description tablet:justify-self-end">
-            <Button asChild>
-              <summary className="list-none tablet:ms-auto w-fit flex! [&::-webkit-details-marker]:hidden">
-                Pratinjau pesan{" "}
-                <Plus aria-hidden="true" className="group-open:rotate-45" />
-              </summary>
-            </Button>
-            <p className="mt-field">
-              Halo vourdev! Saya ingin konsultasi tentang proyek saya. Bisa
-              dibantu?
-            </p>
-          </details>
-        )}
+          )}
+        </div>
       </div>
     </Container>
   );

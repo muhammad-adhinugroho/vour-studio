@@ -1,0 +1,237 @@
+import { businessWhatsApp, publicOrigin } from "@/config/site";
+import { estimate, formatRupiah, type EstimateInput } from "./pricing";
+
+type OnlineInput = Pick<
+  EstimateInput,
+  "serviceId" | "ownsDomain" | "hosting" | "cms" | "backend"
+>;
+type CareId = NonNullable<EstimateInput["careId"]>;
+type Publication = { title: string; publishedSlug?: string };
+
+export type WhatsAppContext =
+  | { type: "general" }
+  | { type: "widget"; goal?: string; input?: EstimateInput }
+  | { type: "website"; serviceId: string }
+  | { type: "custom"; serviceId: string; goal?: string }
+  | { type: "online"; input: OnlineInput }
+  | {
+      type: "bundle";
+      input: OnlineInput & { careId: CareId; months?: EstimateInput["months"] };
+    }
+  | { type: "maintenance"; serviceId: string; careId: CareId; system?: string }
+  | { type: "student"; serviceId: string; template?: string }
+  | ({ type: "project" } & Publication)
+  | ({ type: "article"; topic?: string } & Publication)
+  | {
+      type: "brief";
+      service?: string;
+      summary?: string;
+      budget?: string;
+      target?: string;
+      approved?: boolean;
+    };
+
+const general = "Saya ingin konsultasi tentang proyek saya. Bisa dibantu?";
+
+// Drop whole lines containing contact details or links, including in pasted briefs.
+function clean(value = "") {
+  return value
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(
+      (line) =>
+        line &&
+        !/[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|\s)\/\S|(?:\d[ ().-]*){8}/i.test(
+          line.replace(/\bRp\s*\d+(?:\.\d{3})*\b/gi, ""),
+        ),
+    )
+    .join("\n");
+}
+
+function sentence(value?: string, prefix = "") {
+  const text = clean(value);
+  return text ? prefix + text + (/[.!?]$/.test(text) ? "" : ".") : "";
+}
+
+function price(amount: number, minimum: boolean) {
+  return (minimum ? "mulai " : "") + formatRupiah(amount);
+}
+
+function assets(input: OnlineInput) {
+  if (input.hosting === "unknown")
+    return "Saya belum tahu status infrastruktur saya.";
+  const domain = input.ownsDomain
+    ? "Saya sudah punya domain."
+    : "Saya membutuhkan domain.";
+  const hosting =
+    input.hosting === "none"
+      ? "Saya membutuhkan hosting."
+      : input.hosting === "unverified"
+        ? "Hosting saya perlu diperiksa."
+        : "Hosting saya sudah kompatibel.";
+  return domain + " " + hosting;
+}
+
+function onlineMessage(
+  context: Extract<WhatsAppContext, { type: "online" | "bundle" }>,
+) {
+  const input = context.input;
+  const result =
+    context.type === "online"
+      ? estimate({ ...input, mode: "online" })
+      : estimate({ ...input, mode: "bundle" });
+  const minimum = result.kind === "from";
+  const lines = [`Saya memilih ${result.service.name}.`, assets(input)];
+  const needsHosting = input.hosting === "none";
+  const dynamic = needsHosting && result.requiredHosting === "dynamic";
+  if (result.infrastructure) {
+    const items = [
+      !input.ownsDomain && "domain",
+      needsHosting && "hosting " + result.requiredHosting,
+    ]
+      .filter(Boolean)
+      .join(" dan ");
+    lines.push(`Biaya ${items} ${price(result.infrastructure, dynamic)}.`);
+  }
+  if (result.care) {
+    const care = result.care;
+    lines.push(
+      `Harga jasa awal ${formatRupiah(result.service.price)}${result.discount ? " dengan diskon " + formatRupiah(result.discount) : ""}.`,
+      `Saya memilih Care ${care.name} selama ${care.months} bulan seharga ${price(result.prepaidCare, care.kind === "from")}.`,
+    );
+  }
+  if (result.total === null)
+    return [...lines, "Boleh saya minta penawaran paket?"];
+  const period = result.care ? "total paket" : "tahun pertama";
+  lines.push(`Estimasi ${period} ${price(result.total, minimum)}.`);
+  if (result.dueAtStart !== null)
+    lines.push(`Tagihan awal ${price(result.dueAtStart, minimum)}.`);
+  if (result.annualRenewal)
+    lines.push(
+      `Perpanjangan infrastruktur ${price(result.annualRenewal, dynamic)} per tahun.`,
+    );
+  const alt = result.alternative;
+  if (alt?.total)
+    lines.push(
+      `Jika perlu menambah infrastruktur, estimasi total ${price(alt.total, alt.kind === "from")}.`,
+    );
+  return [...lines, "Bisa dibantu?"];
+}
+
+function messageParts(context: WhatsAppContext): string[] {
+  switch (context.type) {
+    case "general":
+      return [general];
+    case "website": {
+      const result = estimate({
+        mode: "service",
+        serviceId: context.serviceId,
+      });
+      if (!("requiredHosting" in result))
+        throw new RangeError("Paket website tidak valid.");
+      return [
+        `Saya tertarik paket ${result.service.name} seharga ${formatRupiah(result.service.price)}.`,
+        "Domain dan hosting terpisah.",
+        "Bagaimana proses pemesanannya?",
+      ];
+    }
+    case "custom": {
+      const result = estimate({
+        mode: "service",
+        serviceId: context.serviceId,
+      });
+      if (!("infrastructurePending" in result))
+        throw new RangeError("Layanan custom tidak valid.");
+      return [
+        `Saya ingin membahas ${result.service.name}${result.total === null ? "" : ", " + price(result.total, true)}.`,
+        sentence(context.goal, "Kebutuhan utama saya "),
+      ];
+    }
+    case "online":
+    case "bundle":
+      return onlineMessage(context);
+    case "maintenance": {
+      const result = estimate({
+        mode: "care",
+        serviceId: context.serviceId,
+        careId: context.careId,
+      });
+      if (!result.care) throw new RangeError("Pilihan Care tidak valid.");
+      const system = clean(context.system) || result.service.name;
+      return [
+        `Saya ingin konsultasi Care ${result.care.name} dengan tarif ${price(result.monthlyCare, result.kind === "from")} per bulan untuk ${system}.`,
+      ];
+    }
+    case "student": {
+      const result = estimate({
+        mode: "student",
+        serviceId: context.serviceId,
+      });
+      const template = clean(context.template);
+      return [
+        `Saya tertarik ${result.service.name} seharga ${formatRupiah(result.total)}.`,
+        template
+          ? `Saya ingin membahas template ${template} dan pendampingannya.`
+          : "Apa saja pilihan template yang tersedia?",
+      ];
+    }
+    case "widget": {
+      const { input } = context;
+      const lines = [sentence(context.goal, "Saya membutuhkan ")];
+      if (input) {
+        const result = estimate(input);
+        if (input.hosting) lines.push(assets(input));
+        const care = input.mode === "care" && "care" in result && result.care;
+        const name = care ? "Care " + care.name : result.service.name;
+        const amount = care ? result.monthlyCare : result.total;
+        lines.push(
+          `Rekomendasinya ${name}${amount === null ? "" : " dengan estimasi " + price(amount, result.kind === "from") + (care ? " per bulan" : "")}.`,
+          ...result.notes.map((note) => sentence(note)),
+        );
+      }
+      return [...lines, "Boleh diskusi?"];
+    }
+    case "project":
+    case "article": {
+      const project = context.type === "project";
+      const title = clean(context.title);
+      if (!title) return [general];
+      const origin = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
+      const slug = context.publishedSlug;
+      const url =
+        origin && slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
+          ? ` di ${origin}/${project ? "projects" : "artikel"}/${slug}`
+          : "";
+      return project
+        ? [
+            `Saya melihat ${title} (Concept Project)${url}.`,
+            "Saya ingin membahas kebutuhan serupa.",
+          ]
+        : [
+            `Saya membaca ${title}${url}.`,
+            sentence(context.topic, "Saya ingin konsultasi tentang ") ||
+              "Saya ingin berkonsultasi.",
+          ];
+    }
+    case "brief":
+      return [
+        sentence(context.service, "Saya ingin membahas "),
+        sentence(context.summary),
+        sentence(context.budget, "Anggaran saya "),
+        sentence(context.target, "Target saya "),
+        "Bisa dibantu?",
+      ];
+  }
+}
+
+export function buildWhatsAppLink(context: WhatsAppContext) {
+  const message = ["Halo vourdev!", ...messageParts(context)]
+    .filter(Boolean)
+    .join(" ");
+  const number = businessWhatsApp(process.env.NEXT_PUBLIC_WHATSAPP);
+  if (!number || (context.type === "brief" && context.approved !== true))
+    return { message, href: null };
+  const url = new URL("https://wa.me/" + number);
+  url.searchParams.set("text", message);
+  return { message, href: url.href };
+}
