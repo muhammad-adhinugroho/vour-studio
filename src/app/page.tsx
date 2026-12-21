@@ -1,3 +1,4 @@
+import { WebsiteCatalog } from "@/components/home/website-catalog";
 import { Benefits, Workflow } from "@/components/home/studio";
 import { Technologies } from "@/components/home/technologies";
 import { technologies } from "@/config/technologies";
@@ -65,6 +66,7 @@ export default function Home() {
         </div>
       </section>
       <Benefits />
+      <WebsiteCatalog />
       <Workflow />
     </Container>
   );
