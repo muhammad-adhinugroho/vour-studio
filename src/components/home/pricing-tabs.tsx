@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import * as Tabs from "@radix-ui/react-tabs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
@@ -39,10 +40,15 @@ export function PricingTabs({
   }, [active]);
 
   function select(value: string) {
+    const category = tabs.find(([id]) => id === value)?.[0];
     const url = new URL(location.href);
     url.searchParams.set("tab", value);
     url.hash = "harga";
-    if (url.href !== location.href) history.pushState(null, "", url);
+    if (url.href !== location.href) {
+      history.pushState(null, "", url);
+      if (category && value !== active)
+        track("change_pricing_tab", { category });
+    }
     setActive(value);
   }
 

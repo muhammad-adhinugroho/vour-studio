@@ -1,3 +1,5 @@
+import { analyticsEnabled } from "@/lib/ga";
+import { Analytics } from "@/components/analytics";
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { readSite } from "@/config/site";
@@ -42,6 +44,7 @@ export default function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  const analytics = analyticsEnabled();
   return (
     <html
       lang="id"
@@ -49,8 +52,10 @@ export default function RootLayout({
     >
       <body
         id="atas"
+        data-analytics={analytics || undefined}
         className="flex min-h-dvh flex-col has-[dialog:modal]:overflow-hidden"
       >
+        {analytics && <Analytics />}
         <Header />
         <main
           id="utama"

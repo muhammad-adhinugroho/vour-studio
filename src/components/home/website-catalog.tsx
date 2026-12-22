@@ -95,7 +95,11 @@ function WebsiteCard({ item }: { item: Package }) {
   const action = <PackageChat item={item} />;
   return (
     <Card className="@container-normal row-span-2 grid grid-rows-subgrid gap-y-0">
-      <article className="row-span-2 grid grid-rows-subgrid gap-y-0 numeric">
+      <article
+        data-package={item.id}
+        data-price={total}
+        className="row-span-2 grid grid-rows-subgrid gap-y-0 numeric"
+      >
         <div>
           <div className="flex flex-wrap items-center justify-between gap-label">
             <h3 className="text-package">{item.name}</h3>

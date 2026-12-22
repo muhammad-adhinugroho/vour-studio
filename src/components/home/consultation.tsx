@@ -1,4 +1,5 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import {
   ArrowLeft,
@@ -20,6 +21,7 @@ export function Consultation() {
   const current = step === 1 ? answers.goal : answers.answer;
   const result = step === 3 ? recommend(answers) : null;
   const panel = useRef<HTMLDivElement>(null);
+  const started = useRef(false);
   const previous = useRef(step);
   function edit() {
     setInvalid(false);
@@ -32,7 +34,7 @@ export function Consultation() {
     }
   }, [step]);
   return (
-    <div className={styles.widget} ref={panel}>
+    <div className={styles.widget} ref={panel} data-consultation="">
       <p className="metadata mb-field text-text-muted">
         {result ? "Rekomendasi kami" : `Langkah ${step} dari 2`}
       </p>
@@ -122,6 +124,7 @@ export function Consultation() {
               event.currentTarget.querySelector("input")?.focus();
               return;
             }
+            if (step === 2) track("complete_consultation");
             setStep(step + 1);
           }}
         >
@@ -160,6 +163,10 @@ export function Consultation() {
                       required
                       className="sr-only"
                       onChange={() => {
+                        if (!started.current) {
+                          started.current = true;
+                          track("start_consultation");
+                        }
                         setInvalid(false);
                         setAnswers(
                           step === 1

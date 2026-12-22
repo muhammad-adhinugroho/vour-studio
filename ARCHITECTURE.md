@@ -23,3 +23,11 @@ Gunakan Node 22.23 dan pnpm 11.25.0 sesuai `packageManager`. Jalankan `pnpm inst
 Mode production memerlukan origin HTTPS, email publik, nomor WhatsApp internasional berupa digit, CONTACT_FROM dan CONTACT_TO berupa alamat email, RESEND_API_KEY serta CONTACT_DOMAIN_VERIFIED=true. Setel penanda terakhir hanya sesudah verifikasi domain di penyedia. Pemeriksaan lokal hanya memvalidasi konfigurasi. Kepemilikan nomor, keaktifan kunci dan pengiriman aktual perlu diuji sebelum rilis. Simpan rahasia di server dan pisahkan nilai per lingkungan. NEXT_PUBLIC_GA_ID opsional.
 
 Lihat [PRD](./docs/PRD.md) untuk cakupan, [TEKNIS](./docs/TEKNIS.md) untuk batas data dan [ROADMAP](./docs/ROADMAP.md) untuk uji penerimaan.
+
+## Pengukuran konversi (#25)
+
+Aktifkan hanya di produksi dengan NEXT_PUBLIC_GA_ID dan GA_API_SECRET dari stream web yang sama saat build dan runtime. Gunakan properti dengan mata uang IDR. Nonaktifkan Enhanced Measurement dan pengumpulan data pengguna. Jangan memasang tag otomatis di halaman. Batasi trafik POST /api/analytics di firewall platform.
+
+Browser mengirim event eksplisit ke server. Server memvalidasi nama dan parameter sebelum mengirim melalui [GA4 Measurement Protocol](https://developers.google.com/analytics/devguides/collection/protocol/ga4/reference). client_id berasal dari token acak per sesi tab. Gunakan jumlah ID unik untuk rasio sesi PRD. value dalam rupiah, duration dalam bulan Care. Klik WhatsApp terpisah dari percakapan dan DP yang direkap pemilik.
+
+Hanya penerimaan email bisnis oleh Resend yang memicu generate_lead. Abaikan [respons replay](https://github.com/resend/resend-openapi/blob/main/resend.yaml) dengan header idempotent-replayed. Pengiriman analitik bersifat best effort. Respons pertama yang hilang atau gangguan GA4 bisa mengurangi hitungan. Gunakan inbox bisnis untuk rekonsiliasi.

@@ -1,7 +1,8 @@
 "use client";
+import { track } from "@/lib/analytics";
 
 import { ArrowUpRight, MessageCircle } from "lucide-react";
-import { useState, type ReactNode } from "react";
+import { useRef, useEffect, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { annualRates } from "@/config/infrastructure";
@@ -243,11 +244,26 @@ function BundleCard({
   const { care, total, alternative } = result;
   const chat = buildWhatsAppLink(context);
 
+  const changed = useRef(false);
+  useEffect(() => {
+    if (!changed.current) return;
+    changed.current = false;
+    track("calculate_bundle", {
+      service_id: serviceId,
+      category: mode,
+      value: total ?? undefined,
+      duration: mode === "bundle" ? months : undefined,
+    });
+  }, [serviceId, mode, total, months, careId, ownsDomain, hosting]);
   const period = standalone ? "Per bulan" : totalLabel(hosting);
   const minimumHosting = annualRates.hosting[website.hosting].kind === "from";
   return (
     <Card className="flex flex-col">
-      <article className="flex flex-1 flex-col gap-glyph numeric">
+      <article
+        data-package={serviceId}
+        data-price={total}
+        className="flex flex-1 flex-col gap-glyph numeric"
+      >
         <header>
           <h3 className="text-package">{name}</h3>
           <p className="mt-label text-text-muted">{audience}</p>
@@ -293,7 +309,12 @@ function BundleCard({
           )}
         </div>
         {interactive ? (
-          <fieldset className="grid min-w-0 gap-field">
+          <fieldset
+            onChange={() => {
+              changed.current = true;
+            }}
+            className="grid min-w-0 gap-field"
+          >
             <legend className="sr-only">Pilihan {name}</legend>
             <Choice
               label="Jenis website"

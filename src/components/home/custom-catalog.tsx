@@ -110,7 +110,11 @@ export function CustomCatalog() {
       <div className="grid gap-gutter tablet:grid-cols-2">
         {customPackages.map((service) => (
           <Card key={service.id} className="flex flex-col">
-            <article className="flex flex-1 flex-col numeric">
+            <article
+              data-package={service.id}
+              data-price={service.price}
+              className="flex flex-1 flex-col numeric"
+            >
               <h3 className="text-package">{service.name}</h3>
               <p className="mt-label text-text-muted">
                 {descriptions[service.id]}
@@ -127,7 +131,11 @@ export function CustomCatalog() {
                 </p>
               )}
               {service.id === "pwa" && (
-                <details className="mt-field">
+                <details
+                  data-package={service.upgrade.id}
+                  data-price={service.upgrade.price}
+                  className="mt-field"
+                >
                   <summary className="min-h-target cursor-pointer py-label text-control text-link underline underline-offset-4">
                     {service.upgrade.name} · Mulai{" "}
                     <span className="whitespace-nowrap">

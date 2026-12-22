@@ -30,7 +30,7 @@ export function StudentChat({
   );
   return chat.href ? (
     <Button asChild variant="secondary">
-      <a href={chat.href}>
+      <a href={chat.href} data-package={item.id} data-price={item.price}>
         Buka WhatsApp{context}
         <ArrowUpRight aria-hidden />
       </a>
