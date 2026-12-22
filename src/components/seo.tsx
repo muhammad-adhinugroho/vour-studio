@@ -3,7 +3,13 @@ import { ChevronRight } from "lucide-react";
 import { websitePackages } from "@/config/pricing";
 import type { Article } from "@/lib/articles";
 import type { Project } from "@/lib/projects";
-import { pages, siteUrl, type PagePath } from "@/lib/seo";
+import {
+  pages,
+  publicationSection,
+  publicationPath,
+  siteUrl,
+  type PagePath,
+} from "@/lib/seo";
 
 function JsonLd({ data }: { data: object }) {
   const json = JSON.stringify({ "@context": "https://schema.org", ...data });
@@ -35,7 +41,7 @@ export function HomeSchema() {
             provider: studio,
             offers: {
               "@type": "Offer",
-              name: name + " · Website Only",
+              name: name + " · Biaya jasa per proyek",
               price,
               priceCurrency: "IDR",
               url: siteUrl("/#harga"),
@@ -74,21 +80,31 @@ function publicationData(item: Article | Project, path: string) {
   };
 }
 
-export function Breadcrumbs(
-  props: { path: Exclude<PagePath, "/"> } | { item: Article | Project },
-) {
-  const item = "item" in props ? props.item : undefined;
-  const path =
-    "path" in props
-      ? props.path
-      : "author" in props.item
-        ? "/artikel"
-        : "/projects";
+export function PublicationSeo({ item }: { item: Article | Project }) {
+  const href = publicationPath(item);
+  return (
+    <>
+      <Breadcrumbs
+        path={publicationSection(item)}
+        current={{ href, name: item.title }}
+      />
+      <JsonLd data={publicationData(item, href)} />
+    </>
+  );
+}
+
+export function Breadcrumbs({
+  path,
+  current,
+}: {
+  path: Exclude<PagePath, "/">;
+  current?: { href: string; name: string };
+}) {
   const crumbs = [
     { href: "/", name: pages["/"] },
     { href: path, name: pages[path] },
   ];
-  if (item) crumbs.push({ href: path + "/" + item.slug, name: item.title });
+  if (current) crumbs.push(current);
   return (
     <>
       <nav aria-label="Jejak navigasi" className="mb-field text-help">
@@ -131,9 +147,6 @@ export function Breadcrumbs(
           })),
         }}
       />
-      {item && (
-        <JsonLd data={publicationData(item, crumbs[crumbs.length - 1].href)} />
-      )}
     </>
   );
 }

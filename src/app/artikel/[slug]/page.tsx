@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@/components/seo";
+import { PublicationSeo } from "@/components/seo";
 import { publicationMetadata } from "@/lib/seo";
 import { WebsitePrice } from "@/components/articles/website-price";
 import { ProjectGrid } from "@/components/projects/project-grid";
@@ -52,7 +52,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
     <Container className="pt-group pb-section tablet:pt-intro">
       <article>
         <header id="hero">
-          <Breadcrumbs item={article} />
+          <PublicationSeo item={article} />
           <h1 className="mt-field">{article.title}</h1>
           <p className="mt-group max-w-description text-lead text-text-muted">
             {article.summary}
@@ -89,8 +89,6 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
                 src={article.cover}
                 alt={article.coverAlt}
                 fill
-                preload
-                fetchPriority="high"
                 sizes="(min-width:1120px) 52vw, 100vw"
                 className="object-cover"
               />

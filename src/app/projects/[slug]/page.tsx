@@ -1,4 +1,4 @@
-import { Breadcrumbs } from "@/components/seo";
+import { PublicationSeo } from "@/components/seo";
 import { publicationMetadata } from "@/lib/seo";
 import { ArticleSection } from "@/components/articles/article-section";
 import { articlesForProject } from "@/lib/articles";
@@ -56,7 +56,7 @@ export default async function ProjectDetail(
     <Container className="pt-group pb-section tablet:pt-intro">
       <article>
         <header id="hero">
-          <Breadcrumbs item={project} />
+          <PublicationSeo item={project} />
           <ProjectMeta project={project} />
           <h1 className="mt-(--hero-gap)">{project.title}</h1>
           <p className="mt-group max-w-description text-lead text-text-muted">

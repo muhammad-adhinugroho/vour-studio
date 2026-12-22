@@ -30,10 +30,18 @@ export function pageMetadata(
   return metadataFor(path, title, description);
 }
 
+export function publicationSection(item: Article | Project) {
+  return "author" in item ? "/artikel" : "/projects";
+}
+
+export function publicationPath(item: Article | Project) {
+  return publicationSection(item) + "/" + item.slug;
+}
+
 export function publicationMetadata(item: Article | Project) {
   const article = "author" in item;
   return metadataFor(
-    article ? "/artikel/" + item.slug : "/projects/" + item.slug,
+    publicationPath(item),
     article ? item.title : item.title + " · Concept Project · " + item.industry,
     item.summary,
     item,
