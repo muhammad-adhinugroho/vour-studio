@@ -14,6 +14,7 @@ import { laterPaymentLabel } from "./cost-breakdown";
 import { CustomCatalog } from "./custom-catalog";
 import { OrderArea } from "./order-dialog";
 import { OrderLink } from "./order-link";
+import { PriceCarousel } from "@/components/shared/price-carousel";
 import { PriceCard } from "@/components/shared/price-card";
 import { SectionHeader } from "@/components/shared/section-header";
 import { PriceBlock } from "./price-block";
@@ -167,11 +168,15 @@ export function WebsiteCatalog() {
           title="Paket website"
           intro="Harga jasa untuk website yang memakai template sesuai brand kamu."
         >
-          <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-3">
+          <PriceCarousel
+            label="Paket website"
+            names={websitePackages.map((item) => item.name)}
+            className="desktop:grid-cols-3"
+          >
             {websitePackages.map((item) => (
               <WebsiteCard key={item.id} item={item} />
             ))}
-          </div>
+          </PriceCarousel>
         </PriceBlock>
         <CustomCatalog />
         <CareCatalog />

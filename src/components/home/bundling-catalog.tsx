@@ -11,6 +11,7 @@ import {
 import { websitePackages } from "@/config/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { OrderLink } from "./order-link";
+import { PriceCarousel } from "@/components/shared/price-carousel";
 import { PriceCard } from "@/components/shared/price-card";
 import { PriceBlock } from "./price-block";
 
@@ -33,7 +34,11 @@ export function CareCatalog() {
       title="Perawatan setelah online"
       intro="Care menjaga website tetap aman dan diperbarui. Tersedia untuk website yang sudah berjalan."
     >
-      <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-4">
+      <PriceCarousel
+        label="Perawatan setelah online"
+        names={carePlans.map((item) => "Care " + item.name)}
+        className="desktop:grid-cols-4"
+      >
         {carePlans.map((plan, index) => {
           const chat = buildWhatsAppLink({
             type: "maintenance",
@@ -65,7 +70,7 @@ export function CareCatalog() {
             />
           );
         })}
-      </div>
+      </PriceCarousel>
       <Disclosure
         summary="Ketentuan Care"
         className="mt-field max-w-article"
@@ -94,7 +99,7 @@ export function BundleOffer() {
       <article
         data-mode="bundle"
         data-package={website.id}
-        className="flex flex-col gap-group rounded-card border border-separator p-card numeric desktop:flex-row desktop:items-center desktop:justify-between"
+        className="flex flex-col gap-group rounded-card border border-separator px-card py-6 numeric desktop:flex-row desktop:items-center desktop:justify-between"
       >
         <ul
           role="list"
@@ -123,7 +128,7 @@ export function BundleOffer() {
               months: defaultBundleMonths,
             },
           }}
-          className="shrink-0"
+          className="shrink-0 px-label max-tablet:text-help"
         >
           {promoRatesApproved ? "Susun Paket Hemat" : "Minta penawaran paket"}
         </OrderLink>

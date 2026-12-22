@@ -11,6 +11,7 @@ import {
 } from "@/config/pricing";
 import { formatRupiah } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { PriceCarousel } from "@/components/shared/price-carousel";
 import { PriceCard } from "@/components/shared/price-card";
 import { PriceBlock } from "./price-block";
 import { Facts, PriceSummary } from "./package-summary";
@@ -173,7 +174,11 @@ export function CustomCatalog() {
       title="Website dan aplikasi custom"
       intro={`${customTerms.quotation} ${websiteTerms.clientHosting} ${customTerms.excluded.join(", ")} dihitung terpisah.`}
     >
-      <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-4">
+      <PriceCarousel
+        label="Website dan aplikasi custom"
+        names={customPackages.map((item) => item.name)}
+        className="desktop:grid-cols-4"
+      >
         {customPackages.map((service) => (
           <PriceCard
             key={service.id}
@@ -197,7 +202,7 @@ export function CustomCatalog() {
             <Details service={service} />
           </PriceCard>
         ))}
-      </div>
+      </PriceCarousel>
     </PriceBlock>
   );
 }

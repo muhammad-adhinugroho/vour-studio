@@ -7,6 +7,7 @@ import { FaqItem } from "@/components/shared/faq-item";
 import { FloatingChat } from "@/components/shared/floating-chat";
 import { SectionHeader } from "@/components/shared/section-header";
 import { Container } from "@/components/ui/container";
+import { PriceCarousel } from "@/components/shared/price-carousel";
 import { PriceCard } from "@/components/shared/price-card";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
@@ -60,7 +61,11 @@ export default function StudentPack() {
           title="Pilih tingkat pendampingan"
           intro={studentTerms.payment}
         />
-        <div className="mt-intro grid gap-gutter tablet:grid-cols-2">
+        <PriceCarousel
+          label="Student Pack"
+          names={studentPackages.map((item) => item.name)}
+          className="mt-intro"
+        >
           {studentPackages.map((item, index) => {
             const [min, max] = item.workingDays;
             // Plus repeats the Basic scope, so only its additions are listed.
@@ -86,7 +91,7 @@ export default function StudentPack() {
               />
             );
           })}
-        </div>
+        </PriceCarousel>
         <div className="mt-glyph grid max-w-article gap-label text-help text-text-secondary">
           <p>{studentTerms.learning}</p>
           <p>
