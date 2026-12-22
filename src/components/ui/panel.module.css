@@ -1,5 +1,5 @@
 @media (prefers-reduced-motion: no-preference) {
-  .panel {
+  .panel:not([data-state="inactive"]) {
     animation: enter var(--motion-panel) var(--ease-enter);
   }
 }

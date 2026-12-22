@@ -6,8 +6,10 @@ import { observeMotion } from "./motion";
 export function Timeline({ children }: { children: ReactNode }) {
   const list = useRef<HTMLOListElement>(null);
   useEffect(() => {
-    const steps = Array.from(list.current!.children);
+    const node = list.current!;
+    const steps = Array.from(node.children);
     return observeMotion(() => {
+      node.setAttribute("data-sticky", "");
       let observer: IntersectionObserver;
       function observeCenter() {
         observer?.disconnect();
@@ -28,6 +30,7 @@ export function Timeline({ children }: { children: ReactNode }) {
       observeCenter();
       window.addEventListener("resize", observeCenter);
       return () => {
+        node.removeAttribute("data-sticky");
         window.removeEventListener("resize", observeCenter);
         observer.disconnect();
         steps.forEach((step) => step.removeAttribute("data-current"));

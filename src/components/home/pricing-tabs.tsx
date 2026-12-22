@@ -4,6 +4,7 @@ import { track } from "@/lib/analytics";
 import * as Tabs from "@radix-ui/react-tabs";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { BundlingCatalog } from "./bundling-catalog";
+import motion from "@/components/ui/panel.module.css";
 import styles from "./pricing-tabs.module.css";
 
 const tabs = [
@@ -71,15 +72,15 @@ export function PricingTabs({
           </Tabs.Trigger>
         ))}
       </Tabs.List>
-      <Tabs.Content value="website" className={styles.panel}>
+      <Tabs.Content value="website" className={`mt-group ${motion.panel}`}>
         {children}
       </Tabs.Content>
-      <Tabs.Content value="custom" className={styles.panel}>
+      <Tabs.Content value="custom" className={`mt-group ${motion.panel}`}>
         {custom}
       </Tabs.Content>
       <Tabs.Content
         value="bundling"
-        className={styles.panel}
+        className={`mt-group ${motion.panel}`}
         forceMount
         hidden={active !== "bundling"}
       >

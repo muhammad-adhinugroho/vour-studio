@@ -10,7 +10,7 @@ export function HomeSections({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const sections = root.current!.querySelectorAll(
-      ":scope > section:not(#hero), #projects li",
+      ":scope > section:not(#hero, #projects), #projects > div, #projects li",
     );
     const seen = new Set<Element>();
     return observeMotion(() => {
