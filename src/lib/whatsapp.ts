@@ -1,3 +1,4 @@
+import { annualRates } from "@/config/infrastructure";
 import { businessWhatsApp, publicOrigin } from "@/config/site";
 import {
   estimate,
@@ -48,13 +49,23 @@ function clean(value = "") {
   return value
     .split(/\r?\n/)
     .map((line) => line.trim())
-    .filter(
-      (line) =>
-        line &&
-        !/[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|[\s(:'"=])\/\S|(?:\d[\s()./-]*){8}/i.test(
-          line.replace(/\bRp\s*\d+(?:\.\d{3})*\b/gi, ""),
-        ),
-    )
+    .filter((line) => {
+      const normalized = line.normalize("NFKC");
+      if (
+        !line ||
+        /[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|[^\p{L}\p{N}])\/\S/iu.test(
+          normalized,
+        )
+      )
+        return false;
+      const withoutPricesOrDates = normalized
+        .replace(/\bRp\s*\d+(?:\.\d{3})*\b/gi, "")
+        .replace(
+          /\b(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])\/20\d{2}\b/g,
+          "",
+        );
+      return !/(?:\d[\s()./\p{Pd}]*){8}/u.test(withoutPricesOrDates);
+    })
     .join("\n");
 }
 
@@ -110,7 +121,7 @@ function payments(
     );
   if (result.annualRenewal)
     lines.push(
-      `Perpanjangan infrastruktur ${price(result.annualRenewal, addsHosting && result.requiredHosting === "dynamic")} per tahun.`,
+      `Perpanjangan infrastruktur ${price(result.annualRenewal, addsHosting && annualRates.hosting[result.requiredHosting].kind === "from")} per tahun.`,
     );
   const alt = result.alternative;
   if (alt?.total)
@@ -121,6 +132,12 @@ function payments(
   return lines;
 }
 
+function estimateScope(hosting: OnlineInput["hosting"], fallback: string) {
+  if (hosting === "unknown") return "tanpa domain dan hosting";
+  if (hosting === "unverified") return "jika hosting sesuai";
+  return fallback;
+}
+
 function onlineMessage(
   context: Extract<WhatsAppContext, { type: "online" | "bundle" }>,
 ) {
@@ -129,7 +146,8 @@ function onlineMessage(
   const minimum = result.kind === "from";
   const lines = [`Saya memilih ${result.service.name}.`, assets(input)];
   const needsHosting = input.hosting === "none";
-  const dynamic = needsHosting && result.requiredHosting === "dynamic";
+  const minimumHosting =
+    needsHosting && annualRates.hosting[result.requiredHosting].kind === "from";
   if (result.infrastructure) {
     const items = [
       !input.ownsDomain && "domain",
@@ -137,7 +155,9 @@ function onlineMessage(
     ]
       .filter(Boolean)
       .join(" dan ");
-    lines.push(`Biaya ${items} ${price(result.infrastructure, dynamic)}.`);
+    lines.push(
+      `Biaya ${items} ${price(result.infrastructure, minimumHosting)}.`,
+    );
   }
   if (result.care) {
     const care = result.care;
@@ -148,15 +168,11 @@ function onlineMessage(
   }
   if (result.total === null)
     return [...lines, "Boleh saya minta penawaran paket?"];
-  const period =
-    input.hosting === "unknown"
-      ? "tanpa domain dan hosting"
-      : input.hosting === "unverified"
-        ? "total jika hosting sesuai"
-        : result.care
-          ? "total paket"
-          : "tahun pertama";
-  lines.push(`Estimasi ${period} ${price(result.total, minimum)}.`);
+  const scope = estimateScope(
+    input.hosting,
+    result.care ? "untuk paket ini" : "untuk tahun pertama",
+  );
+  lines.push(`Estimasi total ${price(result.total, minimum)} ${scope}.`);
   return [...lines, ...payments(result, needsHosting), "Bisa dibantu?"];
 }
 
@@ -244,12 +260,10 @@ function messageParts(context: ChatContext): string[] {
         const result = estimate(input);
         if (input.hosting) lines.push(assets(input));
         if (input.mode === "online" && "requiredHosting" in result) {
-          const scope =
-            input.hosting === "unknown"
-              ? "untuk jasa saja"
-              : input.hosting === "unverified"
-                ? "jika hosting sesuai"
-                : `untuk tahun pertama dengan hosting ${result.requiredHosting}`;
+          const scope = estimateScope(
+            input.hosting,
+            `untuk tahun pertama dengan hosting ${result.requiredHosting}`,
+          );
           if (result.total !== null)
             lines.push(
               `Rekomendasinya ${result.service.name} dengan estimasi total ${price(result.total, result.kind === "from")} ${scope}.`,

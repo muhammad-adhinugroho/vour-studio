@@ -238,9 +238,21 @@ it("excludes pasted private paths and phone numbers with separators", () => {
   const message = decoded({
     type: "brief",
     summary:
-      "Inventaris\nCatatan: /privat?token=abc\nDokumen: //server/privat\nKontak 0813/5892/7461\nBerkas (/privat?token=abc)",
+      "Inventaris\nCatatan: /privat?token=abc\nDokumen: ../privat?token=abc\nDokumen: //server/privat\nKontak 0813/5892/7461\nBerkas (/privat?token=abc)\n[/privat?token=abc]\n0812‑3456‑7890",
     approved: true,
   });
   expect(message).toContain("Inventaris");
-  expect(message).not.toMatch(/privat|token|7461/);
+  expect(message).not.toMatch(/privat|token|7461|7890/);
+});
+
+it("preserves a target date alongside a filtered phone number", () => {
+  const message = decoded({
+    type: "brief",
+    summary: "Inventaris 22/12/2026\n0813/5892/7461",
+    target: "25/12/2027",
+    approved: true,
+  });
+  expect(message).toContain("Inventaris 22/12/2026");
+  expect(message).toContain("Target saya 25/12/2027.");
+  expect(message).not.toContain("7461");
 });
