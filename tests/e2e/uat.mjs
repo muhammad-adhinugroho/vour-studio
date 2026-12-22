@@ -1,4 +1,5 @@
-// APP_ENV=preview pnpm build && pnpm exec next start -p 3391
+// export APP_ENV=preview NEXT_PUBLIC_SITE_URL=https://qa.vourdev.id
+// pnpm build && pnpm exec next start -p 3391
 // ego-browser nodejs < tests/e2e/uat.mjs
 /* global createTaskSpace */
 import assert from "node:assert/strict";
@@ -59,7 +60,7 @@ async function audit(path, scripting, fontSize = 16) {
       }
       // PRD §7, normalized from the default Indonesian business number.
       return (
-        a.pathname === "/6287787388296" && text.startsWith("Halo vourdev!")
+        a.pathname === "/6287787388296" && /^Halo vourdev!\s+\S/.test(text)
       );
     });
     return {

@@ -4,12 +4,13 @@
 
 ## Versi yang diperiksa
 
-Workspace develop di atas `e3f1000`, termasuk perubahan lokal dan berkas yang belum dilacak sebelum audit. Commit audit saja tidak merekonstruksi aplikasi yang diuji. macOS 26.5.2, Node 22.23.5, pnpm 11.25.0, Next 16.5.3, ego-browser 2.3.1 (Chromium 158). Semua server lokal.
+Workspace develop di atas `e3f1000`, termasuk perubahan lokal dan berkas yang belum dilacak sebelum audit. Commit audit saja tidak merekonstruksi aplikasi yang diuji. Header mobile dengan tombol Konsultasi, halaman Kontak dan beberapa tes masih bergantung pada perubahan lokal. Ulangi pengujian pada kandidat rilis lengkap. macOS 26.5.2, Node 22.23.5, pnpm 11.25.0, Next 16.5.3, ego-browser 2.3.1 (Chromium 158). Semua server lokal.
 
 | Build Next | Kondisi |
 |---|---|
 | `0Ho8lvLHGK8zBqrjvnm40` | Preview, port 3391, kontak bawaan, pengiriman simulasi |
 | `gwQ_4cvmrmfxR36CsXwMy` → `D5Q8FHjFE_FgEzrbY-6T3` | Preview 3391 dengan origin sintetis, sebelum dan sesudah koreksi tata letak |
+| `cvccPHMqvKex5sEBi5PSK` | Preview final 3391, matriks 336 kombinasi dan pemeriksaan pesan setelah salam |
 | `p2zMmQLxhLLZ9HmIC4O_l` | Salinan produksi 3392 untuk pengukuran ulang Lighthouse |
 | `2ImMDYmTTHbnINPXI7LoF` | Salinan produksi lokal, port 3392, origin dan kredensial sintetis, GA mati |
 | `sCD7JutmSOKpKTlBxuZEO` | Salinan preview, port 3393, nomor kosong, Rona Coffee draft, artikel biaya UMKM dijadwalkan tahun 2099 |
@@ -23,7 +24,7 @@ Workspace develop di atas `e3f1000`, termasuk perubahan lokal dan berkas yang be
 | U02 | Katalog Produk Rp2.000.000 menjadi Toko Online Rp5.500.000. Total tahun pertama Rp2.350.000 menjadi mulai Rp6.350.000. Selisih infrastruktur Rp350.000 untuk static dan minimal Rp850.000 untuk dynamic, termasuk domain. |
 | U03 | Hosting milik sendiri memicu pemeriksaan kompatibilitas. Custom mulai Rp3.500.000, Student Basic Rp300.000, Belum yakin tanpa nominal. Kontrol hosting nonaktif untuk ketiganya. |
 | U04 | Dialog Paket Hemat dibuka pada Company Profile, Business, 6 bulan. Setelah memilih 12 bulan lalu Toko Online, Care berubah ke Pro dan durasi tetap 12. Escape mengembalikan fokus ke pemicu. Back dari Student Pack memulihkan #paket-hemat. Sesuai PRD §4, katalog berupa blok tanpa tab. |
-| U05 | URL wa.me pada matriks rute memiliki satu parameter text. Chat mengarah ke nomor bisnis PRD §7, sedangkan Bagikan via WhatsApp tidak mematok penerima dan menyertakan canonical artikel. Satu decode brief memulihkan “UAT & + 🌿” dan dua baris, tanpa telepon atau email pengirim. [Tes template](../tests/whatsapp.test.ts) memeriksa kesetaraan pesan dan parameter text. Klik keluar dicegat, tanpa auto-send. |
+| U05 | URL wa.me pada matriks rute memiliki satu parameter text. Chat mengarah ke nomor bisnis PRD §7, sedangkan Bagikan via WhatsApp tidak mematok penerima dan menyertakan canonical artikel. Satu decode brief memulihkan “UAT & + 🌿” dan dua baris, tanpa telepon atau email pengirim. [Tes template](../tests/whatsapp.test.ts) memeriksa kesetaraan pesan dan parameter text. [Kartu website](../tests/website-catalog.test.ts) dan [Student Pack](../tests/student-pack.test.ts) juga menguji pesan dari HTML. Pemeriksaan browser tidak membandingkan seluruh isi pesan setiap kartu. Klik keluar dicegat, tanpa auto-send. |
 | U06 | Dari Rona Coffee, Back lalu masuk kembali serta refresh memulihkan isian. Empat kolom kosong ditandai, fokus ke brand. Email opsional sesuai PRD §5, format salah ditolak. Tanpa persetujuan fokus ke consent. Ringkasan memuat Concept Project. Saat pengiriman ganda tombol terkunci dan hanya satu permintaan masuk. |
 | U07 | Simulasi browser 429 → 502 → 200 dengan confirmed=false. Isian dan alternatif WhatsApp tetap tersedia sampai sukses. Tiga permintaan, satu submissionId, draft terhapus setelah diterima. UI meminta pengguna tidak mengulang brief. [Mock Resend](../tests/contact.test.ts) menguji replay, kegagalan konfirmasi dan satu generate_lead. |
 | U08 | Artikel biaya UMKM menautkan Rona Coffee dan Ruang Barber, keduanya menautkan balik. Filter PWA kosong lalu Tampilkan semua proyek memulihkan all. Build salinan berhenti dengan kode 1 dan “Proyek tidak ditemukan: slug-uat-hilang”. Setelah relasi dipulihkan, build berhasil. Draft dan artikel mendatang memberi 404. |
