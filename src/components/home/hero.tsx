@@ -53,7 +53,7 @@ export function Hero({ chat }: { chat: Chat }) {
           <ChatLink
             chat={chat}
             aria-label="Let’s chat, konsultasi via WhatsApp"
-            className="on-blue action-transition grid h-14 w-28 cursor-pointer place-items-center rounded-t-full pt-label text-help font-medium uppercase hover:bg-action-bright focus-visible:bg-action-bright focus-visible:-outline-offset-8 desktop:h-17 desktop:w-34"
+            className="on-blue action-transition grid h-14 w-28 cursor-pointer place-items-center rounded-t-full pt-label text-meta font-medium uppercase hover:bg-action-bright focus-visible:bg-action-bright focus-visible:-outline-offset-8 desktop:h-17 desktop:w-34 desktop:pt-3.5 desktop:text-help"
           >
             <span lang="en">Let’s chat</span>
           </ChatLink>
