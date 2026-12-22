@@ -1,7 +1,11 @@
 // Read-only release smoke test. Sends GET requests only, never a brief or a chat.
 // SMOKE_URL=https://domain-resmi node tests/e2e/smoke.mjs
 // Preview: add SMOKE_STAGE=preview.
+// Protected preview: set VERCEL_AUTOMATION_BYPASS_SECRET in the shell.
 // Local candidate: set SMOKE_ORIGIN to the NEXT_PUBLIC_SITE_URL used for the build.
+import { readdirSync, readFileSync } from "node:fs";
+import { basename } from "node:path";
+import { parse } from "yaml";
 import { carePlans } from "../../src/config/maintenance.ts";
 import {
   customServices,
@@ -13,7 +17,7 @@ import { businessWhatsApp } from "../../src/config/site.ts";
 const base = new URL(process.env.SMOKE_URL ?? "http://localhost:3000").origin;
 const origin = new URL(process.env.SMOKE_ORIGIN ?? base).origin;
 const production = (process.env.SMOKE_STAGE ?? "production") === "production";
-const number = businessWhatsApp(process.env.NEXT_PUBLIC_WHATSAPP);
+const chatNumber = businessWhatsApp(process.env.NEXT_PUBLIC_WHATSAPP);
 const paths = [
   "/",
   "/tentang-kami",
@@ -30,16 +34,22 @@ function check(ok, label) {
   if (!ok) failures.push(label);
 }
 
-async function get(path, redirect = "manual") {
-  const response = await fetch(new URL(path, base), {
-    redirect,
+const bypass = process.env.VERCEL_AUTOMATION_BYPASS_SECRET;
+async function get(path) {
+  const url = new URL(path, base);
+  const response = await fetch(url, {
+    redirect: "manual",
+    headers:
+      bypass && url.origin === base
+        ? { "x-vercel-protection-bypass": bypass }
+        : {},
     signal: AbortSignal.timeout(15_000),
   });
   return { response, body: await response.text() };
 }
 
 // Six requests at a time keeps the run short without loading the site.
-async function each(items, visit) {
+async function visitAll(items, visit) {
   const queue = [...items];
   await Promise.all(
     Array.from({ length: 6 }, async () => {
@@ -78,6 +88,7 @@ function checkChats(path, html) {
   const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map(
     ([, href]) => new URL(decode(href)),
   );
+  const messages = [];
   for (const link of links) {
     const message = link.searchParams.get("text") ?? "";
     const shared = link.pathname === "/";
@@ -90,11 +101,14 @@ function checkChats(path, html) {
     check(
       shared
         ? message.endsWith(origin + path)
-        : link.pathname === "/" + number && /^Halo vourdev!\s+\S/.test(message),
+        : link.pathname === "/" + chatNumber &&
+            /^Halo vourdev!\s+\S/.test(message),
       `${path}: tujuan atau pembuka chat salah`,
     );
+    if (!shared) messages.push(message.replace(/Rp\s+/g, "Rp"));
   }
-  return links.length;
+  check(!chatNumber || messages.length > 0, `${path}: tidak ada tautan chat`);
+  return messages;
 }
 
 async function checkPage(path) {
@@ -125,17 +139,37 @@ check(sitemapResponse.status === 200, "sitemap.xml tidak tersedia");
 const listed = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(
   ([, url]) => new URL(decode(url)),
 );
+// Published content in this checkout. Drafts and scheduled items must stay hidden.
+const expected = new Set(paths);
+const hiddenPaths = [];
+for (const [folder, section] of [
+  ["projects", "/projects/"],
+  ["articles", "/artikel/"],
+]) {
+  const root = new URL(`../../content/${folder}/`, import.meta.url);
+  for (const file of readdirSync(root).filter((name) =>
+    name.endsWith(".mdx"),
+  )) {
+    const source = readFileSync(new URL(file, root), "utf8");
+    const item = parse(source.split(/^---[ \t]*\r?$/m)[1]);
+    const path = section + basename(file, ".mdx");
+    if (item.published && Date.parse(item.publishedAt) <= Date.now())
+      expected.add(path);
+    else hiddenPaths.push(path);
+  }
+}
+
 if (production) {
   check(
     listed.length > paths.length &&
       listed.every((url) => url.origin === origin),
     "Sitemap kosong atau memuat origin lain",
   );
-  for (const path of paths)
-    check(
-      listed.some((url) => url.pathname === path),
-      `Sitemap tidak memuat ${path}`,
-    );
+  const actual = new Set(listed.map((url) => url.pathname));
+  for (const path of expected)
+    check(actual.has(path), `Sitemap tidak memuat ${path}`);
+  for (const path of actual)
+    check(expected.has(path), `Sitemap memuat ${path} yang tidak terbit`);
   check(
     robots.includes(`Sitemap: ${origin}/sitemap.xml`) &&
       !/^Disallow: \/\s*$/m.test(robots),
@@ -144,33 +178,52 @@ if (production) {
 } else check(/^Disallow: \/\s*$/m.test(robots), "robots.txt membuka preview");
 
 const pages = new Map();
-await each(
-  new Set([...paths, ...listed.map((url) => url.pathname)]),
+await visitAll(
+  new Set([...expected, ...listed.map((url) => url.pathname)]),
   async (path) => pages.set(path, await checkPage(path)),
 );
 
 const { response: missing } = await get("/smoke-halaman-tidak-ada");
 check(missing.status === 404, `Rute asing: status ${missing.status}`);
+await visitAll(hiddenPaths, async (path) => {
+  const { response } = await get(path);
+  check(response.status === 404, `${path}: draf bisa dibuka`);
+});
 if (production) {
   const { body } = await get("/?utm_source=smoke");
   check(canonical(body) === origin + "/", "Canonical membawa parameter");
 }
 
+// Pair each amount with its package, since several packages share a price.
 const catalogs = {
   "/": [
-    ...websitePackages.map((item) => item.price),
-    ...customServices.map((item) => item.price),
-    ...carePlans.map((item) => item.monthly),
+    ...websitePackages,
+    ...customServices,
+    ...carePlans.map((plan) => ({
+      name: "Care " + plan.name,
+      price: plan.monthly,
+    })),
   ],
-  "/student-pack": studentPackages.map((item) => item.price),
+  "/student-pack": studentPackages,
 };
-for (const [path, prices] of Object.entries(catalogs)) {
-  const visible = text(pages.get(path).body).replace(/Rp\s+/g, "Rp");
-  for (const price of prices) {
+for (const [path, items] of Object.entries(catalogs)) {
+  const { body, chats } = pages.get(path);
+  const visible = text(body).replace(/Rp\s+/g, "Rp");
+  for (const { name, price } of items) {
     const label = "Rp" + price.toLocaleString("id-ID");
+    const shown = (value) => value.match(/Rp\d+(?:\.\d{3})*/g) ?? [];
     check(
-      new RegExp(label.replaceAll(".", "\\.") + "(?![\\d.]*\\d)").test(visible),
-      `${path}: ${label} tidak tampil`,
+      shown(visible).includes(label),
+      `${path}: ${name} ${label} tidak tampil`,
+    );
+    check(
+      !chatNumber ||
+        chats.some(
+          (message) =>
+            message.includes(name) &&
+            shown(message.slice(message.indexOf(name)))[0] === label,
+        ),
+      `${path}: pesan ${name} tidak memuat ${label}`,
     );
   }
 }
@@ -186,7 +239,7 @@ const secret =
   /RESEND_API_KEY|CONTACT_TO|GA_API_SECRET|RATE_LIMIT_SECRET|api\.resend\.com|\bre_[A-Za-z0-9_]{16,}/;
 for (const [path, { body }] of pages)
   check(!secret.test(body), `${path}: penanda konfigurasi server terbuka`);
-await each(scripts, async (src) => {
+await visitAll(scripts, async (src) => {
   const { response, body } = await get(src);
   check(response.status === 200, `${src}: status ${response.status}`);
   check(!secret.test(body), `${src}: penanda konfigurasi server terbuka`);
@@ -206,10 +259,9 @@ if (base.startsWith("https:")) {
 }
 
 const chats = [...pages.values()].reduce(
-  (total, page) => total + page.chats,
+  (total, page) => total + page.chats.length,
   0,
 );
-check(!number || chats > 0, "Tidak ada tautan chat");
 console.log(
   JSON.stringify({
     base,
