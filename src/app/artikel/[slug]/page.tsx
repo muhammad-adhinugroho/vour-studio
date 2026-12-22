@@ -83,12 +83,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
                 </Button>
               )}
             </div>
-            <div
-              className={cn(
-                "mt-group aspect-4/3 tablet:aspect-2/1",
-                mediaFrame,
-              )}
-            >
+            <div className={cn("mt-group aspect-3/2", mediaFrame)}>
               <Image
                 src={article.cover}
                 alt={article.coverAlt}
