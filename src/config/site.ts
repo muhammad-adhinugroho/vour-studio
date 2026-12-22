@@ -16,7 +16,10 @@ function publicHost(host: string) {
   );
 }
 
-export function businessWhatsApp(value = "") {
+/** Public business number. NEXT_PUBLIC_WHATSAPP replaces it per environment. */
+const defaultWhatsApp = "087787388296";
+
+export function businessWhatsApp(value = defaultWhatsApp) {
   const digits = value.trim().replace(/^08/, "628");
   return /^[1-9]\d{7,14}$/.test(digits) &&
     !/(\d)\1{6}|12345678|87654321/.test(digits)

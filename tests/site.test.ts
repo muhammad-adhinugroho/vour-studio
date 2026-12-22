@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readSite } from "../src/config/site";
+import { businessWhatsApp, readSite } from "../src/config/site";
 
 describe("deployment", () => {
   it.each([
@@ -46,6 +46,13 @@ describe("deployment", () => {
     { NEXT_PUBLIC_CONTACT_EMAIL: "" },
   ])("blocks %o in production", (patch) => {
     expect(() => readSite({ ...live, ...patch })).toThrow(/kontak/);
+  });
+  it("uses the PRD business number only when the override is absent", () => {
+    expect(businessWhatsApp()).toBe("6287787388296");
+    expect(businessWhatsApp("")).toBeNull();
+    expect(
+      readSite({ ...live, NEXT_PUBLIC_WHATSAPP: undefined }).indexable,
+    ).toBe(true);
   });
   it("omits an invalid public mailbox in preview", () => {
     expect(
