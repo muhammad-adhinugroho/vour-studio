@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import styles from "./services.module.css";
 import { cn } from "@/lib/utils";
 
@@ -39,14 +40,23 @@ export function Services() {
       <h2 data-enter className="max-w-[16ch]">
         Layanan untuk setiap tahap bisnismu
       </h2>
-      <ul role="list" className="mt-intro border-b border-separator">
-        {services.map(({ title, description }) => (
-          <li key={title} data-enter className="border-t border-separator">
+      <ul
+        role="list"
+        className={cn("mt-intro border-separator tablet:border-b", styles.deck)}
+        style={{ "--cards": services.length } as CSSProperties}
+      >
+        {services.map(({ title, description }, index) => (
+          <li
+            key={title}
+            data-enter
+            className="border-separator tablet:border-t"
+            style={{ "--card": index } as CSSProperties}
+          >
             {/* Focusable so the keyboard can reveal what hover reveals. */}
             <div
               tabIndex={0}
               className={cn(
-                "flex flex-col justify-center gap-x-gutter gap-y-label py-field desktop:min-h-20 desktop:flex-row desktop:items-center desktop:justify-between desktop:py-actions",
+                "flex flex-col gap-x-gutter gap-y-label tablet:justify-center tablet:py-field desktop:min-h-20 desktop:flex-row desktop:items-center desktop:justify-between desktop:py-actions",
                 styles.row,
               )}
             >

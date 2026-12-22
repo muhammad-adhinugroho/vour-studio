@@ -48,17 +48,17 @@ export function PriceCard({
       )}
     >
       <div>
-        <Heading className="font-heading text-package">{name}</Heading>
         {recommended && (
           // Our advice, not a sales claim.
           <Badge
             variant="recommended"
-            className="absolute top-0 left-1/2 -translate-1/2"
+            className="mb-field w-fit tablet:absolute tablet:top-0 tablet:left-1/2 tablet:mb-0 tablet:-translate-1/2"
           >
             <Star aria-hidden size={14} fill="currentColor" />
             Rekomendasi
           </Badge>
         )}
+        <Heading className="font-heading text-package">{name}</Heading>
       </div>
       <p className="mt-actions text-help text-text-secondary">{audience}</p>
       <div className="flex min-w-0 flex-col">

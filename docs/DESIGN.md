@@ -169,6 +169,8 @@ Enam manfaat dalam grid teks 3 × 2, tablet dua kolom, HP satu. Pasangkan judul 
 
 Daftar layanan memakai baris selebar grid dengan separator, tinggi minimum 80 px di desktop dan judul berukuran `package` agar H2 tetap paling menonjol. Baris hanya memberi informasi, bukan tautan. Di desktop dengan pointer, deskripsi muncul saat baris di-hover atau difokus lewat Tab, bersamaan dengan latar biru dan teks putih. Pada layar sentuh dan tata letak bertumpuk, deskripsi selalu terlihat. Teksnya tetap ada di HTML.
 
+Di bawah 48rem, setiap layanan menjadi kartu putih dengan border separator dan radius 8 px. Saat halaman digulir, kartu menempel di bawah header dan menutupi kartu sebelumnya, sementara tepi atas kartu lama tetap terlihat 10 px dan mengecil 3% per tingkat. Tidak ada efek hover atau isian biru di lebar ini. Mekanismenya `position: sticky` dan scroll-driven animation CSS tanpa JavaScript. Browser yang belum mendukungnya tetap menumpuk kartu tanpa mengecil.
+
 Harga tampil berurutan di satu halaman tanpa tab, mengikuti urutan membeli seperti di [Aje Media](https://ajemediaservices.com/). Setiap blok memakai H3 di kiri dan satu kalimat di kanan. Gaya kartu mengikuti halaman harga Clerica, yaitu putih, border separator, radius 8 px dan tanpa bayangan. Company Profile memakai kartu biru sebagai satu-satunya rekomendasi.
 
 | Blok | Desktop | Isi dan aksi |
@@ -178,7 +180,7 @@ Harga tampil berurutan di satu halaman tanpa tab, mengikuti urutan membeli seper
 | Perawatan · #maintenance | 4 kolom | Empat tingkat Care per bulan |
 | Paket Hemat · #paket-hemat | 1 baris | Durasi 3, 6 dan 12 bulan. Jenis website dipilih di dialog |
 
-**Satu rekomendasi per blok.** Paket website menandai Company Profile, Custom menandai Web Application (`recommendedCustomId`), dan Perawatan mengikuti Care minimum paket yang direkomendasikan. Penandanya `Badge` varian `recommended` di tengah tepi atas kartu bersama bidang biru. “Best seller” atau “terlaris” hanya boleh dipakai setelah ada data penjualan.
+**Satu rekomendasi per blok.** Paket website menandai Company Profile, Custom menandai Web Application (`recommendedCustomId`), dan Perawatan mengikuti Care minimum paket yang direkomendasikan. Penandanya `Badge` varian `recommended` di tengah tepi atas kartu bersama bidang biru. Di bawah 48rem, penanda berada di dalam kartu, rata kiri di atas nama paket. “Best seller” atau “terlaris” hanya boleh dipakai setelah ada data penjualan.
 
 **Rincian selalu berupa dialog.** Kartu website dan custom tidak pernah memanjang untuk menampilkan rincian. Isinya dibuka dengan panel harga biru. Untuk website, satu bilah membagi harga menjadi DP, termin dan pelunasan sesuai porsinya. Setelah itu tiga fakta dengan ikon (pengerjaan, revisi, garansi), lalu cakupan dan pembayaran dalam baris. Mulai tablet, judul baris berada di kiri dan tetap terlihat saat daftarnya digulir.
 
@@ -307,6 +309,7 @@ Timing mengacu pada pengamatan langsung situs Clerica, 22 Desember 2026. Reveal 
 | Menu | Panel terbuka dari tepi atas ke bawah dalam 500 ms dan menutup 300 ms. Dua garis ikon menyatu menjadi satu. Item muncul berjeda 50 ms | Langsung terbuka dan tertutup |
 | Section | Judul dan item di bawah layar muncul sekali saat masuk 12% dari tepi bawah, 900 ms dengan jeda 100 ms | Selalu terlihat |
 | Baris layanan | Teks bergeser 24 px dalam 200 ms, biru mengisi dari bawah dan deskripsi muncul dalam 350 ms | Langsung biru dan terbuka |
+| Kartu layanan mobile | Menempel di bawah header dan menumpuk mengikuti scroll native, kartu di belakang mengecil 3% per tingkat, tanpa hover dan reveal | Daftar kartu biasa, juga pada layar yang lebih pendek dari 32rem |
 | Tab dan filter | Satu penanda bergeser ke tab terpilih dalam 350 ms (`tabs.module.css`, CSS anchor positioning) | Langsung pindah |
 | Dropdown | Daftar turun 8 px dan memudar masuk dalam 200 ms, chevron berputar | Langsung terbuka |
 | Route map | Langkah muncul berurutan, garis tergambar mengikuti baris lalu mengalir sekitar 5 detik. Saat hover, garis mengalir dan kartu naik 6 px | Garis utuh dan diam |
