@@ -206,3 +206,41 @@ it("shares only the public article URL without a predefined recipient", () => {
   vi.stubEnv("NEXT_PUBLIC_SITE_URL", "http://localhost:3000");
   expect(buildWhatsAppLink(context).href).toBeNull();
 });
+
+it("carries only the public project reference through an edited brief", () => {
+  const message = decoded({
+    type: "brief",
+    service: "Web Application",
+    project: { title: "Stockly", publishedSlug: "stockly" },
+    summary: special + "\nhttps://private.id/notes",
+    approved: true,
+  });
+  expect(message).toContain(
+    "Stockly (Concept Project) di https://studio.id/projects/stockly",
+  );
+  expect(message).toContain(special);
+  expect(message).not.toContain("private");
+});
+
+it("separates the widget estimate from the first payment and yearly renewal", () => {
+  const message = decoded({
+    type: "widget",
+    input: { ...company, mode: "online", serviceId: "toko-online" },
+  });
+  expect(message).toContain("estimasi total mulai Rp 6.350.000");
+  expect(message).toContain("Tagihan awal mulai Rp 3.050.000");
+  expect(message).toContain(
+    "Perpanjangan infrastruktur mulai Rp 850.000 per tahun",
+  );
+});
+
+it("excludes pasted private paths and phone numbers with separators", () => {
+  const message = decoded({
+    type: "brief",
+    summary:
+      "Inventaris\nCatatan: /privat?token=abc\nDokumen: //server/privat\nKontak 0813/5892/7461\nBerkas (/privat?token=abc)",
+    approved: true,
+  });
+  expect(message).toContain("Inventaris");
+  expect(message).not.toMatch(/privat|token|7461/);
+});

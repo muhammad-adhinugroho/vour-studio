@@ -31,6 +31,7 @@ type ChatContext =
   | {
       type: "brief";
       service?: string;
+      project?: Publication;
       summary?: string;
       budget?: string;
       target?: string;
@@ -50,7 +51,7 @@ function clean(value = "") {
     .filter(
       (line) =>
         line &&
-        !/[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|\s)\/\S|(?:\d[ ().-]*){8}/i.test(
+        !/[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|[\s(:'"=])\/\S|(?:\d[\s()./-]*){8}/i.test(
           line.replace(/\bRp\s*\d+(?:\.\d{3})*\b/gi, ""),
         ),
     )
@@ -98,6 +99,28 @@ export function estimatePackage(context: PackageContext) {
     : estimate({ ...context.input, mode: "bundle" });
 }
 
+function payments(
+  result: ReturnType<typeof estimatePackage>,
+  addsHosting: boolean,
+) {
+  const lines: string[] = [];
+  if (result.dueAtStart !== null)
+    lines.push(
+      `Tagihan awal ${price(result.dueAtStart, result.kind === "from")}.`,
+    );
+  if (result.annualRenewal)
+    lines.push(
+      `Perpanjangan infrastruktur ${price(result.annualRenewal, addsHosting && result.requiredHosting === "dynamic")} per tahun.`,
+    );
+  const alt = result.alternative;
+  if (alt?.total)
+    lines.push(
+      `Jika perlu menambah infrastruktur, estimasi total ${price(alt.total, alt.kind === "from")}.`,
+      ...payments(alt, true),
+    );
+  return lines;
+}
+
 function onlineMessage(
   context: Extract<WhatsAppContext, { type: "online" | "bundle" }>,
 ) {
@@ -128,22 +151,13 @@ function onlineMessage(
   const period =
     input.hosting === "unknown"
       ? "tanpa domain dan hosting"
-      : result.care
-        ? "total paket"
-        : "tahun pertama";
+      : input.hosting === "unverified"
+        ? "total jika hosting sesuai"
+        : result.care
+          ? "total paket"
+          : "tahun pertama";
   lines.push(`Estimasi ${period} ${price(result.total, minimum)}.`);
-  if (result.dueAtStart !== null)
-    lines.push(`Tagihan awal ${price(result.dueAtStart, minimum)}.`);
-  if (result.annualRenewal)
-    lines.push(
-      `Perpanjangan infrastruktur ${price(result.annualRenewal, dynamic)} per tahun.`,
-    );
-  const alt = result.alternative;
-  if (alt?.total)
-    lines.push(
-      `Jika perlu menambah infrastruktur, estimasi total ${price(alt.total, alt.kind === "from")}.`,
-    );
-  return [...lines, "Bisa dibantu?"];
+  return [...lines, ...payments(result, needsHosting), "Bisa dibantu?"];
 }
 
 function careMessage(
@@ -159,6 +173,13 @@ function publicationUrl(section: "projects" | "artikel", slug?: string) {
   return origin && slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
     ? `${origin}/${section}/${slug}`
     : null;
+}
+
+function projectReference(project: Publication) {
+  const title = clean(project.title);
+  if (!title) return "";
+  const url = publicationUrl("projects", project.publishedSlug);
+  return `Saya melihat ${title} (Concept Project)${url ? " di " + url : ""}.`;
 }
 
 function messageParts(context: ChatContext): string[] {
@@ -231,14 +252,13 @@ function messageParts(context: ChatContext): string[] {
                 : `untuk tahun pertama dengan hosting ${result.requiredHosting}`;
           if (result.total !== null)
             lines.push(
-              `Rekomendasinya ${result.service.name} dengan estimasi ${price(result.total, result.kind === "from")} ${scope}.`,
+              `Rekomendasinya ${result.service.name} dengan estimasi total ${price(result.total, result.kind === "from")} ${scope}.`,
             );
-          const alt = result.alternative;
-          if (alt?.total)
-            lines.push(
-              `Dengan hosting ${result.requiredHosting} baru, estimasi tahun pertama ${price(alt.total, alt.kind === "from")}.`,
-            );
-          return [...lines, "Boleh diskusi?"];
+          return [
+            ...lines,
+            ...payments(result, input.hosting === "none"),
+            "Boleh diskusi?",
+          ];
         }
         const care = input.mode === "care" && "care" in result && result.care;
         const name = care ? "Care " + care.name : result.service.name;
@@ -250,30 +270,26 @@ function messageParts(context: ChatContext): string[] {
       }
       return [...lines, "Boleh diskusi?"];
     }
-    case "project":
+    case "project": {
+      const reference = projectReference(context);
+      return reference
+        ? [reference, "Saya ingin membahas kebutuhan serupa."]
+        : [general];
+    }
     case "article": {
-      const project = context.type === "project";
       const title = clean(context.title);
       if (!title) return [general];
-      const link = publicationUrl(
-        project ? "projects" : "artikel",
-        context.publishedSlug,
-      );
-      const url = link ? " di " + link : "";
-      return project
-        ? [
-            `Saya melihat ${title} (Concept Project)${url}.`,
-            "Saya ingin membahas kebutuhan serupa.",
-          ]
-        : [
-            `Saya membaca ${title}${url}.`,
-            sentence(context.topic, "Saya ingin konsultasi tentang ") ||
-              "Saya ingin berkonsultasi.",
-          ];
+      const link = publicationUrl("artikel", context.publishedSlug);
+      return [
+        `Saya membaca ${title}${link ? " di " + link : ""}.`,
+        sentence(context.topic, "Saya ingin konsultasi tentang ") ||
+          "Saya ingin berkonsultasi.",
+      ];
     }
     case "brief":
       return [
         sentence(context.service, "Saya ingin membahas "),
+        context.project ? projectReference(context.project) : "",
         sentence(context.summary),
         sentence(context.budget, "Anggaran saya "),
         sentence(context.target, "Target saya "),

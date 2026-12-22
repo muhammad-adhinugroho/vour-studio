@@ -1,4 +1,3 @@
-// Ganti null dengan rute saat halaman terkait terbit.
 export const contactHref = "/#kontak";
 export const destinations = [
   { label: "Beranda", href: "/" },

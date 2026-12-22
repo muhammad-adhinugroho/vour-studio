@@ -22,17 +22,7 @@ export function Navigation({
       >
         {destinations.map(({ label, href }) => (
           <li key={label}>
-            {href ? (
-              <TextLink href={href}>{label}</TextLink>
-            ) : (
-              <span
-                aria-disabled="true"
-                className={`flex min-h-target items-center text-control ${footer ? "text-text-inverse-muted" : "text-text-muted"}`}
-              >
-                {label}
-                <span className="sr-only"> (belum tersedia)</span>
-              </span>
-            )}
+            <TextLink href={href}>{label}</TextLink>
           </li>
         ))}
       </ul>
