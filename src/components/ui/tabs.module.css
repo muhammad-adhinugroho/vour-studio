@@ -1,0 +1,68 @@
+/*
+ * One marker per tab list. It is anchored to the checked tab, so choosing
+ * another tab slides it there without JavaScript.
+ */
+.line,
+.pill {
+  position: relative;
+  isolation: isolate;
+}
+
+@supports (anchor-scope: --active-tab) {
+  .line,
+  .pill {
+    anchor-scope: --active-tab;
+  }
+  .tab:has(input:checked) {
+    anchor-name: --active-tab;
+  }
+  .line::before,
+  .pill::before {
+    position: absolute;
+    position-anchor: --active-tab;
+    left: anchor(left);
+    z-index: -1;
+    width: anchor-size(width);
+    content: "";
+    pointer-events: none;
+  }
+  .line::before {
+    top: calc(anchor(bottom) - 8px);
+    border-top: 2px solid var(--color-action);
+  }
+  .pill::before {
+    top: anchor(top);
+    height: anchor-size(height);
+    /* Forced colors drops the fill and draws this border instead. */
+    border: 2px solid transparent;
+    border-radius: var(--radius-button);
+    background: var(--color-action) border-box;
+  }
+  .round::before {
+    border-radius: 9999px;
+  }
+  .pill:not(:has(input:checked))::before {
+    display: none;
+  }
+}
+
+@supports not (anchor-scope: --active-tab) {
+  .line .tab:has(input:checked) {
+    text-decoration: underline 2px;
+    text-underline-offset: 8px;
+  }
+  .pill .tab:has(input:checked) {
+    background: var(--color-action);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .line::before,
+  .pill::before {
+    transition:
+      left var(--motion-panel) var(--ease-enter),
+      top var(--motion-panel) var(--ease-enter),
+      width var(--motion-panel) var(--ease-enter),
+      height var(--motion-panel) var(--ease-enter);
+  }
+}

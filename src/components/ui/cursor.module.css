@@ -1,0 +1,41 @@
+.bubble {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 30;
+  display: none;
+  margin: calc(var(--cursor) / -2) 0 0 calc(var(--cursor) / -2);
+  pointer-events: none;
+}
+.disc {
+  display: grid;
+  place-items: center;
+  width: var(--cursor);
+  height: var(--cursor);
+  border-radius: 50%;
+  background: var(--color-action);
+  color: var(--color-text-on-action);
+  scale: 0;
+}
+.bubble[data-shown] .disc {
+  scale: 1;
+}
+.bubble[data-pressed] .disc {
+  scale: 0.88;
+}
+
+/* Only a real pointer gets the bubble. Touch and keyboard never need it. */
+@media (hover: hover) and (pointer: fine) {
+  .bubble {
+    display: block;
+  }
+  .area[data-hide-cursor] [data-cursor],
+  .area[data-hide-cursor] [data-cursor] * {
+    cursor: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .disc {
+    transition: scale var(--motion-icon) var(--ease-enter);
+  }
+}

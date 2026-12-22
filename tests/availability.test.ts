@@ -1,5 +1,9 @@
 import { expect, it } from "vitest";
-import { availabilityLabel, formatWib } from "../src/lib/availability";
+import {
+  availabilityLabel,
+  availabilityOpen,
+  formatWib,
+} from "../src/lib/availability";
 
 const now = Date.parse("2026-05-01T17:00:00Z");
 const validUntil = "2026-05-03T00:00:00+07:00";
@@ -55,4 +59,16 @@ it("offers the next schedule when full and hides counts when closed", () => {
   expect(availabilityLabel({ ...data, status: "holiday" }, now)).toBe(
     "Studio sedang libur",
   );
+});
+
+it("marks the studio as closed only while a valid full or holiday notice applies", () => {
+  const data = { slots: null, validUntil };
+  for (const status of ["full", "holiday"] as const) {
+    expect(availabilityOpen({ ...data, status }, now)).toBe(false);
+    expect(availabilityOpen({ ...data, status }, Date.parse(validUntil))).toBe(
+      true,
+    );
+  }
+  expect(availabilityOpen({ ...data, status: "available" }, now)).toBe(true);
+  expect(availabilityOpen({ ...data, status: "full" }, null)).toBe(true);
 });

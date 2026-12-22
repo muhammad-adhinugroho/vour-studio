@@ -1,58 +1,75 @@
-import Link from "next/link";
-import type { Project } from "@/lib/projects";
+import { mediaFrame } from "@/components/ui/media-frame";
 import Image from "next/image";
-import { ArrowDown } from "lucide-react";
+import { ChatLink, type Chat } from "@/components/shared/chat-link";
 import { Button } from "@/components/ui/button";
-import { StudioStatus } from "./studio-status";
+import { StatusIndicator } from "@/components/shared/status-indicator";
 import styles from "./hero.module.css";
+import { heroImage } from "@/lib/seo";
+import { cn } from "@/lib/utils";
 
-export function Hero({ project }: { project: Project | undefined }) {
+export function Hero({ chat }: { chat: Chat }) {
   return (
-    <section id="hero" className="pt-group tablet:pt-intro">
-      <StudioStatus />
-      <div className="page-grid mt-(--hero-gap) items-center gap-y-group">
-        <h1 className={`col-span-full desktop:col-span-11 ${styles.title}`}>
-          Website dan aplikasi yang tumbuh bersama bisnismu.
-        </h1>
-        <p className="col-span-full max-w-description text-lead text-text-muted desktop:col-span-6">
-          Kami membantu kamu memilih dan membangun website atau aplikasi, dari
-          katalog sederhana sampai toko online dengan stok otomatis.
-        </p>
-        <div className="col-span-full flex flex-wrap gap-actions desktop:col-span-5 desktop:col-end-[-1] desktop:justify-end">
-          <Button asChild>
-            <a href="#konsultasi">
-              Mulai konsultasi <ArrowDown aria-hidden />
-            </a>
-          </Button>
-          <Button asChild variant="link" className="px-0!">
-            <a href="#projects">Lihat Projects</a>
-          </Button>
-        </div>
+    <section id="hero" className="pt-group desktop:pt-intro">
+      <div className={styles.item}>
+        <StatusIndicator />
       </div>
-      {project && (
-        <Link
-          href={`/projects/${project.slug}`}
-          className="mt-(--showcase-gap) block"
+      <h1 className="mt-(--hero-gap) max-w-[24ch]">
+        <span className={cn("block [--order:1]", styles.item)}>
+          Website dan aplikasi yang{" "}
+        </span>
+        <span
+          className={cn(
+            "accent-warm block w-fit pb-[0.1em] [--order:2]",
+            styles.item,
+          )}
         >
-          <figure>
-            <div className="relative aspect-(--showcase-ratio) overflow-hidden rounded-image bg-surface">
-              <Image
-                src={project.cover}
-                alt={project.coverAlt}
-                fill
-                sizes="(min-width: 1600px) 1440px, (min-width: 768px) 90vw, 125vw"
-                preload
-                fetchPriority="high"
-                className={`object-cover ${styles.showcase}`}
-              />
-            </div>
-            <figcaption className="mt-field flex flex-wrap items-center justify-between gap-label">
-              <span className="font-medium">{project.title}</span>
-              <span className="metadata text-text-muted">Concept Project</span>
-            </figcaption>
-          </figure>
-        </Link>
-      )}
+          tumbuh bersama bisnismu.
+        </span>
+      </h1>
+      <p
+        className={cn(
+          "mt-group max-w-[60ch] text-lead [--order:3]",
+          styles.item,
+        )}
+      >
+        Kami membantu kamu memilih dan membangun website atau aplikasi, dari
+        katalog sederhana sampai toko online dengan stok otomatis.
+      </p>
+      <div
+        className={cn(
+          "mt-group flex flex-wrap gap-actions [--order:4]",
+          styles.item,
+        )}
+      >
+        <Button asChild variant="blue">
+          <a href="#konsultasi">Mulai konsultasi</a>
+        </Button>
+        <Button asChild variant="light-gray">
+          <a href="#projects">Lihat proyek</a>
+        </Button>
+      </div>
+      <figure className="mt-group">
+        <div className={cn("flex justify-end pe-[6%]", styles.tab)}>
+          <ChatLink
+            chat={chat}
+            aria-label="Let’s chat, konsultasi via WhatsApp"
+            className="on-blue action-transition grid h-14 w-28 cursor-pointer place-items-center rounded-t-full pt-label text-help font-medium uppercase hover:bg-action-bright focus-visible:bg-action-bright focus-visible:-outline-offset-8 desktop:h-17 desktop:w-34"
+          >
+            <span lang="en">Let’s chat</span>
+          </ChatLink>
+        </div>
+        <div className={cn("aspect-(--showcase-ratio)", mediaFrame)}>
+          <Image
+            src={heroImage.src}
+            alt={heroImage.alt}
+            fill
+            sizes="(min-width: 1200px) 1136px, 100vw"
+            preload
+            fetchPriority="high"
+            className={cn("object-cover", styles.showcase)}
+          />
+        </div>
+      </figure>
     </section>
   );
 }

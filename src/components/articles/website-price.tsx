@@ -1,29 +1,15 @@
-import { annualRates } from "@/config/infrastructure";
+import type { websitePackages } from "@/config/pricing";
 import { estimate, formatRupiah } from "@/lib/pricing";
 
 export function WebsitePrice({
   service,
-  field,
 }: {
-  service: string;
-  field: "service" | "domain" | "hosting" | "total" | "renewal";
+  service: (typeof websitePackages)[number]["id"];
 }) {
-  const example = estimate({
-    serviceId: service,
-    mode: "online",
-    hosting: "none",
-    ownsDomain: false,
-  });
-  const amounts = {
-    service: example.service.price,
-    domain: annualRates.domain,
-    hosting: annualRates.hosting[example.requiredHosting].price,
-    total: example.total,
-    renewal: example.annualRenewal,
-  };
+  const result = estimate({ serviceId: service, mode: "service" });
   return (
     <span className="numeric whitespace-nowrap">
-      {formatRupiah(amounts[field])}
+      {formatRupiah(result.total)}
     </span>
   );
 }

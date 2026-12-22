@@ -4,8 +4,6 @@ import { buildWhatsAppLink, type WhatsAppContext } from "../src/lib/whatsapp";
 
 const company = {
   serviceId: "company-profile",
-  ownsDomain: false,
-  hosting: "none",
 } as const;
 const special = "Kopi & Teh + 20% ☕\nPaket A+B";
 beforeEach(() => {
@@ -30,25 +28,16 @@ function decoded(context: WhatsAppContext) {
 it.each([
   [{ type: "general" }, ["konsultasi tentang proyek saya"]],
   [
-    { type: "widget", goal: special, input: { ...company, mode: "online" } },
-    [special, "Company Profile", "Rp 1.850.000", "domain", "hosting"],
+    { type: "widget", goal: special, input: { ...company, mode: "service" } },
+    [special, "Company Profile", "Rp 1.500.000", "domain", "hosting"],
   ],
   [
     { type: "website", serviceId: "company-profile" },
-    ["Company Profile", "Rp 1.500.000", "hosting terpisah"],
+    ["Company Profile", "Rp 1.500.000", "domain dan hosting sendiri"],
   ],
   [
     { type: "custom", serviceId: "pwa-upgrade", goal: special },
     ["Upgrade PWA", "mulai Rp 2.000.000", special],
-  ],
-  [
-    { type: "online", input: { ...company, serviceId: "toko-online" } },
-    [
-      "Toko Online",
-      "mulai Rp 6.350.000",
-      "mulai Rp 3.050.000",
-      "mulai Rp 850.000 per tahun",
-    ],
   ],
   [
     { type: "bundle", input: { ...company, careId: "business" } },
@@ -68,7 +57,12 @@ it.each([
     ["Student Plus", "Rp 500.000", "template yang tersedia"],
   ],
   [
-    { type: "project", title: special, publishedSlug: "kopi" },
+    {
+      type: "project",
+      title: special,
+      label: "Concept Project",
+      publishedSlug: "kopi",
+    },
     [special, "Concept Project", "https://studio.id/projects/kopi"],
   ],
   [
@@ -96,12 +90,12 @@ it("omits unapproved savings and uses the pricing engine for an approved offer",
     type: "bundle",
     input: { ...company, careId: "business" },
   } as const;
-  expect(decoded(context)).not.toMatch(/diskon|hemat|%|3.500.000/i);
+  expect(decoded(context)).not.toMatch(/diskon|hemat|%|3.150.000/i);
   vi.spyOn(maintenance, "promoRatesApproved", "get").mockReturnValue(true);
   const message = decoded(context);
   expect(message).toContain("diskon Rp 150.000");
-  expect(message).toContain("Rp 3.500.000");
-  expect(message).toContain("Rp 2.825.000");
+  expect(message).toContain("Rp 3.150.000");
+  expect(message).toContain("Rp 2.475.000");
 });
 
 it("previews the brief before approval and excludes personal data and private links", () => {
@@ -158,22 +152,6 @@ it("omits private paths and empty fields", () => {
   ).toContain(special);
 });
 
-it("distinguishes owned, uncertain and replacement hosting", () => {
-  const owned = decoded({
-    type: "online",
-    input: { ...company, hosting: "compatible", ownsDomain: true },
-  });
-  expect(owned).toContain("Rp 1.500.000");
-  expect(owned).not.toMatch(/perpanjangan/i);
-  const uncertain = decoded({
-    type: "online",
-    input: { ...company, hosting: "unverified" },
-  });
-  expect(uncertain).toContain("perlu diperiksa");
-  expect(uncertain).toContain("Rp 1.700.000");
-  expect(uncertain).toContain("Rp 1.850.000");
-});
-
 it("keeps the monthly minimum for Care in a widget", () => {
   const message = decoded({
     type: "widget",
@@ -211,7 +189,11 @@ it("carries only the public project reference through an edited brief", () => {
   const message = decoded({
     type: "brief",
     service: "Web Application",
-    project: { title: "Stockly", publishedSlug: "stockly" },
+    project: {
+      title: "Stockly",
+      label: "Concept Project",
+      publishedSlug: "stockly",
+    },
     summary: special + "\nhttps://private.id/notes",
     approved: true,
   });
@@ -222,16 +204,15 @@ it("carries only the public project reference through an edited brief", () => {
   expect(message).not.toContain("private");
 });
 
-it("separates the widget estimate from the first payment and yearly renewal", () => {
+it("quotes only development and the initial payment in the widget", () => {
   const message = decoded({
     type: "widget",
-    input: { ...company, mode: "online", serviceId: "toko-online" },
+    input: { mode: "service", serviceId: "toko-online" },
   });
-  expect(message).toContain("estimasi total mulai Rp 6.350.000");
-  expect(message).toContain("Tagihan awal mulai Rp 3.050.000");
-  expect(message).toContain(
-    "Perpanjangan infrastruktur mulai Rp 850.000 per tahun",
-  );
+  expect(message).toContain("estimasi Rp 5.500.000");
+  expect(message).toContain("Tagihan awal Rp 2.200.000");
+  expect(message).toContain("Saya menyiapkan domain dan hosting sendiri.");
+  expect(message).not.toMatch(/perpanjangan|infrastruktur|6\.350\.000/i);
 });
 
 it("excludes pasted private paths and phone numbers with separators", () => {
@@ -255,4 +236,62 @@ it("preserves a target date alongside a filtered phone number", () => {
   expect(message).toContain("Inventaris 22/12/2026");
   expect(message).toContain("Target saya 25/12/2027.");
   expect(message).not.toContain("7461");
+});
+
+function brief(summary: string) {
+  return decoded({ type: "brief", summary, approved: true });
+}
+
+it.each([
+  "Company profile pakai Next.js dan CMS",
+  "Pakai Next.js/Laravel",
+  "Jual baju.saya butuh cepat",
+  "Lihat contoh di tokopedia.com lalu buat serupa",
+  "Bisa buat seperti tokopedia.com?",
+])("keeps public names that resemble a domain in %s", (text) => {
+  expect(brief(text)).toContain(text);
+});
+
+it.each([
+  "5.000.000 - 10.000.000",
+  "Rp 5.000.000 - 10.000.000",
+  "5.000.000 sampai 10.000.000",
+  "7500000-10000000",
+  "12.500.000",
+])("keeps the budget %s", (budget) => {
+  expect(decoded({ type: "brief", budget, approved: true })).toContain(
+    `Anggaran saya ${budget}.`,
+  );
+});
+
+it.each([
+  "Dokumen private.id/a",
+  "Dokumen docs.private.id?token=a",
+  "Dokumen private.id:8080/a",
+  "Dokumen private.js.org/a",
+  "Hubungi 0812.345.000",
+  "Hubungi +62.812.345.000",
+  "Hubungi +62 812.345.000",
+  "Hubungi 0812 345.000.000",
+  "Hubungi 812.345.678",
+  "Hubungi 081234000000",
+  "Anggaran 5.000.000 hubungi 081358927461",
+])("still drops the contact or private link in %s", (text) => {
+  expect(brief("Inventaris\n" + text)).toBe(
+    "Halo vourdev! Inventaris. Bisa dibantu?",
+  );
+});
+
+it("gives a list of brief answers its own lines", () => {
+  expect(
+    decoded({
+      type: "brief",
+      service: "Website",
+      summary:
+        "Nama usaha: Rina\nUsulan Zoom: Selasa, 5 Januari 2027, 10.00 WIB",
+      approved: true,
+    }),
+  ).toContain(
+    "Saya ingin membahas Website.\nNama usaha: Rina\nUsulan Zoom: Selasa, 5 Januari 2027, 10.00 WIB\nBisa dibantu?",
+  );
 });

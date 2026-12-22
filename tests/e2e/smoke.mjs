@@ -85,6 +85,13 @@ function canonical(html) {
   return href && new URL(decode(href)).href;
 }
 
+function shareImage(html) {
+  const content = html.match(
+    /<meta property="og:image" content="([^"]*)"/,
+  )?.[1];
+  return content && new URL(decode(content), base);
+}
+
 function checkChats(path, html) {
   const links = [...html.matchAll(/href="(https:\/\/wa\.me\/[^"]*)"/g)].map(
     ([, href]) => new URL(decode(href)),
@@ -200,6 +207,23 @@ await visitAll(legacyRedirects, async ({ source, destination }) => {
     `${source}: tidak dialihkan ke ${destination}`,
   );
 });
+
+if (production) {
+  const images = new Set();
+  for (const [path, { body }] of pages) {
+    const image = shareImage(body);
+    check(image?.origin === origin, `${path}: og:image kosong atau salah asal`);
+    if (image) images.add(image.pathname);
+  }
+  await visitAll(images, async (path) => {
+    const { response } = await get(path);
+    check(
+      response.status === 200 &&
+        response.headers.get("content-type") === "image/jpeg",
+      `${path}: gambar berbagi tidak tersedia`,
+    );
+  });
+}
 
 const { response: missing } = await get("/smoke-halaman-tidak-ada");
 check(missing.status === 404, `Rute asing: status ${missing.status}`);

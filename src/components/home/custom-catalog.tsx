@@ -1,13 +1,20 @@
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { CalendarDays, CodeXml, PencilRuler, ShieldCheck } from "lucide-react";
+import { ChatLink } from "@/components/shared/chat-link";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { DetailsDialog } from "@/components/ui/dialog";
 import {
   customPackages,
   customTerms,
+  websiteTerms,
+  recommendedCustomId,
   type customServices,
 } from "@/config/pricing";
 import { formatRupiah } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { PriceCard } from "@/components/shared/price-card";
+import { PriceBlock } from "./price-block";
+import { Facts, PriceSummary } from "./package-summary";
+import { DetailRow, Scope } from "./scope";
 
 type Service = (typeof customServices)[number];
 
@@ -16,161 +23,181 @@ const descriptions = {
     "Untuk bisnis yang membutuhkan tampilan khas dengan desain dari nol.",
   "web-app":
     "Untuk tim yang mengelola data, alur kerja, dan hak akses pengguna.",
-  pwa: "Untuk aplikasi web baru yang bisa dipasang di perangkat. Saat offline, pengguna hanya bisa membaca data tertentu.",
+  pwa: "Untuk aplikasi web baru yang bisa dipasang di perangkat.",
   mobile: "Untuk layanan yang membutuhkan aplikasi Android dan dashboard web.",
 };
 
-function Discuss({ service }: { service: Service }) {
-  const chat = buildWhatsAppLink({ type: "custom", serviceId: service.id });
+/** The points that set each service apart. The full scope is in the dialog. */
+const highlights = {
+  "custom-website": [
+    "Desain Figma dari nol untuk 5 halaman",
+    "Formulir email, SEO, dan analitik",
+  ],
+  "web-app": [
+    "3 modul sederhana dan 2 peran pengguna",
+    "Dashboard, database, dan API",
+  ],
+  pwa: [
+    "Semua cakupan Web Application",
+    "Bisa dipasang, dengan notifikasi push",
+  ],
+  mobile: [
+    "15 layar dengan Flutter atau React Native",
+    "Backend, dashboard, dan pengajuan Play Store",
+  ],
+};
+
+function Discuss({
+  service,
+  variant = "default",
+}: {
+  service: Service;
+  variant?: "default" | "blue";
+}) {
   return (
-    <details name="diskusi-custom">
-      <Button variant="secondary" asChild className="w-full">
-        <summary className="list-none [&::-webkit-details-marker]:hidden">
-          <MessageCircle aria-hidden />
-          {service.id === "pwa-upgrade"
-            ? "Diskusikan upgrade"
-            : "Diskusikan proyek"}
+    <Button variant={variant} asChild className="w-full px-actions">
+      <a href={`/kontak?service=${service.id}`}>
+        {service.id === "pwa-upgrade"
+          ? "Diskusikan upgrade"
+          : "Diskusikan proyek"}
+        <span className="sr-only"> {service.name}</span>
+      </a>
+    </Button>
+  );
+}
+
+function ChatButton({ service }: { service: Service }) {
+  return (
+    <Button asChild variant="light-gray">
+      <ChatLink
+        chat={buildWhatsAppLink({ type: "custom", serviceId: service.id })}
+      >
+        <span>
+          Konsultasi via WhatsApp
           <span className="sr-only"> {service.name}</span>
-        </summary>
-      </Button>
-      <div className="mt-field space-y-label">
-        <p className="text-help text-text-muted">Pratinjau pesan WhatsApp</p>
-        <p>{chat.message}</p>
-        {chat.href && (
-          <>
-            <p className="text-help text-text-muted">
-              Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
-            </p>
-            <Button asChild>
-              <a href={chat.href}>
-                Buka WhatsApp <ArrowUpRight aria-hidden />
-              </a>
-            </Button>
-          </>
+        </span>
+      </ChatLink>
+    </Button>
+  );
+}
+
+function ServiceScope({ service }: { service: Service }) {
+  const upgrade = service.id === "pwa-upgrade";
+  return (
+    <>
+      <Facts
+        items={[
+          [
+            CalendarDays,
+            "Pengerjaan",
+            `${service.workingDays.join("–")} hari kerja`,
+          ],
+          ...(upgrade
+            ? []
+            : ([
+                [
+                  PencilRuler,
+                  "Revisi desain",
+                  `${customTerms.designRevisions}x`,
+                ],
+                [
+                  CodeXml,
+                  "Revisi pengembangan",
+                  `${service.developmentRevisions}x`,
+                ],
+              ] as const)),
+          [ShieldCheck, "Garansi", `${service.warrantyDays} hari kalender`],
+        ]}
+      />
+      <Scope title="Termasuk dalam paket" items={service.included} />
+      <Scope excluded title="Di luar paket" items={service.excluded} />
+    </>
+  );
+}
+
+const pair = "flex flex-wrap gap-actions *:flex-1 *:basis-56";
+
+function Details({ service }: { service: (typeof customPackages)[number] }) {
+  return (
+    <DetailsDialog
+      name={service.name}
+      eyebrow="Rincian paket"
+      footer={
+        <div className={pair}>
+          <Discuss service={service} variant="blue" />
+          <ChatButton service={service} />
+        </div>
+      }
+    >
+      <div className="grid gap-glyph numeric">
+        <PriceSummary
+          label="Mulai"
+          amount={service.price}
+          note={customTerms.quotation}
+        />
+        <ServiceScope service={service} />
+        <DetailRow title="Hasil dan DP">
+          <div className="grid gap-actions text-text-secondary">
+            <p>{customTerms.included.join(". ")}.</p>
+            <p>{customTerms.payment}</p>
+          </div>
+        </DetailRow>
+        {service.id === "pwa" && (
+          <div
+            data-package={service.upgrade.id}
+            data-price={service.upgrade.price}
+            className="grid gap-glyph border-t border-separator pt-glyph"
+          >
+            <div>
+              <h3 className="text-package">{service.upgrade.name}</h3>
+              <p className="mt-label text-text-secondary">
+                Mulai {formatRupiah(service.upgrade.price)}
+              </p>
+            </div>
+            <ServiceScope service={service.upgrade} />
+            <div className={pair}>
+              <Discuss service={service.upgrade} />
+              <ChatButton service={service.upgrade} />
+            </div>
+          </div>
         )}
       </div>
-    </details>
-  );
-}
-
-function Schedule({ service }: { service: Service }) {
-  return (
-    <dl className="space-y-label text-help">
-      <div className="flex flex-wrap justify-between gap-label">
-        <dt>Pengerjaan</dt>
-        <dd>{service.workingDays.join("–")} hari kerja</dd>
-      </div>
-      {service.id !== "pwa-upgrade" && (
-        <>
-          <div className="flex flex-wrap justify-between gap-label">
-            <dt>Revisi desain</dt>
-            <dd>{customTerms.designRevisions} putaran</dd>
-          </div>
-          <div className="flex flex-wrap justify-between gap-label">
-            <dt>Revisi pengembangan</dt>
-            <dd>{service.developmentRevisions} putaran</dd>
-          </div>
-        </>
-      )}
-      <div className="flex flex-wrap justify-between gap-label">
-        <dt>Garansi</dt>
-        <dd>{service.warrantyDays} hari kalender</dd>
-      </div>
-    </dl>
-  );
-}
-
-function Scope({ service }: { service: Service }) {
-  return (
-    <div className="space-y-field pb-field">
-      <ul className="list-disc space-y-label ps-5">
-        {service.included.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
-      {service.excluded.length > 0 && service.id !== "mobile" && (
-        <div>
-          <h4 className="font-semibold">Di luar paket</h4>
-          {service.excluded.map((line) => (
-            <p key={line}>{line}</p>
-          ))}
-        </div>
-      )}
-    </div>
+    </DetailsDialog>
   );
 }
 
 export function CustomCatalog() {
   return (
-    <>
-      <p className="mb-group max-w-article text-text-muted">
-        {customTerms.quotation} {customTerms.excluded.join(", ")} dihitung
-        terpisah.
-      </p>
-      <div className="grid gap-gutter tablet:grid-cols-2">
+    <PriceBlock
+      id="harga-custom"
+      title="Website dan aplikasi custom"
+      intro={`${customTerms.quotation} ${websiteTerms.clientHosting} ${customTerms.excluded.join(", ")} dihitung terpisah.`}
+    >
+      <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-4">
         {customPackages.map((service) => (
-          <Card key={service.id} className="flex flex-col">
-            <article
-              data-package={service.id}
-              data-price={service.price}
-              className="flex flex-1 flex-col numeric"
-            >
-              <h3 className="text-package">{service.name}</h3>
-              <p className="mt-label text-text-muted">
-                {descriptions[service.id]}
-              </p>
-              <p className="mt-glyph text-help">
-                Mulai{" "}
-                <span className="price block">
-                  {formatRupiah(service.price)}
-                </span>
-              </p>
-              {service.id === "mobile" && (
-                <p className="mt-field text-text-muted">
-                  {service.excluded.join(" ")}
-                </p>
-              )}
-              {service.id === "pwa" && (
-                <details
-                  data-package={service.upgrade.id}
-                  data-price={service.upgrade.price}
-                  className="mt-field"
-                >
-                  <summary className="min-h-target cursor-pointer py-label text-control text-link underline underline-offset-4">
-                    {service.upgrade.name} · Mulai{" "}
-                    <span className="whitespace-nowrap">
-                      {formatRupiah(service.upgrade.price)}
-                    </span>
-                  </summary>
-                  <Scope service={service.upgrade} />
-                  <Schedule service={service.upgrade} />
-                  <div className="mt-field">
-                    <Discuss service={service.upgrade} />
-                  </div>
-                </details>
-              )}
-              <div className="mt-auto pt-glyph">
-                <div className="border-t border-separator pt-field">
-                  {service.id === "pwa" && (
-                    <h4 className="mb-label font-semibold">PWA dari nol</h4>
-                  )}
-                  <Schedule service={service} />
-                </div>
-                <details>
-                  <summary className="min-h-action cursor-pointer py-actions text-control text-link underline underline-offset-4">
-                    Lihat rincian
-                    <span className="sr-only"> {service.name}</span>
-                  </summary>
-                  <Scope service={service} />
-                  <p className="pb-field">{customTerms.included.join(". ")}.</p>
-                  <p className="pb-field">{customTerms.payment}</p>
-                </details>
-                <Discuss service={service} />
-              </div>
-            </article>
-          </Card>
+          <PriceCard
+            key={service.id}
+            id={service.id}
+            name={service.name}
+            audience={descriptions[service.id]}
+            amount={service.price}
+            minimum
+            recommended={service.id === recommendedCustomId}
+            notes={[`Selesai ${service.workingDays.join("–")} hari kerja`]}
+            action={<Discuss service={service} />}
+            features={
+              service.id === "pwa"
+                ? [
+                    ...highlights.pwa,
+                    `Upgrade web app yang sudah ada mulai ${formatRupiah(service.upgrade.price)}`,
+                  ]
+                : highlights[service.id]
+            }
+          >
+            <Details service={service} />
+          </PriceCard>
         ))}
       </div>
-    </>
+    </PriceBlock>
   );
 }

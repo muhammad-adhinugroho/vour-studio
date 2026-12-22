@@ -57,8 +57,10 @@ export function Analytics() {
         service_id: pkg?.dataset.package as Params["service_id"],
         value: pkg?.dataset.price ? Number(pkg.dataset.price) : undefined,
       };
+      // The order dialog continues a choice that its card already reported.
       if (
         pkg &&
+        !pkg.matches("[data-order-dialog]") &&
         (chat ||
           (target.matches("summary") && !target.closest("details")?.open) ||
           target.matches(

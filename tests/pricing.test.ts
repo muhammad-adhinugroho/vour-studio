@@ -15,13 +15,11 @@ describe("Website Only", () => {
       kind: "fixed",
       serviceNet: total,
       discount: 0,
-      infrastructure: 0,
       prepaidCare: 0,
       total,
       developmentDP: dp,
       dueAtStart: dp,
       laterPayments,
-      annualRenewal: 0,
       monthlyCare: 0,
     });
   });
@@ -52,7 +50,9 @@ describe("Website Only", () => {
 
   it("rejects unsupported combinations", () => {
     const serviceId = "landing-page";
-    expect(() => estimate({ serviceId, mode: "online" })).toThrow();
+    expect(() =>
+      estimate({ serviceId, mode: "service", careId: "basic" }),
+    ).toThrow();
     expect(() =>
       estimate({ serviceId, mode: "service", careId: "pro" }),
     ).toThrow();

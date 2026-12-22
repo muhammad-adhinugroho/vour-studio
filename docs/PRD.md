@@ -10,7 +10,7 @@ Selama enam bulan pertama, utamakan UMKM dan bisnis kecil-menengah yang mencari 
 
 | Kebutuhan | Jalur terpendek | Indikator |
 |---|---|---|
-| Belum paham jenis website | Hero → konsultasi dua langkah → estimasi → WhatsApp | Rasio sesi yang menyelesaikan widget dari sesi yang memulainya |
+| Belum paham jenis website | Hero → konsultasi → estimasi → WhatsApp | Rasio sesi yang menyelesaikan widget dari sesi yang memulainya |
 | Sudah tahu paket | Katalog → rincian biaya → WhatsApp | Rasio sesi pemilih paket yang mengeklik WhatsApp |
 | Punya kebutuhan khusus | Project atau layanan → brief terisi sebagian → kirim | Rasio sesi dengan brief diterima dari sesi yang memulai brief |
 | Mencari bahan belajar | Banner → Student Pack → pilihan template → WhatsApp | Klik WhatsApp dari Student Pack |
@@ -32,12 +32,12 @@ Bahasa Indonesia, istilah Inggris seperlunya, sapaan kami–kamu, nama brand low
 | Rute | Isi wajib dan tindakan utama |
 |---|---|
 | / | Home sesuai urutan di bawah |
-| /tentang-kami | Fokus studio, siapa yang dilayani, prinsip kerja, teknologi yang benar-benar dipakai, proses, CTA konsultasi. Sembunyikan profil founder/tim sampai ada datanya |
+| /tentang-kami | Fokus studio, siapa yang dilayani, fakta singkat, layanan dan harga mulai, proses, kepemilikan aset, perawatan setelah online, prinsip kerja, teknologi yang benar-benar dipakai, CTA konsultasi. Sembunyikan profil founder/tim sampai ada datanya |
 | /projects | Grid showcase, filter Semua / Website / Web App / PWA / Mobile App, label jenis proyek, industri dan tahun bila ada. Filter kosong punya tombol reset |
-| /projects/[slug] | Hero, ikhtisar, tantangan, pendekatan, visual, fitur, teknologi, hasil terverifikasi bila ada, artikel terkait, proyek berikutnya, CTA Buat Proyek Serupa |
-| /artikel | Artikel pilihan, kategori, pencarian judul dan ringkasan, Muat Lebih Banyak, status kosong |
-| /artikel/[slug] | Cover, penulis, tanggal, estimasi baca, daftar isi, isi, bagikan, proyek terkait, artikel terkait, CTA kontekstual |
-| /kontak | Informasi kontak dan jam WIB, form tiga langkah, alternatif WhatsApp |
+| /projects/[slug] | Hero, ikhtisar, tantangan, pendekatan, visual, fitur, teknologi bila sudah dipastikan, hasil terverifikasi bila ada, artikel terkait, proyek berikutnya, CTA Buat Proyek Serupa |
+| /artikel | Artikel pilihan, lalu filter kategori dan grid, Muat Lebih Banyak |
+| /artikel/[slug] | Cover, penulis, tanggal, estimasi baca, daftar isi, isi, bagikan, artikel terkait, CTA kontekstual |
+| /kontak | Informasi kontak dan jam WIB, form lima langkah, alternatif WhatsApp |
 | /student-pack | Perbandingan dua paket, contoh template, preview, batas pendampingan, FAQ, WhatsApp |
 | /kebijakan-privasi dan /syarat-ketentuan | Penggunaan data, penyedia, masa simpan, kontak, syarat komersial dan hak pelanggan |
 | URL tidak dikenal | Status HTTP 404, tautan Home dan katalog |
@@ -48,11 +48,11 @@ Navbar sticky berisi Beranda, Tentang Kami, Projects, Artikel, Kontak dan CTA Mu
 
 | Urutan | Perilaku yang diterima |
 |---|---|
-| 01 Hero | Jam WIB aktif, status manual, headline, deskripsi, Mulai Konsultasi ke #konsultasi dan Lihat Projects ke #projects. Tampilkan satu showcase berlabel Concept Project |
+| 01 Hero | Jam WIB aktif, status manual, headline, deskripsi, Mulai Konsultasi ke #konsultasi dan Lihat Projects ke #projects. Tampilkan satu gambar mockup situs vourdev tanpa keterangan atau tautan proyek |
 | 02 Teknologi | Marquee logo teknologi yang terverifikasi. Sediakan jeda. Jangan tampilkan sebagai logo klien |
-| 03 Konsultasi | #konsultasi, dua langkah, hasil otomatis, ubah pilihan dan chat |
+| 03 Konsultasi | #konsultasi, dua pertanyaan dalam satu kartu, rekomendasi langsung berubah, chat |
 | 04 Keunggulan | #keunggulan, desain, responsivitas, harga transparan, SEO dasar, akses source code sesuai kontrak, dukungan pascapeluncuran |
-| 05 Katalog | #harga, tiga tab. Enam kartu website, empat kartu custom, tiga kartu dinamis Siap Online / Paket Hemat / Maintenance. Detail paket bisa dibuka tanpa pindah halaman. Banner Student Pack tepat di bawahnya |
+| 05 Katalog | #harga, blok harga berurutan tanpa tab. Enam kartu website, empat kartu custom, empat tingkat Care dan Paket Hemat. Tombol Pesan membuka dialog add-on dengan estimasi langsung. Detail paket terbuka dalam dialog tanpa pindah halaman. Banner Student Pack tepat di bawahnya |
 | 06 Karya | #projects, maksimal empat proyek pilihan dengan tautan detail dan Lihat Semua Projects |
 | 07 Proses | #proses, timeline tujuh tahap dalam lampiran. Sebut DP sebagai tanda jadi sebelum produksi |
 | 08 Testimoni | Nonaktif. Hilangkan section, anchor, navigasi, ruang kosong dan data ulasan. Kelak aktifkan carousel drag, swipe dan panah hanya untuk kutipan berizin |
@@ -61,36 +61,53 @@ Navbar sticky berisi Beranda, Tentang Kami, Projects, Artikel, Kontak dan CTA Mu
 
 ## 5. Keputusan pengunjung
 
-### Konsultasi dua langkah
+### Konsultasi
 
-1. Pilih kebutuhan dengan bahasa sehari-hari. Misalnya “Tampilkan produk dan terima pesanan lewat WhatsApp” mengarah ke Katalog Produk, sedangkan “Terima pembayaran online dan kelola stok” mengarah ke Toko Online.
-2. Untuk enam website, pilih belum punya infrastruktur, sudah punya domain, sudah punya hosting, sudah punya keduanya atau belum tahu. Untuk custom, pilih kebutuhan utama. Untuk maintenance, pilih jenis sistem. Untuk mahasiswa, pilih tingkat pendampingan. Jika ragu, pilih tujuan bisnis atau konsultasi umum.
+Satu kartu menanyakan apa yang ingin dibuat. Pilihannya enam paket website, website custom, aplikasi web, aplikasi Android, Student Pack atau belum yakin. PWA dan maintenance dipilih dari daftar harga.
 
-Hasil menunjukkan alasan, paket, harga tetap atau “mulai”, estimasi pengerjaan bila ada, biaya awal, perpanjangan dan yang belum termasuk. Jika belum tahu kepemilikan infrastruktur, tampilkan harga jasa dan simulasi paket lengkap secara terpisah. Jika kebutuhan belum jelas, tawarkan konsultasi tanpa memaksakan nominal. Tidak meminta data pribadi sebelum hasil. Pilihan diteruskan ke template WhatsApp.
+Hasil langsung menunjukkan paket, harga jasa tetap atau “mulai”, DP jika diketahui, serta keterangan bahwa klien menyediakan domain dan hosting sendiri untuk website dan proyek custom. Jika belum yakin, tawarkan konsultasi tanpa nominal. Tidak meminta data pribadi. Pilihan diteruskan ke template WhatsApp.
 
 ### Jalur WhatsApp
 
-Semua tautan WhatsApp wajib memiliki pesan siap edit. Tampilkan tombol melayang setelah hero, kecuali di Kontak. Pengunjung sendiri yang menekan Kirim di WhatsApp. Kartu website, bundling, maintenance dan Student Pack membuka chat langsung. Custom dan Buat Proyek Serupa membuka brief dengan konteks dan alternatif WhatsApp. Jika nomor belum tersedia, tampilkan simulasi pratinjau di development tanpa membuka nomor contoh.
+Semua tautan WhatsApp wajib memiliki pesan siap edit. Tampilkan tombol melayang setelah hero, kecuali di Kontak. Pengunjung sendiri yang menekan Kirim di WhatsApp. Kartu website, bundling, maintenance dan Student Pack membuka chat langsung. Custom dan Buat Proyek Serupa membuka brief dengan konteks dan alternatif WhatsApp. Tautan langsung membuka WhatsApp tanpa pratinjau di situs. Jika nomor dimatikan lewat environment, tautan menuju formulir brief.
 
 ### Form brief
 
-1. Pilih layanan, lalu subpaket bila relevan. Terima pilihan dari katalog atau project dan izinkan perubahan.
-2. Deskripsi wajib. Brand, fitur, URL referensi, website sekarang, infrastruktur, anggaran dan target waktu opsional. Gunakan tautan dokumen, tanpa upload. Sediakan “Belum tahu” dan “Fleksibel”.
-3. Nama, WhatsApp, metode respons dan persetujuan privasi wajib. Email wajib hanya untuk respons email. Catatan opsional. Tampilkan ringkasan yang bisa diedit, Kirim Brief dan Lanjut via WhatsApp.
+Lima langkah mengikuti mekanisme halaman brief Aje Media.
+
+1. **Bisnis** — Nama usaha, bidang, penanggung jawab dan WhatsApp wajib. Cerita usaha, tautan dan email opsional.
+2. **Tujuan & paket** — Tujuan utama dan layanan wajib. Terima pilihan dari katalog atau project dan izinkan perubahan. Paket boleh “Belum yakin, minta disarankan”.
+3. **Konten & desain** — Aset, teks, referensi dan kesan desain. Semua opsional. Gunakan tautan folder, tanpa upload.
+4. **Domain & jadwal** — Usulan tanggal dan jam Zoom serta persetujuan wajib. Domain, target online, paket Care dan catatan opsional.
+5. **Cek & kirim** — Ringkasan yang bisa diubah per langkah. Aksi utama Kirim brief ke WhatsApp, lalu Kirim lewat email dan Salin isi brief.
 
 Status sukses menyebut respons maksimal satu hari kerja. Jika pengiriman gagal, pertahankan data dan tampilkan Coba Lagi serta WhatsApp. Brief, chat dan penawaran tidak memesan slot.
 
 ## 6. Konten peluncuran
 
-Semua contoh awal memakai label **Concept Project** pada kartu, detail dan pesan referensi. Jelaskan skenario desain, tujuan dan fitur yang dirancang. Jangan menampilkan klien, dampak bisnis, URL live atau testimoni rekaan. Nama di bawah merupakan judul kerja.
+Setiap proyek memakai label **Concept Project** atau **Portofolio** pada kartu, detail dan pesan referensi. Portofolio adalah situs yang sudah ada, konsep adalah rancangan vourdev. Jelaskan kebutuhan, tujuan dan fitur yang terlihat. Jangan menulis dampak bisnis, hubungan klien, URL live atau testimoni tanpa bukti dan izin.
 
 | Konsep | Fokus demonstrasi | Pilihan Home |
 |---|---|---|
-| Rona Coffee | Landing page promosi | Ya |
-| Arunika Living | Company profile interior | Ya |
+| GoTravel | Landing page agen perjalanan | Ya |
+| Bakal Kopi | Website kedai dengan menu dan pesan meja | Ya |
+| Restro | Website restoran dengan reservasi | Ya |
+| Agency AI | Landing page agensi digital | Ya |
+| Tripzo | Pencarian destinasi | Ya |
+| Estate | Website pengembang properti | Ya |
+| Portal Ujian BPPP (portofolio) | Pendaftaran ujian | Tidak |
+| Explore Own Data (portofolio) | Portal data dan dashboard | Tidak |
+| SPMB Online (portofolio) | Penerimaan murid baru | Tidak |
+| LMP Global (portofolio) | Company profile data center | Tidak |
+| Metaversus | Landing page dunia virtual | Tidak |
+| SSO BTU (portofolio) | Halaman masuk terpusat | Tidak |
+| HooBank | Landing page pembayaran | Tidak |
+| vour.dev (portofolio) | Situs vourdev sebelumnya | Tidak |
+| Rona Coffee | Landing page promosi | Tidak |
+| Arunika Living | Company profile interior | Tidak |
 | Nusa Goods | Katalog produk | Tidak |
-| Ruang Barber | Booking satu kalender | Ya |
-| Forma Supply | Checkout toko online | Ya |
+| Ruang Barber | Booking satu kalender | Tidak |
+| Forma Supply | Checkout toko online | Tidak |
 | Stockly | Web app inventaris | Tidak |
 
 Siapkan delapan artikel awal. Daftar ini merupakan rencana editorial, bukan artikel yang sudah terbit.
@@ -108,4 +125,4 @@ Draft dan jadwal terbit mendatang tidak muncul. Topik artikel mencakup Tentang v
 
 ## 7. Data sementara
 
-Gunakan placeholder hanya untuk pratinjau internal. Domain, WhatsApp, email, kota, jam operasional, founder, tim, media sosial dan kapasitas belum diberikan. Di produksi, sembunyikan informasi opsional yang kosong. Jangan menerbitkan placeholder atau jumlah slot spekulatif. Rilis publik menunggu kontak utama dan jalur email teruji. Jadikan status generik “Konsultasikan jadwal proyek” sebagai fallback sampai pemilik mengisi ketersediaan.
+Gunakan placeholder hanya untuk pratinjau internal. Nomor WhatsApp bisnis sudah ditetapkan, yaitu 087787388296, dan domain resminya vour.dev. Email, kota, jam operasional, founder, tim, media sosial dan kapasitas belum diberikan. Di produksi, sembunyikan informasi opsional yang kosong. Jangan menerbitkan placeholder atau jumlah slot spekulatif. Rilis publik menunggu kontak utama dan jalur email teruji. Jadikan status generik “Konsultasikan jadwal proyek” sebagai fallback sampai pemilik mengisi ketersediaan.

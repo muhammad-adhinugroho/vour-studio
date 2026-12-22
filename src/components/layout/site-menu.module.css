@@ -1,0 +1,64 @@
+.icon line {
+  stroke-width: 2.5px;
+}
+.icon line:first-child {
+  transform: translateY(-3px);
+}
+.icon line:last-child {
+  transform: translateY(3px);
+}
+.drawer[open] .icon line,
+.trigger:has(+ .drawer[open]) .icon line {
+  stroke-width: 3.5px;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .icon line {
+    transition:
+      transform var(--motion-icon) var(--ease-enter),
+      stroke-width var(--motion-icon) var(--ease-enter);
+  }
+  .drawer {
+    transition:
+      clip-path var(--motion-menu-exit) var(--ease-enter),
+      overlay var(--motion-menu-exit) allow-discrete,
+      display var(--motion-menu-exit) allow-discrete;
+    clip-path: inset(0 0 100%);
+  }
+  .drawer:not([open]) {
+    pointer-events: none;
+  }
+  .drawer[open] {
+    clip-path: inset(0);
+    transition-duration: var(--motion-menu);
+  }
+  .drawer[open] .icon line {
+    transition-delay: 150ms;
+  }
+  .drawer[open] .item {
+    animation: arrive var(--motion-menu) var(--ease-enter)
+      calc(120ms + var(--order, 0) * 50ms) backwards;
+  }
+  @starting-style {
+    .drawer[open] {
+      clip-path: inset(0 0 100%);
+    }
+    .drawer[open] .icon line {
+      stroke-width: 2.5px;
+    }
+    .drawer[open] .icon line:first-child {
+      transform: translateY(-3px);
+    }
+    .drawer[open] .icon line:last-child {
+      transform: translateY(3px);
+    }
+  }
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    translate: calc(-1 * var(--shift-enter)) 0;
+  }
+}

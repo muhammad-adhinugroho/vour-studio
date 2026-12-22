@@ -1,38 +1,31 @@
-import { annualRates } from "@/config/infrastructure";
 import { businessWhatsApp, publicOrigin } from "@/config/site";
-import {
-  estimate,
-  formatRupiah,
-  minimumCareQuote,
-  type EstimateInput,
-} from "./pricing";
+import { estimate, formatRupiah, type EstimateInput } from "./pricing";
 
-type OnlineInput = Pick<
-  EstimateInput,
-  "serviceId" | "ownsDomain" | "hosting" | "cms" | "backend"
->;
 type CareId = NonNullable<EstimateInput["careId"]>;
 type Publication = { title: string; publishedSlug?: string };
+type ProjectReference = Publication & { label: string };
 
 type ChatContext =
   | { type: "general" }
-  | { type: "widget"; careSystem: string }
   | { type: "widget"; goal?: string; input?: EstimateInput }
   | { type: "website"; serviceId: string }
   | { type: "custom"; serviceId: string; goal?: string }
-  | { type: "online"; input: OnlineInput }
   | {
       type: "bundle";
-      input: OnlineInput & { careId: CareId; months?: EstimateInput["months"] };
+      input: {
+        serviceId: string;
+        careId: CareId;
+        months?: EstimateInput["months"];
+      };
     }
   | { type: "maintenance"; serviceId: string; careId: CareId; system?: string }
   | { type: "student"; serviceId: string; template?: string }
-  | ({ type: "project" } & Publication)
+  | ({ type: "project" } & ProjectReference)
   | ({ type: "article"; topic?: string } & Publication)
   | {
       type: "brief";
       service?: string;
-      project?: Publication;
+      project?: ProjectReference;
       summary?: string;
       budget?: string;
       target?: string;
@@ -40,11 +33,23 @@ type ChatContext =
     };
 
 export type WhatsAppContext =
-  ChatContext | ({ type: "share-article" } & Publication);
+  | ChatContext
+  | { type: "brief-reply"; number: string; service: string }
+  | ({ type: "share-article" } & Publication);
 
 const general = "Saya ingin konsultasi tentang proyek saya. Bisa dibantu?";
 
-// Drop whole lines containing contact details or links, including in pasted briefs.
+// Rupiah without the Rp prefix, alone or as a range. A leading zero, a plus sign
+// or neighbouring digits mean the number may be a phone number instead.
+const amount = String.raw`[1-9]\d{0,2}(?:(?:\.\d{3})*\.000|0{5,9})`;
+const gap = String.raw`[\s()./\p{Pd}]*`;
+const plainPrices = new RegExp(
+  String.raw`(?<![+\d]${gap})${amount}(?:\s*\p{Pd}\s*${amount})?(?!${gap}\d)`,
+  "gu",
+);
+
+// Drop whole lines containing contact details or private links, including in
+// pasted briefs. A bare domain stays because names such as Next.js look the same.
 function clean(value = "") {
   return value
     .split(/\r?\n/)
@@ -53,7 +58,7 @@ function clean(value = "") {
       const normalized = line.normalize("NFKC");
       if (
         !line ||
-        /[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.[a-z]{2,}\b|(?:^|[^\p{L}\p{N}])\/\S/iu.test(
+        /[{}@]|\b(?:undefined|null)\b|:\/\/|\bwww\.|\b[a-z0-9-]+\.(?!js\b)[a-z]{2,}(?:[/?#]\S|:\d)|(?:^|[^\p{L}\p{N}])\/\S/iu.test(
           normalized,
         )
       )
@@ -63,7 +68,8 @@ function clean(value = "") {
         .replace(
           /\b(?:0?[1-9]|[12]\d|3[01])\/(?:0?[1-9]|1[0-2])\/20\d{2}\b/g,
           "",
-        );
+        )
+        .replace(plainPrices, "");
       return !/(?:\d[\s()./\p{Pd}]*){8}/u.test(withoutPricesOrDates);
     })
     .join("\n");
@@ -74,116 +80,37 @@ function sentence(value?: string, prefix = "") {
   return text ? prefix + text + (/[.!?]$/.test(text) ? "" : ".") : "";
 }
 
+// A list of answers starts on its own line, a single answer stays in the sentence.
+function answers(value?: string) {
+  const text = clean(value);
+  return text.includes("\n") ? `\n${text}\n` : sentence(value);
+}
+
 function price(amount: number, minimum: boolean) {
   return (minimum ? "mulai " : "") + formatRupiah(amount);
 }
 
-function assets(input: OnlineInput) {
-  if (input.hosting === "unknown" && input.ownsDomain === undefined)
-    return "Saya belum tahu status infrastruktur saya.";
-  const domain = input.ownsDomain
-    ? "Saya sudah punya domain."
-    : "Saya membutuhkan domain.";
-  const hosting =
-    input.hosting === "none"
-      ? "Saya membutuhkan hosting."
-      : input.hosting === "unknown"
-        ? "Saya belum tahu status hosting saya."
-        : input.hosting === "unverified"
-          ? "Hosting saya perlu diperiksa."
-          : "Hosting saya sudah kompatibel.";
-  return domain + " " + hosting;
-}
+const clientHosting = "Saya menyiapkan domain dan hosting sendiri.";
 
-export type PackageContext = Extract<
-  WhatsAppContext,
-  { type: "online" | "bundle" | "maintenance" }
->;
-
-export function estimatePackage(context: PackageContext) {
-  if (context.type === "maintenance") {
-    const { serviceId, careId } = context;
-    return estimate({ mode: "care", serviceId, careId });
-  }
-  return context.type === "online"
-    ? estimate({ ...context.input, mode: "online" })
-    : estimate({ ...context.input, mode: "bundle" });
-}
-
-function payments(
-  result: ReturnType<typeof estimatePackage>,
-  addsHosting: boolean,
-) {
-  const lines: string[] = [];
-  if (result.dueAtStart !== null)
-    lines.push(
-      `Tagihan awal ${price(result.dueAtStart, result.kind === "from")}.`,
-    );
-  if (result.annualRenewal)
-    lines.push(
-      `Perpanjangan infrastruktur ${price(result.annualRenewal, addsHosting && annualRates.hosting[result.requiredHosting].kind === "from")} per tahun.`,
-    );
-  const alt = result.alternative;
-  if (alt?.total)
-    lines.push(
-      `Jika perlu menambah infrastruktur, estimasi total ${price(alt.total, alt.kind === "from")}.`,
-      ...payments(alt, true),
-    );
-  return lines;
-}
-
-function estimateScope(hosting: OnlineInput["hosting"], fallback: string) {
-  if (hosting === "unknown") return "tanpa domain dan hosting";
-  if (hosting === "unverified") return "jika hosting sesuai";
-  return fallback;
-}
-
-function onlineMessage(
-  context: Extract<WhatsAppContext, { type: "online" | "bundle" }>,
-) {
-  const input = context.input;
-  const result = estimatePackage(context);
-  const minimum = result.kind === "from";
-  const lines = [`Saya memilih ${result.service.name}.`, assets(input)];
-  const needsHosting = input.hosting === "none";
-  const minimumHosting =
-    needsHosting && annualRates.hosting[result.requiredHosting].kind === "from";
-  if (result.infrastructure) {
-    const items = [
-      !input.ownsDomain && "domain",
-      needsHosting && "hosting " + result.requiredHosting,
-    ]
-      .filter(Boolean)
-      .join(" dan ");
-    lines.push(
-      `Biaya ${items} ${price(result.infrastructure, minimumHosting)}.`,
-    );
-  }
-  if (result.care) {
-    const care = result.care;
-    lines.push(
-      `Harga jasa awal ${formatRupiah(result.service.price)}${result.discount ? " dengan diskon " + formatRupiah(result.discount) : ""}.`,
-      `Saya memilih Care ${care.name} selama ${care.months} bulan seharga ${price(result.prepaidCare, care.kind === "from")}.`,
-    );
-  }
+function bundleMessage(context: Extract<WhatsAppContext, { type: "bundle" }>) {
+  const result = estimate({ ...context.input, mode: "bundle" });
+  const { care } = result;
+  if (!care) throw new RangeError("Pilihan Care tidak valid.");
+  const lines = [
+    `Saya memilih ${result.service.name}.`,
+    clientHosting,
+    `Harga jasa awal ${formatRupiah(result.service.price)}${result.discount ? " dengan diskon " + formatRupiah(result.discount) : ""}.`,
+    `Saya memilih Care ${care.name} selama ${care.months} bulan seharga ${price(result.prepaidCare, care.kind === "from")}.`,
+  ];
   if (result.total === null)
     return [...lines, "Boleh saya minta penawaran paket?"];
-  const scope = estimateScope(
-    input.hosting,
-    result.care ? "untuk paket ini" : "untuk tahun pertama",
-  );
-  lines.push(`Estimasi total ${price(result.total, minimum)} ${scope}.`);
-  return [...lines, ...payments(result, needsHosting), "Bisa dibantu?"];
+  const minimum = result.kind === "from";
+  lines.push(`Estimasi total ${price(result.total, minimum)}.`);
+  if (result.dueAtStart !== null)
+    lines.push(`Tagihan awal ${price(result.dueAtStart, minimum)}.`);
+  return [...lines, "Bisa dibantu?"];
 }
 
-function careMessage(
-  plan: ReturnType<typeof minimumCareQuote>["plan"],
-  system: string,
-) {
-  return [
-    `Saya ingin konsultasi Care ${plan.name} dengan tarif ${price(plan.monthly, plan.kind === "from")} per bulan untuk ${system}.`,
-  ];
-}
 function publicationUrl(section: "projects" | "artikel", slug?: string) {
   const origin = publicOrigin(process.env.NEXT_PUBLIC_SITE_URL);
   return origin && slug && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)
@@ -191,11 +118,11 @@ function publicationUrl(section: "projects" | "artikel", slug?: string) {
     : null;
 }
 
-function projectReference(project: Publication) {
+function projectReference(project: ProjectReference) {
   const title = clean(project.title);
   if (!title) return "";
   const url = publicationUrl("projects", project.publishedSlug);
-  return `Saya melihat ${title} (Concept Project)${url ? " di " + url : ""}.`;
+  return `Saya melihat ${title} (${project.label})${url ? " di " + url : ""}.`;
 }
 
 function messageParts(context: ChatContext): string[] {
@@ -211,7 +138,7 @@ function messageParts(context: ChatContext): string[] {
         throw new RangeError("Paket website tidak valid.");
       return [
         `Saya tertarik paket ${result.service.name} seharga ${formatRupiah(result.service.price)}.`,
-        "Domain dan hosting terpisah.",
+        clientHosting,
         "Bagaimana proses pemesanannya?",
       ];
     }
@@ -220,21 +147,28 @@ function messageParts(context: ChatContext): string[] {
         mode: "service",
         serviceId: context.serviceId,
       });
-      if (!("infrastructurePending" in result))
+      if (!("quotation" in result.terms))
         throw new RangeError("Layanan custom tidak valid.");
       return [
         `Saya ingin membahas ${result.service.name}${result.total === null ? "" : ", " + price(result.total, true)}.`,
+        clientHosting,
         sentence(context.goal, "Kebutuhan utama saya "),
       ];
     }
-    case "online":
     case "bundle":
-      return onlineMessage(context);
+      return bundleMessage(context);
     case "maintenance": {
-      const result = estimatePackage(context);
+      const result = estimate({
+        mode: "care",
+        serviceId: context.serviceId,
+        careId: context.careId,
+      });
       if (!result.care) throw new RangeError("Pilihan Care tidak valid.");
       const system = clean(context.system) || result.service.name;
-      return careMessage(result.care, system);
+      const plan = result.care;
+      return [
+        `Saya ingin konsultasi Care ${plan.name} dengan tarif ${price(plan.monthly, plan.kind === "from")} per bulan untuk ${system}.`,
+      ];
     }
     case "student": {
       const result = estimate({
@@ -250,37 +184,21 @@ function messageParts(context: ChatContext): string[] {
       ];
     }
     case "widget": {
-      if ("careSystem" in context) {
-        const { system, plan } = minimumCareQuote(context.careSystem);
-        return careMessage(plan, system);
-      }
       const { input } = context;
       const lines = [sentence(context.goal, "Saya membutuhkan ")];
       if (input) {
         const result = estimate(input);
-        if (input.hosting) lines.push(assets(input));
-        if (input.mode === "online" && "requiredHosting" in result) {
-          const scope = estimateScope(
-            input.hosting,
-            `untuk tahun pertama dengan hosting ${result.requiredHosting}`,
-          );
-          if (result.total !== null)
-            lines.push(
-              `Rekomendasinya ${result.service.name} dengan estimasi total ${price(result.total, result.kind === "from")} ${scope}.`,
-            );
-          return [
-            ...lines,
-            ...payments(result, input.hosting === "none"),
-            "Boleh diskusi?",
-          ];
-        }
         const care = input.mode === "care" && "care" in result && result.care;
         const name = care ? "Care " + care.name : result.service.name;
         const amount = care ? result.monthlyCare : result.total;
         lines.push(
           `Rekomendasinya ${name}${amount === null ? "" : " dengan estimasi " + price(amount, result.kind === "from") + (care ? " per bulan" : "")}.`,
-          ...result.notes.map((note) => sentence(note)),
+          ...(input.mode === "service" || input.mode === "bundle"
+            ? [clientHosting]
+            : result.notes.map((note) => sentence(note))),
         );
+        if (input.mode === "service" && result.dueAtStart !== null)
+          lines.push(`Tagihan awal ${formatRupiah(result.dueAtStart)}.`);
       }
       return [...lines, "Boleh diskusi?"];
     }
@@ -304,7 +222,7 @@ function messageParts(context: ChatContext): string[] {
       return [
         sentence(context.service, "Saya ingin membahas "),
         context.project ? projectReference(context.project) : "",
-        sentence(context.summary),
+        answers(context.summary),
         sentence(context.budget, "Anggaran saya "),
         sentence(context.target, "Target saya "),
         "Bisa dibantu?",
@@ -313,6 +231,12 @@ function messageParts(context: ChatContext): string[] {
 }
 
 export function buildWhatsAppLink(context: WhatsAppContext) {
+  if (context.type === "brief-reply") {
+    const message = `Halo, kami dari vourdev. Kami ingin menindaklanjuti brief kamu tentang ${context.service}.`;
+    const url = new URL("https://wa.me/" + context.number);
+    url.searchParams.set("text", message);
+    return { message, href: url.href };
+  }
   if (context.type === "share-article") {
     const link = publicationUrl("artikel", context.publishedSlug);
     if (!link) return { href: null, message: "" };
@@ -323,7 +247,8 @@ export function buildWhatsAppLink(context: WhatsAppContext) {
   }
   const message = ["Halo vourdev!", ...messageParts(context)]
     .filter(Boolean)
-    .join(" ");
+    .join(" ")
+    .replace(/ *(\n+) */g, "$1");
   const number = businessWhatsApp(process.env.NEXT_PUBLIC_WHATSAPP);
   if (!number || (context.type === "brief" && context.approved !== true))
     return { message, href: null };

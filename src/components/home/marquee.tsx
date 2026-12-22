@@ -2,9 +2,10 @@
 
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { Button } from "@/components/ui/button";
+import { TextLink } from "@/components/ui/text-link";
 import { observeMotion } from "./motion";
 import styles from "./marquee.module.css";
+import { cn } from "@/lib/utils";
 
 export function Marquee({ children }: { children: ReactNode }) {
   const section = useRef<HTMLElement>(null);
@@ -32,21 +33,23 @@ export function Marquee({ children }: { children: ReactNode }) {
     <section
       ref={section}
       aria-labelledby="teknologi"
-      className={`mt-section ${styles.strip}`}
+      className={cn("mt-section", styles.strip)}
     >
       <div className="flex min-h-action flex-wrap items-center justify-between gap-actions">
         <h2 id="teknologi" className="text-lead font-medium">
           Teknologi yang kami gunakan
         </h2>
         {motion && (
-          <Button
-            variant="link"
-            className="px-0!"
-            onClick={() => setPaused((value) => !value)}
-          >
-            {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
-            {paused ? "Lanjutkan gerakan" : "Jeda gerakan"}
-          </Button>
+          <TextLink asChild className="text-link">
+            <button
+              type="button"
+
+              onClick={() => setPaused((value) => !value)}
+            >
+              {paused ? <Play aria-hidden /> : <Pause aria-hidden />}
+              {paused ? "Lanjutkan gerakan" : "Jeda gerakan"}
+            </button>
+          </TextLink>
         )}
       </div>
       <div className="mt-group overflow-hidden">

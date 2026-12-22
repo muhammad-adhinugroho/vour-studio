@@ -1,0 +1,30 @@
+.title {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px
+    no-repeat;
+}
+.card:focus-visible .title {
+  background-size: 100% 2px;
+}
+/* A tap leaves :hover stuck on touch screens. */
+@media (hover: hover) {
+  .card:hover .title {
+    background-size: 100% 2px;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image {
+    transition: scale var(--motion-project) var(--ease-enter);
+  }
+  .card:focus-visible .image {
+    scale: var(--scale-project);
+  }
+  .title {
+    transition: background-size var(--motion-project) var(--ease-enter);
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .card:hover .image {
+    scale: var(--scale-project);
+  }
+}

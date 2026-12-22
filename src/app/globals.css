@@ -1,81 +1,121 @@
 @import "tailwindcss" source("../");
 :root {
-  --neutral-0: #ffffff;
-  --neutral-50: #f5f5f5;
-  --neutral-200: #e5e5e5;
-  --neutral-500: #808080;
-  --neutral-650: #626262;
-  --neutral-950: #171717;
-  --blue-600: #3548ff;
-  --blue-700: #2937cb;
-  --cyan-300: #54dee5;
-  --green-600: #16834a;
-  --green-700: #126f40;
-  --red-700: #b42318;
+  --white: #ffffff;
+  --white-70: #ffffffb3;
+  --white-50: #ffffff80;
+  --white-20: #ffffff33;
+  --grey: #f6f6f6;
+  --lavender: #f5f5ff;
+  --moccasin: #ffe6be;
+  --charcoal: #2e2e2e;
+  --ink: #1d1d1d;
+  --ink-70: #1d1d1db3;
+  --ink-50: #1d1d1d80;
+  --ink-20: #1d1d1d33;
+  --ink-10: #1d1d1d1a;
+  --blue: #312ecb;
+  --blue-dark: #2623a3;
+  --purple: #a010ff;
+  --orange: #f5421b;
+  --sky: #4a7bff;
+  --violet: #a24be0;
+  --pink: #ff1a8c;
+  --whatsapp: #25d366;
+  --whatsapp-dark: #128c7e;
+  --green: #126f40;
+  --red: #b42318;
+  --red-light: #ffa399;
 }
 @theme static {
   --color-*: initial;
-  --color-canvas: var(--neutral-0);
-  --color-text-on-action: var(--neutral-0);
-  --color-text-inverse: var(--neutral-0);
-  --color-surface: var(--neutral-50);
-  --color-hover-neutral: var(--neutral-50);
-  --color-separator: var(--neutral-200);
-  --color-text-inverse-muted: var(--neutral-200);
-  --color-control-border: var(--neutral-500);
-  --color-text-muted: var(--neutral-650);
-  --color-text-hint: var(--neutral-650);
-  --color-text: var(--neutral-950);
-  --color-surface-inverse: var(--neutral-950);
-  --color-text-on-brand: var(--neutral-950);
-  --color-action: var(--blue-600);
-  --color-link: var(--blue-600);
-  --color-focus: var(--blue-600);
-  --color-action-hover: var(--blue-700);
-  --color-action-pressed: var(--blue-700);
-  --color-brand-on-dark: var(--cyan-300);
-  --color-focus-inverse: var(--cyan-300);
-  --color-availability-mark: var(--green-600);
-  --color-success-text: var(--green-700);
-  --color-error-text: var(--red-700);
-  --color-error-border: var(--red-700);
+  --color-canvas: var(--white);
+  --color-text-on-action: var(--white);
+  --color-text-inverse: var(--white);
+  --color-text-inverse-secondary: var(--white-70);
+  --color-separator-inverse: var(--white-20);
+  --color-surface: var(--grey);
+  --color-surface-tint: var(--lavender);
+  --color-label: var(--moccasin);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink-70);
+  --color-text-hint: var(--ink-70);
+  /* Below 4.5:1. Only for the wordmark descriptor and decorative numbers. */
+  --color-text-muted: var(--ink-50);
+  --color-control-border: var(--ink-50);
+  --color-separator: var(--ink-10);
+  --color-separator-hover: var(--ink-20);
+  --color-surface-inverse: var(--ink);
+  --color-surface-inverse-raised: var(--charcoal);
+  --color-action: var(--blue);
+  --color-link: var(--blue);
+  --color-focus: var(--blue);
+  --color-action-hover: var(--blue-dark);
+  --color-action-bright: var(--purple);
+  --color-accent-start: var(--orange);
+  --color-chat: var(--whatsapp);
+  --color-chat-hover: var(--whatsapp-dark);
+  --color-media-edge: oklch(0 0 0 / 0.1);
+  --color-focus-inverse: var(--white);
+  --color-success-text: var(--green);
+  --color-error-text: var(--red);
+  --color-error-border: var(--red);
   --text-*: initial;
-  --text-hero: clamp(2.75rem, 1.5rem + 5vw, 6.5rem);
-  --text-hero--line-height: 1.08;
-  --text-hero--letter-spacing: -0.02em;
+  --text-hero: clamp(2.5rem, 5.556vw, 5rem);
+  --text-hero--line-height: 1;
+  --text-hero--letter-spacing: -0.0104em;
   --text-hero--font-weight: 500;
-  --text-section: clamp(2.25rem, 1.25rem + 4vw, 5rem);
-  --text-section--line-height: 1.12;
-  --text-section--letter-spacing: -0.02em;
+  --text-section: clamp(2.25rem, 4.444vw, 4rem);
+  --text-section--line-height: 1;
+  --text-section--letter-spacing: -0.025em;
   --text-section--font-weight: 500;
-  --text-feature: clamp(1.75rem, 1.25rem + 2vw, 3rem);
-  --text-feature--line-height: 1.2;
-  --text-feature--letter-spacing: -0.015em;
-  --text-feature--font-weight: 600;
-  --text-package: clamp(1.375rem, 1rem + 1vw, 2rem);
-  --text-package--line-height: 1.25;
-  --text-package--letter-spacing: -0.01em;
-  --text-package--font-weight: 600;
-  --text-price: clamp(1.5rem, 1rem + 3cqi, 2.5rem);
-  --text-price--line-height: 1.2;
-  --text-price--letter-spacing: 0em;
-  --text-price--font-weight: 600;
-  --text-lead: clamp(1.125rem, 1rem + 0.3vw, 1.25rem);
-  --text-lead--line-height: 1.5;
-  --text-lead--letter-spacing: 0em;
-  --text-lead--font-weight: 400;
-  --text-body: clamp(1rem, 0.925rem + 0.25vw, 1.125rem);
-  --text-body--line-height: 1.6;
-  --text-body--letter-spacing: 0em;
-  --text-body--font-weight: 400;
-  --text-control: 1rem;
-  --text-control--line-height: 1.5;
+  --text-row: clamp(1.5rem, 3.611vw, 3.25rem);
+  --text-row--line-height: 1;
+  --text-row--letter-spacing: -0.0156em;
+  --text-row--font-weight: 500;
+  --text-menu: 2.5rem;
+  --text-menu--line-height: 1.1;
+  --text-menu--letter-spacing: -0.03em;
+  --text-menu--font-weight: 500;
+  --text-feature: clamp(1.75rem, 2.361vw, 2.125rem);
+  --text-feature--line-height: 1.05;
+  --text-feature--letter-spacing: -0.025em;
+  --text-feature--font-weight: 500;
+  --text-package: clamp(1.125rem, 1.667vw, 1.5rem);
+  --text-package--line-height: 1.1;
+  --text-package--letter-spacing: -0.0083em;
+  --text-package--font-weight: 500;
+  --text-quote: clamp(1.5rem, 2.5vw, 2.25rem);
+  --text-quote--line-height: 1.1;
+  --text-quote--letter-spacing: 0em;
+  --text-quote--font-weight: 500;
+  --text-question: clamp(1.125rem, 1.389vw, 1.25rem);
+  --text-question--line-height: 1.2;
+  --text-question--letter-spacing: -0.01em;
+  --text-question--font-weight: 500;
+  --text-story: clamp(1.0625rem, 1.389vw, 1.25rem);
+  --text-story--line-height: 1.4;
+  --text-story--letter-spacing: -0.01em;
+  --text-story--font-weight: 500;
+  --text-price: clamp(1.75rem, 12cqi, 3rem);
+  --text-price--line-height: 1;
+  --text-price--letter-spacing: -0.02em;
+  --text-price--font-weight: 500;
+  --text-lead: clamp(1rem, 1.25vw, 1.125rem);
+  --text-lead--line-height: 1.4;
+  --text-lead--letter-spacing: 0.0111em;
+  --text-lead--font-weight: 500;
+  --text-body: 1rem;
+  --text-body--line-height: 1.45;
+  --text-body--letter-spacing: 0.0125em;
+  --text-body--font-weight: 500;
+  --text-control: clamp(1rem, 1.25vw, 1.125rem);
+  --text-control--line-height: 1.4;
   --text-control--letter-spacing: 0em;
   --text-control--font-weight: 500;
   --text-help: 0.875rem;
-  --text-help--line-height: 1.5;
-  --text-help--letter-spacing: 0em;
-  --text-help--font-weight: 400;
+  --text-help--line-height: 1.4;
+  --text-help--letter-spacing: 0.0143em;
+  --text-help--font-weight: 500;
   --text-meta: clamp(0.8125rem, 0.75rem + 0.15vw, 0.875rem);
   --text-meta--line-height: 1.4;
   --text-meta--letter-spacing: 0.01em;
@@ -83,7 +123,7 @@
   --breakpoint-*: initial;
   --breakpoint-tablet: 48rem;
   --breakpoint-desktop: 70rem;
-  --container-page: 90rem;
+  --container-page: 75rem;
   --container-article: 68ch;
   --container-description: 48ch;
   --spacing-label: 8px;
@@ -92,50 +132,60 @@
   --spacing-intro: clamp(48px, 5vw, 64px);
   --spacing-target: 44px;
   --spacing-action: 48px;
-  --spacing-button: 24px;
+  --spacing-button: 28px;
   --spacing-actions: 12px;
   --spacing-glyph: 24px;
-  --spacing-card: clamp(24px, 2vw, 32px);
+  --spacing-card: clamp(24px, 2.25vw, 32px);
   --spacing-safe: 16px;
   --spacing-logo: clamp(24px, 2vw, 32px);
   --spacing-strip: 48px;
-  --radius-card: 16px;
-  --radius-image: clamp(12px, 1.4vw, 20px);
-  --radius-input: 12px;
-  --radius-pill: 9999px;
-  --divider: 1px;
+  --radius-button: 4px;
+  --radius-input: 4px;
+  --radius-card: 8px;
+  --radius-image: 0px;
+  --shadow-popover: 0 12px 32px rgb(29 29 29 / 0.12);
   --focus-width: 3px;
   --focus-offset: 3px;
-  --tab-indicator: 3px;
   --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
   --motion-header: 300ms;
-  --motion-menu: 350ms;
-  --motion-hero: 800ms;
-  --motion-stagger: 70ms;
+  --motion-menu: 500ms;
+  --motion-menu-exit: 300ms;
+  --motion-icon: 300ms;
+  --motion-dialog: 350ms;
+  --motion-dialog-exit: 200ms;
+  --motion-hero: 900ms;
+  --motion-stagger: 100ms;
+  --motion-row: 200ms;
+  --motion-route: 2400ms;
+  --motion-dash: 1200ms;
+  --motion-stamp: 18s;
   --motion-showcase: 900ms;
-  --motion-action: 200ms;
+  --motion-action: 300ms;
   --motion-marquee: 32s;
-  --motion-section: 500ms;
-  --motion-project: 500ms;
-  --motion-panel: 280ms;
-  --motion-price: 350ms;
+  --motion-reveal: 900ms;
+  --motion-project: 400ms;
+  --motion-panel: 350ms;
   --motion-faq: 300ms;
-  --motion-page: 200ms;
-  --shift-enter: 12px;
-  --shift-panel: 8px;
+  --shift-enter: 32px;
+  --shift-panel: 12px;
   --shift-arrow: 3px;
   --scale-showcase: 1.015;
-  --scale-project: 1.025;
-  --rotate-faq: 90deg;
+  --scale-project: 1.04;
+  --rotate-faq: 180deg;
+  --cursor: 185px;
 }
 
 @theme inline {
   --font-sans: var(--inter), system-ui, sans-serif;
-  --font-heading: var(--space), system-ui, sans-serif;
+  --font-heading: var(--outfit), system-ui, sans-serif;
   --font-mono: var(--plex), ui-monospace, monospace;
   --spacing-section: var(--section-gap);
   --spacing-gutter: var(--gutter);
   --spacing-margin: var(--margin);
+  /* Distance from the viewport edge to the content of a centered Container. */
+  --spacing-edge: calc(
+    max(0px, (100% - var(--container-page)) / 2) + var(--margin)
+  );
   --spacing-header: var(--header);
   --spacing-floating: var(--floating);
 }
@@ -143,7 +193,7 @@
 @layer base {
   :root {
     --columns: 4;
-    --margin: clamp(20px, 5vw, 24px);
+    --margin: 32px;
     --gutter: 16px;
     --section-gap: clamp(72px, 14vw, 96px);
     --header: 64px;
@@ -152,11 +202,13 @@
     --showcase-gap: 32px;
     --showcase-ratio: 4/3;
     --ring: var(--color-focus);
+    --button: var(--color-surface-inverse);
+    --button-hover: var(--color-action);
+    --button-hover-text: var(--color-text-on-action);
   }
   @media (width >= 48rem) {
     :root {
       --columns: 8;
-      --margin: 5vw;
       --gutter: 24px;
       --section-gap: 96px;
       --header: 80px;
@@ -169,7 +221,7 @@
   @media (width >= 70rem) {
     :root {
       --columns: 12;
-      --gutter: clamp(24px, 2vw, 32px);
+      --gutter: 20px;
       --section-gap: clamp(120px, 10vw, 160px);
     }
   }
@@ -207,7 +259,69 @@
 }
 @utility inverse {
   --ring: var(--color-focus-inverse);
+  --button: var(--color-surface-inverse-raised);
   @apply bg-surface-inverse text-text-inverse;
+}
+@utility on-blue {
+  --ring: var(--color-focus-inverse);
+  --button-hover: var(--color-canvas);
+  --button-hover-text: var(--ink);
+  @apply bg-action text-text-on-action;
+}
+/* A highlighted card on blue. Secondary roles keep at least 4.5:1. */
+@utility card-blue {
+  --color-text: var(--white);
+  --color-text-secondary: var(--white-70);
+  --color-link: var(--white);
+  --color-separator: var(--white-20);
+  @apply on-blue;
+}
+/* A form on a dark area. Field borders keep at least 3:1, text 4.5:1. */
+@utility inverse-form {
+  --color-text: var(--white);
+  --color-text-secondary: var(--white-70);
+  --color-text-hint: var(--white-70);
+  --color-link: var(--white);
+  --color-separator: var(--white-20);
+  --color-control-border: var(--white-50);
+  --color-surface: var(--charcoal);
+  --color-error-text: var(--red-light);
+  --color-error-border: var(--red-light);
+  color-scheme: dark;
+}
+/* Dialogs opened from a dark or blue area still sit on a white surface. */
+@utility dialog-panel {
+  --ring: var(--color-focus);
+  --button: var(--color-surface-inverse);
+  --button-hover: var(--color-action);
+  --button-hover-text: var(--color-text-on-action);
+  --color-text: var(--ink);
+  --color-text-secondary: var(--ink-70);
+  --color-link: var(--blue);
+  --color-separator: var(--ink-10);
+  @apply visible rounded-card bg-canvas text-start text-text normal-case;
+}
+/* Reserved for the hero, the closing section, the contact page and the 404 page. */
+@utility accent-warm {
+  background: linear-gradient(
+      90deg,
+      var(--color-accent-start),
+      var(--color-action) 55%,
+      var(--color-action-bright)
+    )
+    text;
+  color: transparent;
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
+}
+@utility accent-cool {
+  background: linear-gradient(90deg, var(--sky), var(--violet) 50%, var(--pink))
+    text;
+  color: transparent;
+  @media (forced-colors: active) {
+    color: CanvasText;
+  }
 }
 @utility page-grid {
   display: grid;
@@ -224,7 +338,7 @@
   @apply font-mono text-meta numeric;
 }
 @utility price {
-  @apply text-price numeric whitespace-nowrap;
+  @apply font-heading text-price numeric whitespace-nowrap;
 }
 @utility action-transition {
   @media (prefers-reduced-motion: no-preference) {

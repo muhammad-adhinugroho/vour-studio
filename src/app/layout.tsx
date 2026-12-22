@@ -5,16 +5,17 @@ import localFont from "next/font/local";
 import { readSite } from "@/config/site";
 import { Header, Footer } from "@/components/layout/shell";
 import "./globals.css";
+import { cn } from "@/lib/utils";
 
 const inter = localFont({
   src: "../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2",
   weight: "400 600",
   variable: "--inter",
 });
-const space = localFont({
-  src: "../../node_modules/@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2",
-  weight: "500 600",
-  variable: "--space",
+const outfit = localFont({
+  src: "../../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2",
+  weight: "400 500",
+  variable: "--outfit",
 });
 const plex = localFont({
   src: [
@@ -33,7 +34,7 @@ const plex = localFont({
 
 export const metadata: Metadata = {
   robots: readSite(process.env).indexable
-    ? undefined
+    ? { "max-image-preview": "large" }
     : { index: false, follow: false },
 };
 export default function RootLayout({
@@ -42,10 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   const analytics = analyticsEnabled();
+  const { email } = readSite(process.env);
   return (
     <html
       lang="id"
-      className={`${inter.variable} ${space.variable} ${plex.variable}`}
+      className={cn(inter.variable, outfit.variable, plex.variable)}
     >
       <body
         id="atas"
@@ -53,7 +55,7 @@ export default function RootLayout({
         className="flex min-h-dvh flex-col has-[dialog:modal]:overflow-hidden"
       >
         {analytics && <Analytics />}
-        <Header />
+        <Header email={email} />
         <main
           id="utama"
           tabIndex={-1}
@@ -61,7 +63,7 @@ export default function RootLayout({
         >
           {children}
         </main>
-        <Footer email={readSite(process.env).email} />
+        <Footer email={email} />
       </body>
     </html>
   );

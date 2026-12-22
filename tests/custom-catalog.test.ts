@@ -23,7 +23,8 @@ it("shows four custom cards and keeps the upgrade inside PWA", () => {
     const card = cards[index].replaceAll("&amp;", "&");
     expect(card).toContain(item.name);
     expect(card.includes("Upgrade PWA")).toBe(item.id === "pwa");
-    expect(card).toContain(item.developmentRevisions + " putaran");
+    expect(card).toContain(`>${item.developmentRevisions}x<`);
+    expect(card).not.toContain("putaran");
     for (const service of item.id === "pwa" ? [item, item.upgrade] : [item]) {
       expect(card.replace(/<[^>]*>/g, "")).toContain(
         "Mulai " + formatRupiah(service.price),
@@ -32,8 +33,7 @@ it("shows four custom cards and keeps the upgrade inside PWA", () => {
       expect(card).toContain(service.warrantyDays + " hari kalender");
       for (const text of [...service.included, ...service.excluded])
         expect(card).toContain(text);
-      const chat = buildWhatsAppLink({ type: "custom", serviceId: service.id });
-      expect(card).toContain(chat.message);
+      expect(card).toContain(`href="/kontak?service=${service.id}"`);
     }
   });
 });
@@ -41,9 +41,10 @@ it("shows four custom cards and keeps the upgrade inside PWA", () => {
 it("links each discussion to its own service and starting price when WhatsApp is configured", () => {
   vi.stubEnv("NEXT_PUBLIC_WHATSAPP", "081358927461");
   const html = renderToStaticMarkup(createElement(CustomCatalog));
-  const links = [...html.matchAll(/href="([^"]+)"/g)].map(
+  const links = [...html.matchAll(/href="(https:[^"]+)"/g)].map(
     ([, href]) => new URL(href),
   );
+  // The chat sits in the dialog only, so a card keeps two actions.
   expect(links).toHaveLength(customServices.length);
   for (const service of customServices) {
     const text = buildWhatsAppLink({

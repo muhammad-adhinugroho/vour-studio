@@ -1,0 +1,69 @@
+/* The rows inform and are not links. Hover or keyboard focus fills a row. */
+.row {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+}
+.row > p {
+  color: var(--color-text-secondary);
+}
+.row::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-action);
+  content: "";
+  transform: translateY(101%);
+}
+.row:focus-visible {
+  --ring: var(--color-focus-inverse);
+  outline-offset: calc(var(--focus-width) * -2);
+  padding-inline: 24px;
+}
+.row:focus-visible,
+.row:focus-visible > p {
+  color: var(--color-text-on-action);
+}
+.row:focus-visible::before {
+  transform: none;
+}
+
+@media (hover: hover) {
+  .row:hover,
+  .row:hover > p {
+    color: var(--color-text-on-action);
+  }
+  .row:hover {
+    padding-inline: 24px;
+  }
+  .row:hover::before {
+    transform: none;
+  }
+}
+
+/* Touch and stacked layouts keep the description in view. */
+@media (hover: hover) and (width >= 70rem) {
+  .row > p {
+    opacity: 0;
+  }
+  .row:hover > p,
+  .row:focus-visible > p {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .row {
+    transition:
+      color var(--motion-row),
+      padding-inline var(--motion-row) var(--ease-enter);
+  }
+  .row > p {
+    transition:
+      color var(--motion-row),
+      opacity var(--motion-panel) var(--ease-enter);
+  }
+  .row::before {
+    transition: transform var(--motion-panel) var(--ease-enter);
+  }
+}

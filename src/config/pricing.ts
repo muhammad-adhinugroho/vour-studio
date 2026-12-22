@@ -1,6 +1,7 @@
-export const pricingVersion = 4;
+export const pricingVersion = 5;
 
 export const websiteTerms = {
+  clientHosting: "Domain dan hosting kamu siapkan sendiri.",
   refundWorkingDays: 7,
   included: [
     "Template sesuai brand dan tampilan responsif",
@@ -195,7 +196,7 @@ export const paymentTiers = [
 export const quotationTerms = {
   payment: websiteTerms.payment,
   quotation:
-    "Ruang lingkup ditetapkan secara tertulis. Biaya infrastruktur dan DP akhir menunggu penawaran.",
+    "Ruang lingkup ditetapkan secara tertulis. Harga dan DP akhir mengikuti penawaran.",
 };
 
 export const customTerms = {
@@ -205,7 +206,7 @@ export const customTerms = {
     "Analisis dan desain sesuai paket, termasuk file Figma untuk desain yang dibuat",
     "Source code setelah pelunasan",
   ],
-  excluded: ["Server, domain, langganan eksternal dan maintenance"],
+  excluded: ["Langganan pihak ketiga dan perawatan"],
 };
 
 const applicationStandards = [
@@ -301,6 +302,8 @@ export const customPackages = [
     ],
   },
 ] as const;
+
+export const recommendedCustomId = "web-app";
 
 export const customServices = [...customPackages, pwaUpgrade] as const;
 

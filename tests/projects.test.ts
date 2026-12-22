@@ -14,6 +14,7 @@ function project(slug: string, published: boolean, at: string) {
 slug: ${slug}
 title: Contoh interior
 summary: Profil studio interior
+tagline: Profil studio
 cover: /images/arunika-living.webp
 coverAlt: Ilustrasi kursi dan lampu
 published: ${published}
@@ -64,10 +65,10 @@ it("rejects publication times without a time zone", () => {
   ).toThrow(/local\.mdx:.*publishedAt/s);
 });
 
-it("limits Home to four featured projects in editorial order with slug ties", () => {
+it("limits Home to six featured projects in editorial order with slug ties", () => {
   const projects = selectPublishedProjects(
-    ["zulu", "echo", "alpha", "charlie", "delta", "bravo"].map((slug) =>
-      project(slug, true, "2025-01-01T00:00:00Z"),
+    ["zulu", "echo", "alpha", "charlie", "delta", "bravo", "golf", "hotel"].map(
+      (slug) => project(slug, true, "2025-01-01T00:00:00Z"),
     ),
     cutoff,
   );
@@ -78,6 +79,8 @@ it("limits Home to four featured projects in editorial order with slug ties", ()
     "bravo",
     "charlie",
     "delta",
+    "golf",
+    "hotel",
     "echo",
   ]);
 });
@@ -88,20 +91,34 @@ function linkedProjects(html: string) {
   );
 }
 
-it("links the hero and four featured concepts to published details from Home", async () => {
+const featured = [
+  "gotravel",
+  "bakal-kopi",
+  "restro",
+  "agency-ai",
+  "tripzo",
+  "estate",
+];
+
+const more = [
+  "portal-ujian-bppp",
+  "eod",
+  "spmb-online",
+  "lmp-global",
+  "metaversus",
+  "sso-btu",
+  "hoobank",
+  "vourdev-2025",
+];
+
+it("links all six concepts to published details from Home", async () => {
   const { default: Home } = await import("../src/app/page");
   const html = renderToStaticMarkup(createElement(Home));
-  const hero = html.split('id="hero"')[1].split("</section>")[0];
-  expect(hero).toContain('href="/projects/arunika-living"');
-  expect(hero).toContain("Concept Project");
   const showcase = html.split('id="projects"')[1].split("</section>")[0];
-  expect(linkedProjects(showcase)).toEqual([
-    "rona-coffee",
-    "arunika-living",
-    "ruang-barber",
-    "forma-supply",
-  ]);
-  expect(showcase).toContain('href="/projects"');
+  expect(linkedProjects(showcase)).toEqual(featured);
+  expect(showcase.match(/Concept Project/g)).toHaveLength(6);
+  expect(showcase).toContain("Website kedai dengan menu dan pesan meja.");
+  expect(showcase).toMatch(/href="\/projects"[^>]*>Lihat semua proyek/);
 });
 
 it("offers all service filters and links each concept once on the Projects page", async () => {
@@ -112,11 +129,15 @@ it("offers all service filters and links each concept once on the Projects page"
   }
   expect(html).toContain("Tampilkan semua proyek");
   expect(linkedProjects(html)).toEqual([
+    ...featured,
+    ...more,
+    "ruang-barber",
     "rona-coffee",
     "arunika-living",
-    "ruang-barber",
+    "stockly",
     "forma-supply",
     "nusa-goods",
-    "stockly",
   ]);
+  // Work that exists outside this site is never presented as a concept.
+  expect(html.match(/Portofolio/g)).toHaveLength(6);
 });

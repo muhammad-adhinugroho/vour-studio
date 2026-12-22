@@ -5,20 +5,22 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const styles = cva(
-  "action-transition inline-flex min-h-action min-w-target items-center justify-center gap-label rounded-pill border px-button py-2 text-control text-center cursor-pointer disabled:cursor-not-allowed disabled:bg-surface disabled:text-text-muted disabled:border-control-border [&_svg]:size-5",
+  "action-transition inline-flex min-h-action min-w-target items-center justify-center gap-label rounded-button border px-button py-3 text-control text-center cursor-pointer disabled:cursor-not-allowed disabled:bg-surface disabled:text-text-muted disabled:border-control-border [&_svg]:size-5",
   {
     variants: {
       variant: {
-        primary:
-          "border-transparent bg-action text-text-on-action hover:bg-action-hover active:bg-action-pressed",
-        secondary:
-          "border-control-border bg-canvas text-text hover:bg-hover-neutral active:bg-surface",
-        inverse:
-          "border-transparent bg-brand-on-dark text-text-on-brand hover:bg-canvas active:bg-canvas",
-        link: "border-transparent px-0 text-link underline underline-offset-4 hover:text-action-hover active:text-action-pressed",
+        blue: "border-transparent bg-action text-text-on-action hover:bg-surface-inverse",
+        default:
+          "border-transparent bg-(--button) text-text-inverse hover:bg-(--button-hover) hover:text-(--button-hover-text)",
+        white:
+          "border-transparent bg-canvas text-(--ink) hover:bg-action hover:text-text-on-action",
+        "light-gray":
+          "border-transparent bg-surface text-text hover:bg-action hover:text-text-on-action",
+        outline:
+          "border-text/25 bg-transparent text-text hover:border-transparent hover:bg-(--button-hover) hover:text-(--button-hover-text)",
       },
     },
-    defaultVariants: { variant: "primary" },
+    defaultVariants: { variant: "default" },
   },
 );
 

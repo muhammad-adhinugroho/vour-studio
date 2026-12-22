@@ -12,15 +12,30 @@ export function formatWib(now: number) {
 
 const fallback = "Konsultasikan jadwal proyek";
 
+function current(
+  validUntil: Availability["validUntil"],
+  now: number | null,
+): boolean {
+  if (now === null || !validUntil || !/(Z|[+-]\d{2}:\d{2})$/.test(validUntil))
+    return false;
+  const expiry = Date.parse(validUntil);
+  return Number.isFinite(expiry) && now < expiry;
+}
+
+export function availabilityOpen(
+  { status, validUntil }: Availability,
+  now: number | null,
+) {
+  return (
+    !current(validUntil, now) || (status !== "full" && status !== "holiday")
+  );
+}
+
 export function availabilityLabel(
   { status, slots, validUntil }: Availability,
   now: number | null,
 ) {
-  if (now === null || !validUntil || !/(Z|[+-]\d{2}:\d{2})$/.test(validUntil)) {
-    return fallback;
-  }
-  const expiry = Date.parse(validUntil);
-  if (!Number.isFinite(expiry) || now >= expiry) return fallback;
+  if (!current(validUntil, now)) return fallback;
 
   switch (status) {
     case "available":

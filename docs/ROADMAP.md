@@ -9,7 +9,7 @@
 | Fase | Estimasi | Pekerjaan dan dependensi | Syarat selesai |
 |---|---:|---|---|
 | 1. Fondasi | 2–3 hari | Siapkan Next.js, pnpm, CI, preview noindex, environment contoh, token, font, logo, layout dan navigasi | Build bersih, menu dan anchor dapat diakses lewat keyboard dan HP, kontak dummy tidak aktif |
-| 2. Mesin harga | 3–4 hari | Setelah 1, definisikan paket, add-on quote, infrastruktur, Care, DP, kalkulator dan template chat | Tabel uji harga di bawah lulus. Tidak ada hardcode harga di komponen |
+| 2. Mesin harga | 3–4 hari | Setelah 1, definisikan paket, add-on quote, Care, DP, kalkulator dan template chat | Tabel uji harga di bawah lulus. Tidak ada hardcode harga di komponen |
 | 3. Alur utama Home | 4–5 hari | Setelah 2, bangun hero, widget, tiga tab, bundling, banner Student Pack, proses, FAQ, CTA, footer dan WhatsApp | Pengunjung dapat memilih layanan sampai preview pesan dalam dua langkah. Harga konsisten. Testimoni absen |
 | 4. Konten dan halaman | 5–7 hari | Setelah 1, siapkan MDX, relasi, Tentang Kami, Projects, Artikel, Student Pack dan kebijakan. Hubungkan showcase ke Home | Enam konsep, delapan artikel dan preview template diperiksa. Tidak ada klaim fiktif. Tautan dua arah valid |
 | 5. Konversi | 3–4 hari | Setelah 2 dan 3, brief kondisional, kontak, Resend, pencegahan spam, error dan event GA4 | Mock sukses/gagal lulus tanpa email sungguhan. Uji inbox dan WhatsApp bisnis saat akun siap |
@@ -25,24 +25,22 @@ Nominal dalam rupiah. Hanya kasus H memakai asumsi promo sementara. Tagihan awal
 | ID | Pilihan | Total | DP jasa | Tagihan awal | Termin berikut |
 |---|---|---:|---:|---:|---|
 | W1 | Landing Page saja | 500.000 | 250.000 | 250.000 | 250.000 |
-| W2 | Company Profile + domain + static | 1.850.000 | 750.000 | 1.100.000 | 750.000 |
-| W3 | Company Profile sudah punya domain, tambah static | 1.650.000 | 750.000 | 900.000 | 750.000 |
-| W4 | Company Profile sudah punya hosting kompatibel, tambah domain | 1.700.000 | 750.000 | 950.000 | 750.000 |
+| W2–W4 | Company Profile dengan status domain atau hosting apa pun di brief | 1.500.000 | 750.000 | 750.000 | 750.000 |
 | W5 | Toko Online saja | 5.500.000 | 2.200.000 | 2.200.000 | 1.650.000 + 1.650.000 |
-| W6 | Toko Online + domain + dynamic minimum | 6.350.000 | 2.200.000 | 3.050.000 | 1.650.000 + 1.650.000 |
-| H1 | Company Profile + static dan domain + Business 6 bulan, 10% | 3.500.000 | 675.000 | 2.825.000 | 675.000 |
-| H2 | Toko Online + dynamic minimum dan domain + Pro 6 bulan, 10% | 8.800.000 | 2.475.000 | 6.325.000 | 2.475.000 |
+| W6 | Toko Online di hosting dinamis klien | 5.500.000 | 2.200.000 | 2.200.000 | 1.650.000 + 1.650.000 |
+| H1 | Company Profile + Business 6 bulan, 10% | 3.150.000 | 675.000 | 2.475.000 | 675.000 |
+| H2 | Toko Online + Pro 6 bulan, 10% | 7.950.000 | 2.475.000 | 5.475.000 | 2.475.000 |
 | S1 | Student Plus | 500.000 | — | 500.000 | — |
 
-Pada H2, jasa setelah diskon menjadi 4.950.000 sehingga memakai DP 50%, sekalipun total paket melebihi 5 juta. W6 dan H2 tetap menampilkan “mulai”. Untuk seluruh kombinasi, pastikan tagihan awal + seluruh termin = total, biaya berulang terpisah dan nilai tidak negatif. Pastikan promo nonaktif tidak menerapkan diskon atau menampilkan klaim hemat.
+Pada H2, jasa setelah diskon menjadi 4.950.000 sehingga memakai DP 50%, sekalipun total paket melebihi 5 juta. Untuk seluruh kombinasi, pastikan tagihan awal + seluruh termin = total, biaya berulang terpisah dan nilai tidak negatif. Pastikan promo nonaktif tidak menerapkan diskon atau menampilkan klaim hemat.
 
 ## Uji penerimaan lintas halaman
 
 | ID | Skenario | Hasil wajib |
 |---|---|---|
 | U01 | HP 360 px, tablet 768 px, desktop 1440 px, zoom 200% | Tidak ada overflow halaman atau CTA tertutup. Logo dan hero terbaca |
-| U02 | Pilih katalog WhatsApp lalu ubah ke transaksi online | Rekomendasi Katalog berubah ke Toko Online, harga dan kelas hosting ikut berubah |
-| U03 | Pilih “belum tahu”, hosting existing, custom atau Student | Ketidakpastian terlihat, tanpa biaya fiktif. Tidak ada pertanyaan hosting yang tidak relevan |
+| U02 | Pilih katalog WhatsApp lalu ubah ke transaksi online | Rekomendasi Katalog berubah ke Toko Online, harga dan DP ikut berubah |
+| U03 | Pilih “belum tahu”, custom atau Student | Ketidakpastian terlihat, tanpa biaya fiktif. Tidak ada pertanyaan hosting yang tidak relevan |
 | U04 | Ganti durasi, tab, paket lalu tekan Back | Tab dan anchor pulih, tier minimum benar, pilihan tidak kompatibel direset |
 | U05 | Buka semua CTA dengan karakter &, +, emoji dan baris baru | Decode text satu kali menghasilkan pesan utuh, tujuan valid, tanpa variabel mentah. Tidak ada auto-send |
 | U06 | Brief via project, kembali, refresh, validasi gagal, kirim dua kali | Konteks dan draft tetap ada, satu pengajuan, persetujuan wajib, email wajib kondisional |
@@ -56,9 +54,9 @@ Pada H2, jasa setelah diskon menjadi 4.950.000 sehingga memakai DP 50%, sekalipu
 ## Checklist sebelum publikasi
 
 - [ ] Pemilik memverifikasi nomor WhatsApp, domain, email tujuan dan pengirim. Nama founder, kota dan media sosial boleh tetap kosong.
-- [ ] Setujui harga domain dan kapasitas hosting aktual, persentase diskon 3/6/12 bulan atau gunakan fallback penawaran. Periksa DP dan biaya awal di penawaran serta FAQ.
+- [ ] Pastikan domain dan hosting disediakan klien dan tidak ditagih. Setujui persentase diskon 3/6/12 bulan atau gunakan fallback penawaran. Periksa DP dan biaya awal di penawaran serta FAQ.
 - [ ] Verifikasi logo dalam ukuran kecil, hak aset, visual konsep, daftar teknologi, template Student Pack yang tersedia dan artikel. Sembunyikan inventaris belum tersedia.
-- [ ] Tinjau kebijakan privasi, retensi email, syarat, garansi dan refund. Konfirmasi kapasitas respons dan pengelolaan pengingat domain.
+- [ ] Tinjau kebijakan privasi, retensi email, syarat, garansi dan refund. Konfirmasi kapasitas respons.
 - [ ] Uji tujuan WA nyata tanpa mengirim pesan otomatis. Uji email dengan inbox yang disetujui. Pastikan kunci server tidak terekspos dan mekanisme spam berfungsi.
 - [ ] Jalankan lint, typecheck, unit, E2E dan build. Uji Chrome, Safari/iOS, Android dan Firefox. Dokumentasikan UAT, performa dan temuan yang belum ditutup.
 - [ ] Pastikan domain dan HTTPS valid, preview tidak diindeks, produksi dapat diindeks, event GA4 terpisah dari klik biasa. Verifikasi Search Console dan submit sitemap.

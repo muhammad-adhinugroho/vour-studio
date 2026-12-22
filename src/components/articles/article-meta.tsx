@@ -1,3 +1,5 @@
+import { Dot } from "@/components/ui/badge";
+
 const dateFormat = new Intl.DateTimeFormat("id-ID", {
   dateStyle: "long",
   timeZone: "Asia/Jakarta",
@@ -10,15 +12,22 @@ export function ArticleMeta({
 }: {
   category: string;
   publishedAt: string;
-  minutes: number;
+  minutes?: number;
 }) {
+  const dot = <Dot className="bg-current opacity-40" />;
   return (
-    <p className="metadata flex flex-wrap gap-x-field gap-y-label text-text-muted">
-      <span className="text-link">{category}</span>
+    <p className="flex flex-wrap items-center gap-label text-help text-link numeric">
+      {category}
+      {dot}
       <time dateTime={publishedAt}>
         {dateFormat.format(new Date(publishedAt))}
       </time>
-      <span>{minutes} menit baca</span>
+      {minutes && (
+        <>
+          {dot}
+          {minutes} menit baca
+        </>
+      )}
     </p>
   );
 }

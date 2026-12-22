@@ -11,7 +11,6 @@ it.each([
   (serviceId, price, workingDays, developmentRevisions, warrantyDays) => {
     expect(estimate({ mode: "service", serviceId })).toMatchObject({
       kind: "from",
-      infrastructurePending: true,
       serviceNet: price,
       total: price,
       developmentDP: null,
@@ -33,7 +32,6 @@ it("keeps the audited upgrade under PWA with its own minimum and limits", () => 
   const upgrade = estimate({ mode: "service", serviceId: "pwa-upgrade" });
   expect(upgrade).toMatchObject({
     kind: "from",
-    infrastructurePending: true,
     serviceNet: 2_000_000,
     total: 2_000_000,
     developmentDP: null,
@@ -74,7 +72,6 @@ it.each([
       developmentDP: 0,
       laterPayments: [],
       discount: 0,
-      infrastructure: 0,
       prepaidCare: 0,
       service: { workingDays, supportDays, crudExamples, roles },
     });
@@ -87,7 +84,6 @@ it.each([
   { mode: "student", serviceId: "student-plus", months: 6 },
   { mode: "student", serviceId: "student-basic", ownsDomain: false },
   { mode: "service", serviceId: "pwa", hosting: "none" },
-  { mode: "online", serviceId: "web-app", hosting: "none", ownsDomain: false },
 ] as const)("rejects mismatched options %o", (input) => {
   expect(() => estimate(input)).toThrow(RangeError);
 });

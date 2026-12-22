@@ -1,50 +1,36 @@
 import Image from "next/image";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ChatLink } from "@/components/shared/chat-link";
 import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
 import { studentPackages } from "@/config/pricing";
 import type { publishedStudentTemplates } from "@/lib/student-templates";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const editReminder =
+const editReminder =
   "Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.";
 type StudentPackage = (typeof studentPackages)[number];
 export function StudentChat({
   item,
   template,
+  className,
 }: {
   item: StudentPackage;
   template?: string;
+  className?: string;
 }) {
   const chat = buildWhatsAppLink({
     type: "student",
     serviceId: item.id,
     template,
   });
-  const context = (
-    <span className={template ? "" : "sr-only"}>
-      {" "}
-      {item.name}
-      {template && <span className="sr-only"> untuk {template}</span>}
-    </span>
-  );
-  return chat.href ? (
-    <Button asChild variant="secondary">
-      <a href={chat.href} data-package={item.id} data-price={item.price}>
-        Buka WhatsApp{context}
-        <ArrowUpRight aria-hidden />
-      </a>
+  return (
+    <Button asChild className={className}>
+      <ChatLink chat={chat} data-package={item.id} data-price={item.price}>
+        {template ? "Buka WhatsApp " : "Pilih "}
+        {item.name}
+        {template && <span className="sr-only"> untuk {template}</span>}
+      </ChatLink>
     </Button>
-  ) : (
-    <details>
-      <Button asChild variant="secondary">
-        <summary className="list-none [&::-webkit-details-marker]:hidden">
-          <MessageCircle aria-hidden />
-          Pratinjau pesan{context}
-        </summary>
-      </Button>
-      <p className="mt-field numeric">{chat.message}</p>
-    </details>
   );
 }
 
@@ -74,19 +60,18 @@ export function StudentTemplates({
             <h3>{template.title}</h3>
             <p>{template.summary}</p>
             <h4 className="font-semibold">Yang kamu pelajari</h4>
-            <ul className="list-disc pl-5">
+            <ul className="list-disc ps-5">
               {template.learningGoals.map((goal) => (
                 <li key={goal}>{goal}</li>
               ))}
             </ul>
-            <p className="text-text-muted">
+            <p className="text-text-secondary">
               Teknologi yang digunakan — {template.stack.join(", ")}
             </p>
             <TextLink href={template.preview}>
               Lihat pratinjau {template.title}
-              <ArrowUpRight aria-hidden />
             </TextLink>
-            <p className="text-text-muted">{editReminder}</p>
+            <p className="text-text-secondary">{editReminder}</p>
             <div className="grid gap-field">
               {studentPackages
                 .filter((item) => template.packageIds.includes(item.id))

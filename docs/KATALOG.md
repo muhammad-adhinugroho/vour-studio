@@ -6,7 +6,7 @@ Semua harga dalam rupiah. Durasi pengerjaan dalam hari kerja sejak persyaratan m
 
 ## 1. Website
 
-Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, WhatsApp, SEO dasar, Google Analytics dan Search Console. Domain dan hosting terpisah. Klien menyediakan materi. Serahkan source code setelah lunas. Desain dari nol, animasi kompleks, integrasi ekstra, tambahan fitur, multibahasa dan copywriting penuh perlu penawaran tambahan.
+Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, WhatsApp, SEO dasar, Google Analytics dan Search Console. Klien menyediakan materi, domain dan hosting sendiri. Serahkan source code setelah lunas. Desain dari nol, animasi kompleks, integrasi ekstra, tambahan fitur, multibahasa dan copywriting penuh perlu penawaran tambahan.
 
 | Paket | Harga | Hari kerja | Revisi minor | Garansi | Infrastruktur / care minimum |
 |---|---:|---:|---:|---:|---|
@@ -30,7 +30,7 @@ Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, Wh
 
 ## 2. Website Custom & Aplikasi
 
-Empat kartu. Harga awal mencakup analisis dan desain sesuai paket, file Figma untuk desain yang dibuat, source code setelah lunas, serta dua putaran revisi desain. Finalisasi melalui scope tertulis. Server, domain, langganan eksternal dan maintenance terpisah.
+Empat kartu. Harga awal mencakup analisis dan desain sesuai paket, file Figma untuk desain yang dibuat, source code setelah lunas, serta dua putaran revisi desain. Finalisasi melalui scope tertulis. Klien menyediakan domain dan hosting sendiri. Langganan eksternal dan maintenance terpisah.
 
 | Kartu | Mulai | Hari kerja | Revisi development | Garansi |
 |---|---:|---:|---:|---:|
@@ -45,38 +45,26 @@ Empat kartu. Harga awal mencakup analisis dan desain sesuai paket, file Figma un
 - **Mobile Android** — Flutter atau React Native, 15 layar aplikasi unik, 3 modul sederhana, 2 role, autentikasi, profil, cache, fallback, satu jenis push, upload, backend, database dan dashboard web standar di luar kuota layar. Dua sesi training 60 menit. Build, signing, listing, screenshot dasar dan pengajuan awal Play Store. Akun dan biaya atas nama klien. Review dan persetujuan di luar kendali studio. Sembunyikan iOS dari katalog.
 - **Standar aplikasi** — Validasi server, otorisasi, penyimpanan kredensial aman, HTTPS, rate limit, error handling, backup sesuai infrastruktur, testing alur utama, UAT, dokumentasi dan deployment sesuai kontrak. Audit keamanan independen terpisah.
 
-## 3. Siap Online, Paket Hemat dan Maintenance
+## 3. Domain dan hosting klien, Paket Hemat dan Maintenance
 
-| Komponen | Tarif |
-|---|---:|
-| Domain standar per tahun | 200.000 |
-| Static Hosting per tahun | 150.000 |
-| Dynamic Hosting per tahun | mulai 650.000 |
-| Static + domain | 350.000 |
-| Dynamic + domain | mulai 850.000 |
+Klien membeli dan memperpanjang domain serta hosting langsung di penyedia pilihannya. vourdev tidak menjual atau menagih keduanya. Static dan Dynamic menunjukkan kebutuhan teknis. Status domain dan hosting di brief hanya untuk persiapan peluncuran.
 
-Biaya perpanjangan memakai tarif tahunan tanpa biaya pembuatan ulang. Domain di atas alokasi, kapasitas tambahan dan perubahan tarif perlu persetujuan. Konfirmasi biaya aktual provider sebelum publikasi. Infrastruktur existing yang kompatibel tidak ditagih lagi. Custom mengikuti penawaran. CMS aktif atau backend memakai Dynamic dan evaluasi ulang Care.
-
-**Siap Online tahun pertama** — Dengan domain dan hosting lengkap, urutan enam paket menghasilkan 850.000, 1.100.000, 1.850.000, 2.350.000, mulai 3.850.000 dan mulai 6.350.000.
-
-**Hybrid managed hosting** — Domain, data, analytics dan akun provider bisnis milik klien. Beri vourdev akses delegasi. Hosting bisa dikelola studio atau klien. Managed hosting meliputi DNS, SSL, deployment awal, monitoring dasar, backup kode, backup database mingguan untuk Dynamic, gangguan infrastruktur dan pemulihan jika backup tersedia. Maintenance menambah perawatan aplikasi. Pisahkan tanggung jawab agar pekerjaan sama tidak ditagih dua kali.
-
-Ingatkan perpanjangan H−30, H−14, H−7 dan H−1. Untuk hosting dalam kendali studio dan bila diizinkan provider, penangguhan H+7, jadwal penghapusan H+30 setelah pemberitahuan final dan kesempatan ekspor. Domain mengikuti registrar. Klien berhak memperoleh aset dan ekspor sesuai kontrak. Migrasi aktif dapat ditagihkan. Pengingat ditangani operasional, tanpa sistem penagihan otomatis di MVP.
+Domain, data, analytics dan akun penyedia milik klien. Beri vourdev akses sesuai kebutuhan peluncuran atau perawatan. Klien berhak memperoleh aset dan ekspor sesuai kontrak. Migrasi aktif dapat ditagihkan.
 
 | Care | Per bulan | Cakupan kumulatif |
 |---|---:|---|
-| Basic | 150.000 | Monitoring website, cek domain dan SSL, pengingat, backup, error ringan, teks dan gambar |
+| Basic | 150.000 | Monitoring website, cek SSL, backup, error ringan, teks dan gambar |
 | Business | 300.000 | Basic + produk, katalog, artikel, optimasi ringan, keamanan dan dependency |
 | Pro | 500.000 | Business + server, database, error server, pemulihan, troubleshooting API existing dan prioritas |
 | Custom | mulai 1.000.000 | Web app, PWA, mobile dan kebutuhan khusus sesuai penawaran |
 
-**Tanpa kuota jumlah permintaan atau menit.** Antrekan pekerjaan sesuai prioritas dalam cakupan paket dan penggunaan wajar. Fitur baru, redesign, perubahan arsitektur dan migrasi besar terpisah. Penanganan domain habis mencakup bantuan teknis dan administrasi, biaya perpanjangan tetap ditagih. Care dan garansi berjalan bersamaan setelah peluncuran atau serah terima sesuai kesepakatan. Website pihak lain perlu audit.
+**Tanpa kuota jumlah permintaan atau menit.** Antrekan pekerjaan sesuai prioritas dalam cakupan paket dan penggunaan wajar. Fitur baru, redesign, perubahan arsitektur dan migrasi besar terpisah. Care dan garansi berjalan bersamaan setelah peluncuran atau serah terima sesuai kesepakatan. Website pihak lain perlu audit.
 
-**Paket Hemat** — Pilih paket website, infrastruktur, Care minimal atau lebih tinggi dan durasi 3 / 6 / 12 bulan. Default 6 bulan. Diskon hanya untuk pembuatan website saat pembelian awal. Simulasi sementara memakai 5% / 10% / 15%. Persentase belum dikonfirmasi eksplisit. Jangan tampilkan promo produksi sebelum tarif disahkan. Maintenance dibayar penuh di muka dan diperpanjang dengan tarif normal.
+**Paket Hemat** — Pilih paket website, Care minimal atau lebih tinggi dan durasi 3 / 6 / 12 bulan. Default 6 bulan. Diskon hanya untuk pembuatan website saat pembelian awal. Simulasi sementara memakai 5% / 10% / 15%. Persentase belum dikonfirmasi eksplisit. Jangan tampilkan promo produksi sebelum tarif disahkan. Maintenance dibayar penuh di muka dan diperpanjang dengan tarif normal.
 
 ## 4. Student Pack
 
-Banner menuju /student-pack, terpisah dari tab. Manfaat utama berupa template fullstack, source code, instalasi dan pendampingan teknis. Laravel, Blade dan MySQL menjadi detail teknis, tanpa headline khusus Laravel.
+Banner menuju /student-pack, terpisah dari blok harga. Manfaat utama berupa template fullstack, source code, instalasi dan pendampingan teknis. Laravel, Blade dan MySQL menjadi detail teknis, tanpa headline khusus Laravel.
 
 | Paket | Harga | Fitur | Penyediaan / dukungan |
 |---|---:|---|---|
@@ -99,17 +87,17 @@ Untuk skema bayar penuh, pembayaran awal menggantikan DP. Respons awal maksimal 
 | Di atas 5.000.000 sampai 15.000.000 | 40% | 30% | 30% |
 | Di atas 15.000.000 | 30% | 40% | 30% |
 
-Domain, hosting, maintenance untuk durasi terpilih, serta Student Pack dibayar 100% di muka. Transfer bank atau QRIS bila tersedia, invoice PDF dan verifikasi manual di luar situs.
+Maintenance untuk durasi terpilih dan Student Pack dibayar 100% di muka. Transfer bank atau QRIS bila tersedia, invoice PDF dan verifikasi manual di luar situs.
 
 1. Konsultasi gratis dan estimasi.
 2. Quotation, ruang lingkup, deliverables, milestone, jadwal, revisi, garansi dan invoice DP.
 3. Verifikasi DP, kelengkapan materi, desain dan persetujuan.
 4. Development dan staging. Tagih termin kedua jika milestone tertulis tercapai.
 5. Uji fungsi, responsive, performa, UAT, revisi dan persetujuan.
-6. Pelunasan, deployment, domain, SSL, analytics, penyerahan akses, dokumentasi, training dan aset.
+6. Pelunasan, deployment di hosting klien, SSL, analytics, penyerahan akses, dokumentasi, training dan aset.
 7. Garansi dan maintenance sesuai perjanjian.
 
-**Revisi** — Satu putaran adalah satu kumpulan masukan dalam scope. Koreksi kesalahan implementasi tidak memakai kuota. Perubahan besar memerlukan persetujuan biaya dan waktu sebelum pekerjaan. Revisi tambahan mulai 50.000 per putaran reguler, 100.000 dinamis, 250.000 desain custom. Aplikasi dan fitur baru berdasarkan kompleksitas.
+**Revisi** — Satu putaran, ditulis “1x” di situs, adalah satu kumpulan masukan dalam scope. Koreksi kesalahan implementasi tidak memakai kuota. Perubahan besar memerlukan persetujuan biaya dan waktu sebelum pekerjaan. Revisi tambahan mulai 50.000 per putaran reguler, 100.000 dinamis, 250.000 desain custom. Aplikasi dan fitur baru berdasarkan kompleksitas.
 
 **Pembatalan** — Terima permohonan tertulis lewat email atau WhatsApp. Rinci pekerjaan aktual, milestone dan bukti biaya eksternal, lalu kembalikan bagian belum dipenuhi sesuai hak konsumen. Tidak ada DP hangus otomatis. Jika studio membatalkan, kembalikan nilai yang belum dipenuhi. Ketidaksesuaian hasil perlu dikoreksi atau diselesaikan sesuai hak klien. Refund disetujui diproses maksimal 7 hari kerja atau lebih cepat bila diwajibkan. Serahkan hasil terbayar sesuai kontrak.
 

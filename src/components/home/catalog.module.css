@@ -8,8 +8,3 @@
     display: block;
   }
 }
-
-.catalog [data-mode="online"] dd {
-  white-space: normal;
-  text-align: end;
-}

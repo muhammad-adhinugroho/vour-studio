@@ -1,99 +1,79 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { choiceRing } from "@/components/ui/control";
+import { cn } from "@/lib/utils";
 
-type Item = {
-  featured: boolean;
-  slug: string;
-  title: string;
-  summary: string;
-  category: string;
-  card: ReactNode;
-};
+type Item = { slug: string; category: string; card: ReactNode };
 const pageSize = 6;
 
-export function ArticleList({ items }: { items: Item[] }) {
-  const input = useRef<HTMLInputElement>(null);
-  const [query, setQuery] = useState("");
+/** The grid repeats the featured article only when its category is chosen, so no category comes up empty. */
+export function ArticleList({
+  items,
+  featured,
+  intro,
+}: {
+  items: Item[];
+  featured?: { slug: string; card: ReactNode };
+  intro: string;
+}) {
   const [category, setCategory] = useState("");
   const [limit, setLimit] = useState(pageSize);
   const categories = Array.from(new Set(items.map((item) => item.category)));
-  const term = query.trim().toLocaleLowerCase("id");
-  const matches = items.filter(
-    (item) =>
-      (!category || category === item.category) &&
-      [item.title, item.summary].some((value) =>
-        value.toLocaleLowerCase("id").includes(term),
-      ),
+  const matches = items.filter((item) =>
+    category ? item.category === category : item.slug !== featured?.slug,
   );
 
   return (
-    <>
-      <div className="mt-group grid gap-field tablet:grid-cols-2 [@media(scripting:none)]:hidden">
-        <label className="grid gap-label text-control">
-          Cari artikel
-          <Input
-            ref={input}
-            type="search"
-            placeholder="Judul atau ringkasan"
-            value={query}
-            onChange={(event) => {
-              setQuery(event.target.value);
-              setLimit(pageSize);
-            }}
-          />
-        </label>
-        <label className="grid gap-label text-control">
-          Kategori
-          <select
-            className="min-h-action min-w-0 rounded-input border border-control-border bg-canvas px-field"
-            value={category}
-            onChange={(event) => {
-              setCategory(event.target.value);
-              setLimit(pageSize);
-            }}
-          >
-            <option value="">Semua kategori</option>
-            {categories.map((name) => (
-              <option key={name}>{name}</option>
-            ))}
-          </select>
-        </label>
-      </div>
+    <section aria-label="Daftar artikel">
+      <p className="mt-group max-w-description">{intro}</p>
+      {featured && (
+        <div className="mt-group desktop:mt-12">{featured.card}</div>
+      )}
+      <fieldset className="mt-intro min-w-0 [@media(scripting:none)]:hidden">
+        <legend className="sr-only">Filter artikel berdasarkan kategori</legend>
+        <div className="flex flex-wrap gap-label">
+          {["", ...categories].map((name) => (
+            <label
+              key={name}
+              className={cn(
+                "action-transition relative inline-flex min-h-target cursor-pointer items-center rounded-button border border-separator px-field text-body text-text-secondary hover:border-action hover:text-link has-checked:border-action has-checked:bg-action has-checked:text-text-on-action",
+                choiceRing,
+              )}
+            >
+              <input
+                type="radio"
+                name="kategori"
+                className="sr-only"
+                checked={category === name}
+                onChange={() => {
+                  setCategory(name);
+                  setLimit(pageSize);
+                }}
+              />
+              {name || "Semua"}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <p
         role="status"
-        className="mt-field text-help text-text-muted numeric [@media(scripting:none)]:hidden"
+        className={
+          category
+            ? "mt-field text-help text-text-secondary numeric"
+            : "sr-only"
+        }
       >
-        {matches.length
-          ? `Menampilkan ${Math.min(limit, matches.length)} dari ${matches.length} artikel`
-          : "Tidak ada artikel yang cocok."}
+        Menampilkan {Math.min(limit, matches.length)} dari {matches.length}{" "}
+        artikel
       </p>
-      {!matches.length && (
-        <Button
-          className="mt-field"
-          variant="secondary"
-          onClick={() => {
-            setCategory("");
-            setQuery("");
-            setLimit(pageSize);
-            input.current?.focus();
-          }}
-        >
-          Tampilkan semua artikel
-        </Button>
-      )}
-      <ul className="mt-group grid gap-x-glyph gap-y-intro tablet:grid-cols-2 desktop:grid-cols-3">
-        {matches.map(({ slug, card, featured }, index) => (
+      <ul className="mt-group grid gap-x-gutter gap-y-intro tablet:grid-cols-2 desktop:grid-cols-3">
+        {matches.map(({ slug, card }, index) => (
           <li
             key={slug}
             className={
-              featured
-                ? "col-span-full"
-                : index >= limit
-                  ? "hidden [@media(scripting:none)]:block"
-                  : ""
+              index >= limit ? "hidden [@media(scripting:none)]:block" : ""
             }
           >
             {card}
@@ -101,14 +81,15 @@ export function ArticleList({ items }: { items: Item[] }) {
         ))}
       </ul>
       {matches.length > limit && (
-        <Button
-          className="mt-group [@media(scripting:none)]:hidden"
-          variant="secondary"
-          onClick={() => setLimit(limit + pageSize)}
-        >
-          Muat lebih banyak
-        </Button>
+        <div className="mt-intro flex justify-center [@media(scripting:none)]:hidden">
+          <Button
+            variant="light-gray"
+            onClick={() => setLimit(limit + pageSize)}
+          >
+            Muat lebih banyak
+          </Button>
+        </div>
       )}
-    </>
+    </section>
   );
 }

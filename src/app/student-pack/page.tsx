@@ -1,22 +1,29 @@
 import { Breadcrumbs } from "@/components/seo";
 import { pageMetadata } from "@/lib/seo";
-import { StudentTemplates, StudentChat, editReminder } from "./templates";
+import { LearningTiles, LibraryMockup } from "./mockups";
+import { StudentTemplates, StudentChat } from "./templates";
 import { publishedStudentTemplates } from "@/lib/student-templates";
-import { ArrowLeft } from "lucide-react";
-import { FaqItem } from "@/components/home/faq-item";
-import { FloatingChat } from "@/components/home/floating-chat";
-
+import { FaqItem } from "@/components/shared/faq-item";
+import { FloatingChat } from "@/components/shared/floating-chat";
+import { SectionHeader } from "@/components/shared/section-header";
 import { Container } from "@/components/ui/container";
-import { Card } from "@/components/ui/card";
+import { PriceCard } from "@/components/shared/price-card";
+import { Button } from "@/components/ui/button";
 import { TextLink } from "@/components/ui/text-link";
 import { studentPackages, studentTerms } from "@/config/pricing";
-import { formatRupiah } from "@/lib/pricing";
+import { lowestPrice } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata(
   "/student-pack",
   "Belajar membuat aplikasi dari template fullstack dengan source code, bantuan instalasi dan pendampingan teknis. Bandingkan Student Basic dan Student Plus.",
+  "Student Pack, Belajar dari Template Fullstack",
 );
+
+const audience = {
+  "student-basic": "Untuk memahami satu modul dari awal sampai berjalan.",
+  "student-plus": "Untuk belajar beberapa modul dengan hak akses berbeda.",
+};
 
 export default function StudentPack() {
   const templates = publishedStudentTemplates();
@@ -24,71 +31,77 @@ export default function StudentPack() {
     <Container className="pt-group pb-section tablet:pt-intro">
       <header id="hero">
         <Breadcrumbs path="/student-pack" />
-
-        <TextLink href="/#harga">
-          <ArrowLeft aria-hidden />
-          Kembali ke katalog
-        </TextLink>
-        <h1 className="mt-group">Student Pack</h1>
-        <p className="mt-group max-w-description text-lead text-text-muted">
-          Belajar membuat aplikasi dari template fullstack. Kami membantumu
-          memasang aplikasi, membaca source code dan memahami cara kerja tiap
-          modul.
-        </p>
+        <div className="page-grid mt-glyph items-center gap-y-group">
+          <div className="col-span-full desktop:col-span-5">
+            <h1>Student Pack</h1>
+            <p className="mt-glyph max-w-description text-lead text-text-secondary">
+              Belajar membuat aplikasi dari template fullstack. Kami membantumu
+              memasang aplikasi, membaca source code dan memahami cara kerja
+              tiap modul.
+            </p>
+            <div className="mt-group flex flex-wrap items-center gap-x-glyph gap-y-actions">
+              <Button variant="blue" asChild>
+                <a href="#paket">Pilih paket</a>
+              </Button>
+              <p className="numeric">Mulai {lowestPrice(studentPackages)}</p>
+            </div>
+          </div>
+          <div className="col-span-full desktop:col-span-7">
+            <LibraryMockup />
+          </div>
+        </div>
       </header>
-      <section className="mt-intro">
-        <h2>Pilih tingkat pendampingan</h2>
-        <p className="mt-field numeric">{studentTerms.payment}</p>
-        <p className="mt-field">
-          {templates.length ? (
-            <TextLink href="#template">Lihat template yang tersedia</TextLink>
-          ) : (
-            "Belum ada template yang bisa dipratinjau. Tanyakan ketersediaannya lewat paket pilihanmu."
-          )}
-        </p>
-        <p className="mt-label text-text-muted">{editReminder}</p>
-        <div className="mt-group grid gap-gutter tablet:grid-cols-2">
-          {studentPackages.map((item) => {
+      <section className="mt-section" aria-labelledby="dipelajari">
+        <h2 id="dipelajari">Yang ada di dalam template</h2>
+        <LearningTiles />
+      </section>
+      <section id="paket" tabIndex={-1} className="mt-section outline-none">
+        <SectionHeader
+          title="Pilih tingkat pendampingan"
+          intro={studentTerms.payment}
+        />
+        <div className="mt-intro grid gap-gutter tablet:grid-cols-2">
+          {studentPackages.map((item, index) => {
             const [min, max] = item.workingDays;
+            // Plus repeats the Basic scope, so only its additions are listed.
+            const below = studentPackages[index - 1];
             return (
-              <Card key={item.id} className="flex flex-col gap-group numeric">
-                <h3>{item.name}</h3>
-                <p className="price">{formatRupiah(item.price)}</p>
-                <dl className="grid gap-label">
-                  {[
-                    ["Contoh modul CRUD", item.crudExamples],
-                    ["Role pengguna", item.roles],
-                    [
-                      "Penyediaan",
-                      (min === max ? min : min + "–" + max) + " hari kerja",
-                    ],
-                    ["Dukungan teknis", item.supportDays + " hari"],
-                  ].map(([label, value]) => (
-                    <div
-                      key={label}
-                      className="flex flex-wrap justify-between gap-label border-b border-separator pb-label"
-                    >
-                      <dt>{label}</dt>
-                      <dd className="font-semibold">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-                <ul className="mb-auto list-disc space-y-label pl-5">
-                  {item.included.map((feature) => (
-                    <li key={feature}>{feature}</li>
-                  ))}
-                </ul>
-                <StudentChat item={item} />
-              </Card>
+              <PriceCard
+                key={item.id}
+                heading="h3"
+                name={item.name}
+                audience={audience[item.id]}
+                amount={item.price}
+                notes={[
+                  `Disiapkan dalam ${min === max ? min : `${min}–${max}`} hari kerja`,
+                ]}
+                action={<StudentChat item={item} className="w-full" />}
+                features={[
+                  `${item.crudExamples} contoh modul CRUD`,
+                  `${item.roles} role pengguna`,
+                  `Dukungan teknis ${item.supportDays} hari`,
+                  ...(below ? [`Semua cakupan ${below.name}`] : []),
+                  ...item.included.slice(below?.included.length ?? 0),
+                ]}
+              />
             );
           })}
         </div>
-        <p className="mt-group">{studentTerms.learning}</p>
+        <div className="mt-glyph grid max-w-article gap-label text-help text-text-secondary">
+          <p>{studentTerms.learning}</p>
+          <p>
+            {templates.length ? (
+              <TextLink href="#template">Lihat template yang tersedia</TextLink>
+            ) : (
+              "Belum ada template yang bisa dipratinjau. Tanyakan ketersediaannya lewat paket pilihanmu."
+            )}
+          </p>
+        </div>
       </section>
       {templates.length > 0 && <StudentTemplates templates={templates} />}
-      <section className="mt-section page-grid items-start gap-y-group">
-        <h2 className="col-span-full desktop:col-span-4">Tanya jawab</h2>
-        <div className="col-span-full border-t border-separator desktop:col-span-8">
+      <section className="mt-section">
+        <h2>Tanya jawab</h2>
+        <div className="mt-intro">
           <FaqItem question="Apa yang saya pelajari dari modul CRUD?">
             <p>
               Kamu belajar menambah, membaca, mengubah dan menghapus data.
@@ -104,7 +117,7 @@ export default function StudentPack() {
           </FaqItem>
           <FaqItem question="Apa batas pendampingan akademik?">
             <p>Di luar cakupan Student Pack</p>
-            <ul className="list-disc pl-5">
+            <ul className="list-disc ps-5">
               {studentTerms.excluded.map((term) => (
                 <li key={term}>{term}</li>
               ))}
@@ -112,7 +125,7 @@ export default function StudentPack() {
           </FaqItem>
         </div>
       </section>
-      <FloatingChat {...buildWhatsAppLink({ type: "general" })} />
+      <FloatingChat href={buildWhatsAppLink({ type: "general" }).href} />
     </Container>
   );
 }

@@ -1,0 +1,99 @@
+/* The whole route fits one screen. Spacing yields first on short windows. */
+.screen {
+  padding-block: clamp(20px, 5svh, 64px);
+}
+.map {
+  --route-gap: 14px;
+  --route-circle: 32px;
+  /* Half of the numbered circle, where the connector runs. */
+  --route-axis: calc(var(--route-circle) / 2);
+  margin-block: clamp(16px, 3svh, 40px) clamp(4px, 1.5svh, 20px);
+}
+.turn,
+.drop {
+  position: absolute;
+  overflow: visible;
+}
+.turn {
+  inset: var(--route-axis) 1px auto var(--route-axis);
+  width: calc(100% - var(--route-axis) - 1px);
+  height: calc(50% + var(--route-gap) / 2);
+  clip-path: inset(-4px -4px -4px 0);
+}
+.drop {
+  top: var(--route-axis);
+  left: 0;
+  width: calc(2 * var(--route-axis));
+  height: calc(100% + var(--route-gap));
+}
+.dash {
+  stroke: var(--color-action);
+  stroke-width: 2px;
+  stroke-dasharray: 6 8;
+}
+.draw {
+  stroke-dasharray: 1;
+}
+@media (width >= 70rem) {
+  .screen {
+    padding-block: clamp(24px, 7svh, 80px);
+  }
+  .map {
+    --route-gap: clamp(20px, 4.5svh, 48px);
+    --route-circle: 44px;
+    margin-block: clamp(20px, 5svh, 56px) clamp(8px, 2svh, 24px);
+  }
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  /* The connector draws itself while the steps enter, then rests. */
+  .map .turn[data-reveal="shown"] {
+    animation: none;
+  }
+  .draw {
+    transition: stroke-dashoffset var(--motion-route) var(--ease-enter);
+  }
+  .turn[data-reveal="waiting"] .draw {
+    stroke-dashoffset: 1;
+  }
+  /* Stop past the turn until the second row arrives. */
+  .turn[data-reveal="shown"]:has(+ ol > :nth-child(4)[data-reveal="waiting"])
+    .draw {
+    stroke-dashoffset: 0.58;
+  }
+  .step[data-reveal="shown"] .drop {
+    animation: drop var(--motion-reveal) var(--ease-enter) var(--motion-stagger)
+      backwards;
+  }
+  [data-reveal="shown"] .dash {
+    animation: flow var(--motion-dash) linear 4;
+  }
+  .card {
+    transition:
+      translate var(--motion-row) var(--ease-enter),
+      border-color var(--motion-action);
+  }
+  @media (hover: hover) {
+    .map:hover .dash {
+      animation: flow var(--motion-dash) linear infinite;
+    }
+    .step:hover .card {
+      border-color: var(--color-separator-hover);
+      translate: 0 -6px;
+    }
+  }
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -14px;
+  }
+}
+@keyframes drop {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

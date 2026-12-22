@@ -1,21 +1,30 @@
-@keyframes rise {
-  from {
-    transform: translateY(var(--shift-enter));
+@media (prefers-reduced-motion: no-preference) {
+  .item {
+    animation: rise var(--motion-hero) var(--ease-enter)
+      calc(var(--order, 0) * var(--motion-stagger)) backwards;
+  }
+  .showcase {
+    animation: settle var(--motion-showcase) var(--ease-enter);
+  }
+  .tab {
+    animation: peek var(--motion-hero) var(--ease-enter)
+      calc(5 * var(--motion-stagger)) backwards;
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--shift-enter));
+  }
+}
 @keyframes settle {
   from {
     transform: scale(var(--scale-showcase));
   }
 }
-
-@media (prefers-reduced-motion: no-preference) {
-  .title {
-    animation: rise var(--motion-hero) var(--ease-enter);
-  }
-
-  .showcase {
-    animation: settle var(--motion-showcase) var(--ease-enter);
+@keyframes peek {
+  from {
+    translate: 0 100%;
   }
 }

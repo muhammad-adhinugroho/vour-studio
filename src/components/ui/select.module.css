@@ -1,0 +1,83 @@
+/* Browsers without customizable selects keep the system list. */
+.select {
+  appearance: none;
+}
+
+@supports (appearance: base-select) {
+  .select,
+  .select::picker(select) {
+    appearance: base-select;
+  }
+  .select {
+    align-items: center;
+  }
+  .select::picker-icon {
+    display: none;
+  }
+  /* The list is always light, even when its form sits on a dark area. */
+  .select::picker(select) {
+    margin-block: 8px;
+    border: 1px solid var(--ink-10);
+    border-radius: var(--radius-card);
+    padding: 4px;
+    background: var(--color-canvas);
+    box-shadow: var(--shadow-popover);
+    color: var(--ink);
+    color-scheme: light;
+    overscroll-behavior: contain;
+  }
+  .select option {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    border-radius: var(--radius-button);
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .select option + option {
+    margin-top: 2px;
+  }
+  .select option::checkmark {
+    order: 1;
+  }
+  .select option:checked {
+    background: var(--color-surface-tint);
+    color: var(--blue);
+  }
+  .select option:hover,
+  .select option:focus-visible {
+    background: var(--blue);
+    color: var(--white);
+    outline: none;
+  }
+  .select:open ~ svg {
+    rotate: 180deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .select ~ svg {
+    transition: rotate var(--motion-icon) var(--ease-enter);
+  }
+  .select::picker(select) {
+    opacity: 0;
+    translate: 0 -8px;
+    transition:
+      opacity var(--motion-dialog-exit) var(--ease-enter),
+      translate var(--motion-dialog-exit) var(--ease-enter),
+      overlay var(--motion-dialog-exit) allow-discrete,
+      display var(--motion-dialog-exit) allow-discrete;
+  }
+  .select:open::picker(select) {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .select:open::picker(select) {
+      opacity: 0;
+      translate: 0 -8px;
+    }
+  }
+}

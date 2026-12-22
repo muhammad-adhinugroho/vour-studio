@@ -1,0 +1,76 @@
+/* The wrapper is a flex column, so a closed dialog can keep display: none. */
+.dialog {
+  max-height: min(92dvh, 52rem);
+  overflow: hidden;
+  border-radius: 16px;
+}
+.frame {
+  display: flex;
+  max-height: inherit;
+  flex-direction: column;
+}
+/* Positioned, so visually hidden text inside scrolls with the content. */
+.body {
+  position: relative;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+/* Zoomed or landscape screens have no room for fixed parts. */
+@media (height < 36rem) {
+  .dialog {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+  .frame {
+    max-height: none;
+  }
+  .body {
+    overflow: visible;
+  }
+}
+
+.dialog,
+.dialog::backdrop {
+  opacity: 0;
+}
+.dialog[open],
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog {
+    transform: translateY(var(--shift-panel)) scale(0.98);
+    transition:
+      opacity var(--motion-dialog-exit) var(--ease-enter),
+      transform var(--motion-dialog-exit) var(--ease-enter),
+      overlay var(--motion-dialog-exit) allow-discrete,
+      display var(--motion-dialog-exit) allow-discrete;
+  }
+  .dialog::backdrop {
+    transition:
+      opacity var(--motion-dialog-exit) var(--ease-enter),
+      overlay var(--motion-dialog-exit) allow-discrete,
+      display var(--motion-dialog-exit) allow-discrete;
+  }
+  .dialog:not([open]) {
+    pointer-events: none;
+  }
+  .dialog[open] {
+    transform: none;
+  }
+  .dialog[open],
+  .dialog[open]::backdrop {
+    transition-duration: var(--motion-dialog);
+  }
+  @starting-style {
+    .dialog[open],
+    .dialog[open]::backdrop {
+      opacity: 0;
+    }
+    .dialog[open] {
+      transform: translateY(var(--shift-panel)) scale(0.98);
+    }
+  }
+}

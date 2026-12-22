@@ -1,3 +1,4 @@
+import { mediaFrame } from "@/components/ui/media-frame";
 import { PublicationSeo } from "@/components/seo";
 import { publicationMetadata } from "@/lib/seo";
 import { ArticleSection } from "@/components/articles/article-section";
@@ -5,18 +6,18 @@ import { articlesForProject } from "@/lib/articles";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  MessageCircle,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ChatLink } from "@/components/shared/chat-link";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
-import { FloatingChat } from "@/components/home/floating-chat";
+import { WhatsAppIcon } from "@/components/ui/whatsapp-icon";
+import { TextLink } from "@/components/ui/text-link";
+import { FloatingChat } from "@/components/shared/floating-chat";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
+import { projectKinds } from "@/lib/project-kinds";
 import { publishedProjects } from "@/lib/projects";
 import { ProjectMeta } from "@/components/projects/project-meta";
+import { cn } from "@/lib/utils";
 
 export const dynamicParams = false;
 
@@ -47,6 +48,7 @@ export default async function ProjectDetail(
   const chat = buildWhatsAppLink({
     type: "project",
     title: project.title,
+    label: projectKinds[project.kind],
     publishedSlug: project.slug,
   });
   const { default: Story } = await import(
@@ -59,89 +61,90 @@ export default async function ProjectDetail(
           <PublicationSeo item={project} />
           <ProjectMeta project={project} />
           <h1 className="mt-(--hero-gap)">{project.title}</h1>
-          <p className="mt-group max-w-description text-lead text-text-muted">
+          <p className="mt-group max-w-description text-lead text-text-secondary">
             {project.summary}
           </p>
-          <div className="relative mt-(--showcase-gap) aspect-(--showcase-ratio) overflow-hidden rounded-image bg-surface">
+          <div
+            className={cn(
+              "mt-(--showcase-gap) aspect-16/10 desktop:aspect-(--showcase-ratio)",
+              mediaFrame,
+            )}
+          >
             <Image
               src={project.cover}
               alt={project.coverAlt}
               fill
               preload
               fetchPriority="high"
-              sizes="(min-width: 1600px) 1440px, 100vw"
-              className="object-cover"
+              sizes="(min-width: 1200px) 1136px, 100vw"
+              className="object-cover object-top"
             />
           </div>
         </header>
         <div className="page-grid mt-section gap-y-intro">
-          <div className="col-span-full desktop:col-span-7 [&_h2:not(:first-child)]:mt-intro [&_p]:mt-field [&_p]:max-w-article [&_p]:text-text-muted">
+          <div className="col-span-full desktop:col-span-7 [&_h2:not(:first-child)]:mt-intro [&_p]:mt-field [&_p]:max-w-article [&_p]:text-text-secondary">
             <Story />
           </div>
           <div className="col-span-full space-y-intro desktop:col-span-4 desktop:col-start-9">
             <section className="border-t border-separator pt-field">
-              <h2 className="text-package">Fitur yang dirancang</h2>
-              <ul className="mt-field list-disc space-y-label pl-field">
+              <h2 className="text-package">
+                {project.kind === "concept"
+                  ? "Fitur yang dirancang"
+                  : "Fitur utama"}
+              </h2>
+              <ul className="mt-field list-disc space-y-label ps-field">
                 {project.features.map((feature) => (
                   <li key={feature}>{feature}</li>
                 ))}
               </ul>
             </section>
-            <section className="border-t border-separator pt-field">
-              <h2 className="text-package">Pilihan teknologi</h2>
-              <p className="mt-field">{project.stack.join(", ")}</p>
-            </section>
+            {project.stack.length > 0 && (
+              <section className="border-t border-separator pt-field">
+                <h2 className="text-package">Pilihan teknologi</h2>
+                <p className="mt-field">{project.stack.join(", ")}</p>
+              </section>
+            )}
           </div>
         </div>
       </article>
-      <details
-        className="mt-intro max-w-article"
+      <div
+        className="mt-intro flex flex-wrap gap-actions"
         data-project-slug={project.slug}
         data-service={project.service}
       >
-        <Button asChild>
-          <summary className="list-none [&::-webkit-details-marker]:hidden">
-            Buat proyek serupa <MessageCircle aria-hidden />
-          </summary>
+        <Button variant="blue" asChild>
+          <a href={`/kontak?project=${project.slug}`}>Buat proyek serupa</a>
         </Button>
-        <p className="mt-field text-help text-text-muted">
-          Pratinjau pesan WhatsApp
-        </p>
-        <p className="mt-label [overflow-wrap:anywhere]">{chat.message}</p>
-        {chat.href && (
-          <>
-            <p className="mt-label text-help text-text-muted">
-              Kamu bisa mengubah pesan sebelum mengirimnya di WhatsApp.
-            </p>
-            <Button asChild variant="secondary" className="mt-field">
-              <a href={chat.href}>
-                Buka WhatsApp <ArrowUpRight aria-hidden />
-              </a>
-            </Button>
-          </>
-        )}
-      </details>
+        <Button variant="light-gray" asChild>
+          <ChatLink chat={chat}>
+            <WhatsAppIcon />
+            Konsultasi via WhatsApp
+          </ChatLink>
+        </Button>
+      </div>
       <ArticleSection articles={articlesForProject(project.slug)} />
       <nav
         aria-label="Navigasi proyek"
         className="mt-intro flex flex-wrap items-center justify-between gap-group border-t border-separator pt-group"
       >
-        <Button asChild variant="link">
+        <TextLink asChild className="text-link">
           <Link href="/projects">
             <ArrowLeft aria-hidden />
             Kembali ke Projects
           </Link>
-        </Button>
+        </TextLink>
         {next && (
           <Link href={`/projects/${next.slug}`} className="group block">
-            <span className="metadata text-text-muted">Proyek berikutnya</span>
+            <span className="metadata text-text-secondary">
+              Proyek berikutnya
+            </span>
             <span className="mt-label flex items-center gap-actions font-heading text-package group-hover:text-link">
               {next.title} <ArrowRight aria-hidden />
             </span>
           </Link>
         )}
       </nav>
-      <FloatingChat {...chat} />
+      <FloatingChat href={chat.href} />
     </Container>
   );
 }

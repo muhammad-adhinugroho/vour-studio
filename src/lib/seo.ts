@@ -2,6 +2,7 @@ import "server-only";
 import type { Metadata } from "next";
 import { publicOrigin } from "@/config/site";
 import type { Article } from "./articles";
+import { projectKinds } from "@/lib/project-kinds";
 import type { Project } from "./projects";
 
 export const pages = {
@@ -38,11 +39,26 @@ export function publicationPath(item: Article | Project) {
   return publicationSection(item) + "/" + item.slug;
 }
 
+export const shareImageSize = { width: 1200, height: 630 };
+export const homeShareImage = "/og/vourdev.jpg";
+
+/** Shown in the Home hero and shared by every page without its own cover. */
+export const heroImage = {
+  src: "/images/hero-vourdev.webp",
+  alt: "Dua laptop di atas permukaan beton, laptop depan menampilkan Beranda vourdev.",
+};
+
+export function shareImagePath(item: Article | Project) {
+  return "/og" + publicationPath(item) + ".jpg";
+}
+
 export function publicationMetadata(item: Article | Project) {
   const article = "author" in item;
   return metadataFor(
     publicationPath(item),
-    article ? item.title : item.title + " · Concept Project · " + item.industry,
+    article
+      ? item.title
+      : [item.title, projectKinds[item.kind], item.industry].join(" · "),
     item.summary,
     item,
   );
@@ -56,7 +72,7 @@ function metadataFor(
 ): Metadata {
   const title = name + " | vourdev";
   const url = siteUrl(path);
-  const image = siteUrl(item?.cover ?? "/images/brand/vourdev-logo.jpeg");
+  const image = siteUrl(item ? shareImagePath(item) : homeShareImage);
   return {
     title,
     description,
@@ -68,7 +84,14 @@ function metadataFor(
       siteName: "vourdev",
       locale: "id_ID",
       images: image
-        ? [{ url: image, alt: item?.coverAlt ?? "Logo vourdev" }]
+        ? [
+            {
+              url: image,
+              ...shareImageSize,
+              type: "image/jpeg",
+              alt: item ? `${item.title}. ${item.coverAlt}` : heroImage.alt,
+            },
+          ]
         : undefined,
       ...(item && "author" in item
         ? {

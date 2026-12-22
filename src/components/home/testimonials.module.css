@@ -1,0 +1,48 @@
+.track {
+  scrollbar-width: none;
+}
+/* The track runs past the container to the edge of the screen. */
+.drag {
+  margin-inline-end: calc(
+    min(0px, (var(--container-page) - 100vw) / 2) - var(--margin)
+  );
+}
+
+@media (pointer: fine) {
+  .drag {
+    cursor: grab;
+    user-select: none;
+  }
+  .drag:active {
+    cursor: grabbing;
+  }
+}
+
+/* Mouse dragging settles in script, so snapping stays with touch scrolling. */
+@media (pointer: coarse) {
+  .track {
+    scroll-snap-type: x mandatory;
+  }
+  .track > li {
+    scroll-snap-align: start;
+  }
+}
+
+@media (scripting: none) {
+  .track {
+    scrollbar-width: auto;
+  }
+}
+
+/* The chevrons spread while the mouse holds the track. */
+@media (prefers-reduced-motion: no-preference) {
+  .knob svg {
+    transition: translate var(--motion-icon) var(--ease-enter);
+  }
+  [data-pressed] .knob svg:first-child {
+    translate: -6px 0;
+  }
+  [data-pressed] .knob svg:last-child {
+    translate: 6px 0;
+  }
+}

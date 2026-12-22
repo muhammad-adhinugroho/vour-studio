@@ -1,49 +1,36 @@
-import { ArrowUpRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
-import { contactHref } from "@/config/navigation";
 import { websiteTerms } from "@/config/pricing";
 import { estimate, formatRupiah } from "@/lib/pricing";
-import { FaqItem } from "./faq-item";
+import { FaqItem } from "@/components/shared/faq-item";
 
 export function Faq() {
   const example = estimate({
-    mode: "online",
+    mode: "service",
     serviceId: "company-profile",
-    hosting: "none",
-    ownsDomain: false,
   });
   const { service } = example;
   return (
-    <section id="faq" className="page-grid items-start gap-y-group">
-      <h2 className="col-span-full desktop:col-span-4">Tanya jawab</h2>
-      <div className="col-span-full border-t border-separator desktop:col-span-8">
-        <FaqItem question="Berapa biaya membuat website?">
+    <section id="faq" className="mt-section">
+      <h2 data-enter className="max-w-[15ch]">
+        Pertanyaan yang sering diajukan
+      </h2>
+      <div className="mt-intro">
+        <FaqItem open question="Berapa biaya membuat website?">
           <p>
-            Biayanya tergantung pada fitur dan infrastruktur yang kamu butuhkan.
-            Misalnya, jasa pembuatan {service.name} seharga{" "}
-            {formatRupiah(service.price)}. Dengan domain baru dan hosting{" "}
-            {example.requiredHosting === "static" ? "statis" : "dinamis"}, total
-            tahun pertama menjadi {formatRupiah(example.total)}.
-          </p>
-          <p>
-            Setelah itu, biaya perpanjangan domain dan hosting diperkirakan{" "}
-            {formatRupiah(example.annualRenewal)} per tahun. Kami akan
-            mengonfirmasi tarif penyedia sebelum kamu membayar.
+            Biayanya tergantung pada fitur dan jumlah halaman yang kamu
+            butuhkan. Misalnya, jasa pembuatan {service.name} seharga{" "}
+            {formatRupiah(service.price)}. {websiteTerms.clientHosting}
           </p>
         </FaqItem>
         <FaqItem question="Berapa DP dan kapan proyek dimulai?">
           <p>{websiteTerms.payment}</p>
           <p>
-            DP dihitung dari biaya jasa setelah diskon yang berlaku. Domain,
-            hosting, perawatan selama periode pilihanmu dan Student Pack dibayar
-            penuh di muka.
+            DP dihitung dari biaya jasa setelah diskon yang berlaku. Jika kamu
+            memilih Care, biaya perawatan selama periode tersebut dibayar penuh
+            di muka. Student Pack juga dibayar penuh di muka.
           </p>
           <p>
-            Untuk contoh {service.name} dengan domain dan hosting baru, DP jasa{" "}
-            {formatRupiah(example.developmentDP)} ditambah infrastruktur{" "}
-            {formatRupiah(example.infrastructure)}. Tagihan awalnya{" "}
-            {formatRupiah(example.dueAtStart)} dan pelunasannya{" "}
+            Untuk {service.name} seharga {formatRupiah(example.total)}, kamu
+            membayar DP jasa {formatRupiah(example.developmentDP)} dan pelunasan{" "}
             {formatRupiah(example.laterPayments[0])}.
           </p>
           <p>
@@ -60,20 +47,24 @@ export function Faq() {
             Keterlambatan materi atau persetujuan bisa mengubah jadwal.
           </p>
         </FaqItem>
-        <FaqItem question="Bisa pakai domain dan hosting yang sudah saya punya?">
+        <FaqItem question="Siapa yang menyediakan domain dan hosting?">
           <p>
-            Bisa. Kami memeriksa apakah hosting kamu mendukung fitur website.
-            Domain milikmu dan hosting yang sesuai tidak kami tagih lagi. Jika
-            hosting perlu diganti, kami akan menjelaskan pilihan dan biayanya
-            lebih dulu.
+            {websiteTerms.clientHosting} Kamu membeli dan memperpanjang keduanya
+            langsung di penyedia pilihanmu. vourdev tidak menagih biaya domain
+            atau hosting.
+          </p>
+          <p>
+            Jika sudah punya hosting, kami bisa memeriksa apakah spesifikasinya
+            sesuai dengan fitur website. Untuk peluncuran, cukup berikan akses
+            yang diperlukan.
           </p>
         </FaqItem>
         <FaqItem question="Bagaimana cara mengajukan revisi?">
           <p>
-            Kumpulkan masukan dalam satu daftar untuk setiap putaran revisi.
-            Jumlah putaran mengikuti paket. Koreksi kesalahan kami tidak
-            mengurangi jatah revisi. Untuk perubahan di luar kesepakatan, kami
-            meminta persetujuan biaya dan waktu sebelum mengerjakannya.
+            Kumpulkan masukan dalam satu daftar setiap kali revisi. Jumlah
+            revisi mengikuti paket. Koreksi kesalahan kami tidak mengurangi
+            jatah revisi. Untuk perubahan di luar kesepakatan, kami meminta
+            persetujuan biaya dan waktu sebelum mengerjakannya.
           </p>
         </FaqItem>
         <FaqItem question="Apa yang terjadi jika proyek dibatalkan?">
@@ -119,21 +110,6 @@ export function Faq() {
           </p>
         </FaqItem>
       </div>
-    </section>
-  );
-}
-
-export function FinalCallToAction() {
-  return (
-    <section className="inverse mt-section">
-      <Container className="flex flex-col items-start gap-group border-b border-control-border py-intro desktop:flex-row desktop:items-center desktop:justify-between">
-        <h2 className="max-w-[16ch]">Apa yang ingin kamu buat?</h2>
-        <Button asChild variant="inverse" className="shrink-0">
-          <a href={contactHref}>
-            Ceritakan proyekmu <ArrowUpRight aria-hidden />
-          </a>
-        </Button>
-      </Container>
     </section>
   );
 }

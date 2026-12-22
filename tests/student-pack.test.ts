@@ -11,17 +11,25 @@ afterEach(() => {
 });
 
 it("offers both levels and a template inquiry without JavaScript", () => {
-  vi.stubEnv("NEXT_PUBLIC_WHATSAPP", "");
   const html = renderToStaticMarkup(createElement(StudentPack)).replaceAll(
     /\s/g,
     " ",
   );
+  const messages = Array.from(
+    html.matchAll(/href="(https:\/\/wa\.me\/[^"]+)"/g),
+    ([, href]) => new URL(href).searchParams.get("text"),
+  )
+    .join("\n")
+    .replaceAll(/\u00a0/g, " ");
   expect(html).toContain("Student Basic");
   expect(html).toContain("Rp 300.000");
   expect(html).toContain("100% di muka");
-  expect(html).toContain("Student Plus seharga Rp 500.000");
-  expect(html).toContain("Apa saja pilihan template yang tersedia?");
-  expect(html).toContain('href="/#harga"');
+  expect(messages).toContain("Student Plus seharga Rp 500.000");
+  expect(messages).toContain("Apa saja pilihan template yang tersedia?");
+  expect(html).not.toContain("Kembali ke katalog");
+  expect(html).toContain("Semua cakupan Student Basic");
+  expect(html).toContain("Ilustrasi formulir tambah buku");
+  expect(html).not.toContain("Tampilan template bisa berbeda");
 });
 
 it("only previews published templates for compatible packages", () => {
