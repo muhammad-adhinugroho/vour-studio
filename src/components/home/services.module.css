@@ -1,34 +1,38 @@
-/* The rows inform and are not links. Hover or keyboard focus fills a row. */
+/* The items inform and are not links. */
 .row {
   position: relative;
   isolation: isolate;
   overflow: clip;
 }
-.row > p {
-  color: var(--color-text-secondary);
-}
-.row::before {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--color-action);
-  content: "";
-  transform: translateY(101%);
-}
-.row:focus-visible {
-  --ring: var(--color-focus-inverse);
-  outline-offset: calc(var(--focus-width) * -2);
-  padding-inline: 24px;
-}
-.row:focus-visible,
-.row:focus-visible > p {
-  color: var(--color-text-on-action);
-}
-.row:focus-visible::before {
-  transform: none;
+
+/* From tablets up, hover or keyboard focus fills a row. */
+@media (width >= 48rem) {
+  .row > p {
+    color: var(--color-text-secondary);
+  }
+  .row::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--color-action);
+    content: "";
+    transform: translateY(101%);
+  }
+  .row:focus-visible {
+    --ring: var(--color-focus-inverse);
+    outline-offset: calc(var(--focus-width) * -2);
+    padding-inline: 24px;
+  }
+  .row:focus-visible,
+  .row:focus-visible > p {
+    color: var(--color-text-on-action);
+  }
+  .row:focus-visible::before {
+    transform: none;
+  }
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (width >= 48rem) {
   .row:hover,
   .row:hover > p {
     color: var(--color-text-on-action);
@@ -52,7 +56,7 @@
   }
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media (width >= 48rem) and (prefers-reduced-motion: no-preference) {
   .row {
     transition:
       color var(--motion-row),
@@ -65,5 +69,89 @@
   }
   .row::before {
     transition: transform var(--motion-panel) var(--ease-enter);
+  }
+}
+
+/* On phones each service is a white card. */
+@media (width < 48rem) {
+  .deck {
+    /* Flex keeps the margins below from collapsing. */
+    display: flex;
+    flex-direction: column;
+    --height: 8.5rem;
+    --gap: var(--spacing-field);
+    /* The edge of each covered card that stays in view. */
+    --peek: 10px;
+    --pin: calc(var(--header) + var(--spacing-actions));
+  }
+  .deck > li {
+    /* Reserves the edges still to come, so the whole deck lets go together. */
+    --reserve: calc((var(--cards) - 1 - var(--card)) * var(--peek));
+    margin-bottom: var(--reserve);
+  }
+  .deck > li + li {
+    margin-top: calc(var(--gap) - var(--reserve) - var(--peek));
+  }
+  .row {
+    row-gap: 1rem;
+    min-height: var(--height);
+    padding: 0.875rem var(--spacing-card) 1.25rem;
+    border: 1px solid var(--color-separator);
+    border-radius: var(--radius-card);
+    background: var(--color-canvas);
+    outline-offset: calc(var(--focus-width) * -2);
+  }
+  .row > p {
+    color: var(--color-text-secondary);
+  }
+}
+
+/* Four-line descriptions. Equal heights let the deck leave as one. */
+@media (width < 22rem) {
+  .deck {
+    --height: 9.5rem;
+  }
+}
+
+/* Cards pin below the header and stack. Short screens and reduced motion keep a plain list. */
+@media (width < 48rem) and (height >= 32rem) and (prefers-reduced-motion: no-preference) {
+  .deck > li {
+    position: sticky;
+    top: calc(var(--pin) + var(--card) * var(--peek));
+  }
+  /* A fading card would show the card below it. */
+  .deck > li[data-reveal] {
+    opacity: 1;
+    animation: none;
+  }
+  /* Keyboard focus lifts a covered card to the front. */
+  .deck > li:has(:focus-visible) {
+    z-index: 1;
+  }
+
+  /* Covered cards step back while the page scrolls. Other browsers only stack. */
+  @supports (animation-timeline: view()) {
+    .deck {
+      --step: calc(var(--height) + var(--gap) - var(--peek));
+      view-timeline: --deck block;
+      view-timeline-inset: var(--pin) 0px;
+    }
+    .row {
+      transform-origin: top;
+      animation: recede linear both;
+      animation-timeline: --deck;
+      animation-range: exit-crossing calc(var(--card) * var(--step))
+        exit-crossing calc((var(--cards) - 1) * var(--step));
+    }
+    /* The front card has nothing on top of it. */
+    .deck > li:last-child > .row {
+      animation: none;
+    }
+  }
+}
+
+@keyframes recede {
+  to {
+    transform: scale(calc(1 - (var(--cards) - 1 - var(--card)) * 0.03));
   }
 }
