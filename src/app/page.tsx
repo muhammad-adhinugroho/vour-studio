@@ -1,3 +1,5 @@
+import { HomeSchema } from "@/components/seo";
+import { pageMetadata } from "@/lib/seo";
 import { ArticleSection } from "@/components/articles/article-section";
 import { publishedArticles } from "@/lib/articles";
 import Link from "next/link";
@@ -17,6 +19,12 @@ import { Consultation } from "@/components/home/consultation";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { readSite } from "@/config/site";
 
+export const metadata = pageMetadata(
+  "/",
+  "Bandingkan paket jasa pembuatan website dan aplikasi, lihat contoh proyek, dan konsultasikan kebutuhan bisnismu dengan vourdev.",
+  "Jasa Pembuatan Website & Aplikasi Profesional",
+);
+
 export default function Home() {
   const projects = publishedProjects();
   const featured = featuredProjects(projects);
@@ -28,6 +36,7 @@ export default function Home() {
 
   return (
     <>
+      <HomeSchema />
       <HomeSections>
         <Hero project={hero} />
         <Technologies items={technologies} />

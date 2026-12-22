@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import { Breadcrumbs } from "@/components/seo";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { FloatingChat } from "@/components/home/floating-chat";
@@ -10,11 +11,10 @@ import { Container } from "@/components/ui/container";
 import { technologies } from "@/config/technologies";
 import styles from "@/components/home/hero.module.css";
 
-export const metadata: Metadata = {
-  title: "Tentang kami | vourdev",
-  description:
-    "Kenali cara vourdev merancang website dan aplikasi untuk UMKM, startup, dan perusahaan, dari konsultasi hingga serah terima.",
-};
+export const metadata = pageMetadata(
+  "/tentang-kami",
+  "Kenali cara vourdev merancang website dan aplikasi untuk UMKM, startup, dan perusahaan, dari konsultasi hingga serah terima.",
+);
 
 const principles = [
   [
@@ -35,6 +35,8 @@ export default function About() {
   return (
     <Container>
       <header id="hero" className="pt-group tablet:pt-intro">
+        <Breadcrumbs path="/tentang-kami" />
+
         <p className="metadata text-text-muted">Tentang vourdev</p>
         <h1 className={`mt-(--hero-gap) max-w-[20ch] ${styles.title}`}>
           Kami membuat website dan aplikasi untuk UMKM.

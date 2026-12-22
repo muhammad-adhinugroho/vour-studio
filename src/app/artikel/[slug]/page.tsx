@@ -1,10 +1,11 @@
+import { Breadcrumbs } from "@/components/seo";
+import { publicationMetadata } from "@/lib/seo";
 import { WebsitePrice } from "@/components/articles/website-price";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { ArticleSection } from "@/components/articles/article-section";
 import Image from "next/image";
-import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, MessageCircle, Share2 } from "lucide-react";
+import { MessageCircle, Share2 } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Button } from "@/components/ui/button";
 import { ArticleMeta } from "@/components/articles/article-meta";
@@ -28,7 +29,7 @@ async function getArticle({ params }: PageProps<"/artikel/[slug]">) {
 
 export async function generateMetadata(props: PageProps<"/artikel/[slug]">) {
   const article = await getArticle(props);
-  return { title: `${article.title} | vourdev`, description: article.summary };
+  return publicationMetadata(article);
 }
 
 export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
@@ -51,12 +52,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
     <Container className="pt-group pb-section tablet:pt-intro">
       <article>
         <header id="hero">
-          <Button asChild variant="link">
-            <Link href="/artikel">
-              <ArrowLeft aria-hidden />
-              Semua artikel
-            </Link>
-          </Button>
+          <Breadcrumbs item={article} />
           <h1 className="mt-field">{article.title}</h1>
           <p className="mt-group max-w-description text-lead text-text-muted">
             {article.summary}
@@ -94,6 +90,7 @@ export default async function ArticlePage(props: PageProps<"/artikel/[slug]">) {
                 alt={article.coverAlt}
                 fill
                 preload
+                fetchPriority="high"
                 sizes="(min-width:1120px) 52vw, 100vw"
                 className="object-cover"
               />

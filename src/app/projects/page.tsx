@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/seo";
+import { pageMetadata } from "@/lib/seo";
 import { ProjectGrid } from "@/components/projects/project-grid";
 import { services } from "@/components/projects/project-meta";
 import { Button } from "@/components/ui/button";
@@ -7,17 +9,18 @@ import { FloatingChat } from "@/components/home/floating-chat";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { publishedProjects } from "@/lib/projects";
 
-export const metadata = {
-  title: "Projects | vourdev",
-  description:
-    "Lihat contoh rancangan website dan aplikasi vourdev, dari kebutuhan pengguna hingga pilihan fitur.",
-};
+export const metadata = pageMetadata(
+  "/projects",
+  "Lihat contoh rancangan website dan aplikasi vourdev, dari kebutuhan pengguna hingga pilihan fitur.",
+);
 
 export default function Projects() {
   const projects = publishedProjects();
   return (
     <Container className="pt-group pb-section tablet:pt-intro">
       <header id="hero">
+        <Breadcrumbs path="/projects" />
+
         <h1>Projects</h1>
         <p className="mt-group max-w-description text-lead text-text-muted">
           {projects.length

@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/seo";
+import { pageMetadata } from "@/lib/seo";
 import { StudentTemplates, StudentChat, editReminder } from "./templates";
 import { publishedStudentTemplates } from "@/lib/student-templates";
 import { ArrowLeft } from "lucide-react";
@@ -11,17 +13,18 @@ import { studentPackages, studentTerms } from "@/config/pricing";
 import { formatRupiah } from "@/lib/pricing";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
-export const metadata = {
-  title: "Student Pack | vourdev",
-  description:
-    "Belajar membuat aplikasi dari template fullstack dengan source code, bantuan instalasi dan pendampingan teknis. Bandingkan Student Basic dan Student Plus.",
-};
+export const metadata = pageMetadata(
+  "/student-pack",
+  "Belajar membuat aplikasi dari template fullstack dengan source code, bantuan instalasi dan pendampingan teknis. Bandingkan Student Basic dan Student Plus.",
+);
 
 export default function StudentPack() {
   const templates = publishedStudentTemplates();
   return (
     <Container className="pt-group pb-section tablet:pt-intro">
       <header id="hero">
+        <Breadcrumbs path="/student-pack" />
+
         <TextLink href="/#harga">
           <ArrowLeft aria-hidden />
           Kembali ke katalog

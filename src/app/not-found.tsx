@@ -16,6 +16,12 @@ export default function NotFound() {
           Kembali ke Beranda
         </Link>
       </Button>
+      <Link
+        href="/#harga"
+        className="inline-flex min-h-target items-center text-link underline"
+      >
+        Lihat katalog layanan
+      </Link>
     </Container>
   );
 }

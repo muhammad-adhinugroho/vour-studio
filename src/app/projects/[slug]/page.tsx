@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/seo";
+import { publicationMetadata } from "@/lib/seo";
 import { ArticleSection } from "@/components/articles/article-section";
 import { articlesForProject } from "@/lib/articles";
 import Image from "next/image";
@@ -35,10 +37,7 @@ async function getProject({ params }: PageProps<"/projects/[slug]">) {
 
 export async function generateMetadata(props: PageProps<"/projects/[slug]">) {
   const { project } = await getProject(props);
-  return {
-    title: `${project.title} · Concept Project | vourdev`,
-    description: project.summary,
-  };
+  return publicationMetadata(project);
 }
 
 export default async function ProjectDetail(
@@ -57,6 +56,7 @@ export default async function ProjectDetail(
     <Container className="pt-group pb-section tablet:pt-intro">
       <article>
         <header id="hero">
+          <Breadcrumbs item={project} />
           <ProjectMeta project={project} />
           <h1 className="mt-(--hero-gap)">{project.title}</h1>
           <p className="mt-group max-w-description text-lead text-text-muted">
@@ -68,6 +68,7 @@ export default async function ProjectDetail(
               alt={project.coverAlt}
               fill
               preload
+              fetchPriority="high"
               sizes="(min-width: 1600px) 1440px, 100vw"
               className="object-cover"
             />

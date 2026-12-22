@@ -26,6 +26,7 @@ export function ArticleCard({
         <Image
           src={cover}
           alt={coverAlt}
+          preload={featured}
           fill
           sizes={
             featured

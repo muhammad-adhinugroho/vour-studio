@@ -42,6 +42,7 @@ export function Hero({ project }: { project: Project | undefined }) {
                 fill
                 sizes="(min-width: 1600px) 1440px, (min-width: 768px) 90vw, 125vw"
                 preload
+                fetchPriority="high"
                 className={`object-cover ${styles.showcase}`}
               />
             </div>

@@ -32,9 +32,6 @@ const plex = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "Jasa Pembuatan Website & Aplikasi Profesional | vourdev",
-  description:
-    "vourdev membuat website dan aplikasi untuk usaha kamu. Konsultasi awal gratis.",
   robots: readSite(process.env).indexable
     ? undefined
     : { index: false, follow: false },

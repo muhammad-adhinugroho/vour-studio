@@ -1,3 +1,5 @@
+import { Breadcrumbs } from "@/components/seo";
+import { pageMetadata } from "@/lib/seo";
 import { ArticleCard } from "@/components/articles/article-card";
 import { Container } from "@/components/ui/container";
 import { ArticleList } from "@/components/articles/article-list";
@@ -5,11 +7,10 @@ import { FloatingChat } from "@/components/home/floating-chat";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { publishedArticles } from "@/lib/articles";
 
-export const metadata = {
-  title: "Artikel | vourdev",
-  description:
-    "Baca panduan website dan aplikasi untuk usaha kamu serta cerita di balik rancangan vourdev.",
-};
+export const metadata = pageMetadata(
+  "/artikel",
+  "Baca panduan website dan aplikasi untuk usaha kamu serta cerita di balik rancangan vourdev.",
+);
 
 export default function Articles() {
   const articles = publishedArticles();
@@ -33,6 +34,8 @@ export default function Articles() {
   return (
     <Container className="pt-group pb-section tablet:pt-intro">
       <header id="hero">
+        <Breadcrumbs path="/artikel" />
+
         <h1>Artikel</h1>
       </header>
       {items.length ? (
