@@ -6,11 +6,13 @@
 
 Akun Vercel yang masuk di mesin ini sudah memiliki proyek `vour-studio`. Proyek itu melayani `https://vour.dev`, situs vourdev sebelumnya, dari deployment produksi tanggal 6 November 2026.
 
+**Diputuskan 22 Desember 2026.** Pemilik memilih `vour.dev` sebagai domain resmi. `NEXT_PUBLIC_SITE_URL` produksi menjadi `https://vour.dev`. `www.vour.dev` belum punya DNS. Pilihan domain ini bukan persetujuan rilis.
+
 | Keputusan | Alasan |
 |---|---|
-| Pakai `vour.dev` atau domain lain | PRD §7 belum menetapkan domain. `www.vour.dev` belum punya DNS. |
-| Nasib URL lama bila memakai `vour.dev` | Sitemap situs lama memuat 38 URL. Hanya `/` dan `/projects` yang ada di situs baru. Sisanya, termasuk `/blog/*`, `/about` dan `/contact`, akan menjadi 404. Tentukan pengalihan per URL, arsip di subdomain, atau penghapusan sebelum mengganti situs. |
-| Repo yang dihubungkan | Proyek Vercel punya alias cabang `main`, sedangkan checkout ini tidak punya remote. Bila proyek tersambung ke repo lama, push ke `main` di sana bisa langsung mengganti `vour.dev`. Periksa Settings → Git sebelum push pertama. |
+| Nasib 30 artikel `/blog/*` dan `/products` | Tujuh dari 38 URL sitemap lama tetap berfungsi, yaitu `/`, `/projects` dan lima halaman di [daftar pengalihan](../src/config/redirects.ts). Sisanya akan menjadi 404. Untuk artikel, pilih pindahkan isinya, arsipkan di subdomain, atau hapus. Jangan alihkan semuanya ke `/artikel` karena isinya berbeda. |
+| Repo yang dihubungkan | Proyek Vercel tersambung ke GitHub `vourdev/vour-studio` dengan cabang produksi `main`. Checkout ini tidak punya remote. Push ke `main` di repo itu memicu build produksi, dan bila berhasil langsung mengganti `vour.dev`. |
+| Variabel lingkungan | Proyek masih berisi variabel situs lama. Belum ada satu pun variabel wajib situs baru, jadi build produksi akan gagal dan `vour.dev` tetap memakai versi lama sampai variabelnya diisi. |
 | Paket Vercel dan versi Node | Situs ini komersial, jadi pastikan paketnya mengizinkan penggunaan bisnis. Proyek memakai Node 24.x, pengujian lokal memakai Node 22.23.5. Samakan ke 22.x atau ulangi `pnpm check` di Node 24. |
 | Email pengirim dan penerima | MX `vour.dev` mengarah ke Cloudflare Email Routing dan SPF hanya mencantumkan Cloudflare. Domain pengirim perlu diverifikasi terpisah di Resend. |
 
@@ -18,7 +20,7 @@ Akun Vercel yang masuk di mesin ini sudah memiliki proyek `vour-studio`. Proyek 
 
 1. Commit seluruh sumber kandidat, lalu jalankan CI pada SHA tersebut. Saat dokumen ini ditulis, banyak berkas aplikasi belum dilacak Git.
 2. Isi variabel produksi dan preview secara terpisah sesuai [pemeriksaan ulang konfigurasi](KESIAPAN-RILIS-29.md#pemeriksaan-ulang-konfigurasi). Pasang aturan firewall `contact` dan batasi `POST /api/analytics` per IP.
-3. Buat deployment preview dari SHA itu. Jalankan smoke test dengan `SMOKE_STAGE=preview`. Bila preview memakai Deployment Protection, setel `VERCEL_AUTOMATION_BYPASS_SECRET` di shell saja. Setelah itu ulangi UAT di Safari, Firefox, iOS dan Android.
+3. Buat deployment preview dari SHA itu. Jalankan smoke test dengan `SMOKE_STAGE=preview`. Preview proyek ini dilindungi login Vercel, jadi setel `VERCEL_AUTOMATION_BYPASS_SECRET` di shell saja. Setelah itu ulangi UAT di Safari, Firefox, iOS dan Android.
 4. Catat deployment produksi yang sedang aktif sebagai versi stabil. Untuk `vour.dev` saat ini nilainya `dpl_2bpA7dU4SakeD58rtdNV9ZPjKYUi`.
 5. Setelah pemilik menyetujui rilis secara tertulis, bangun deployment produksi dari SHA yang sama. Nilai publik dibundel saat build, jadi jangan mempromosikan build preview.
 6. Jalankan smoke test produksi dan pemeriksaan manual di bawah. Catat waktu, SHA, ID deployment dan hasil di tiket.
@@ -31,7 +33,7 @@ Akun Vercel yang masuk di mesin ini sudah memiliki proyek `vour-studio`. Proyek 
 SMOKE_URL=https://domain-resmi node tests/e2e/smoke.mjs
 ```
 
-Skrip memeriksa status dan H1 semua rute utama serta setiap URL sitemap, canonical, robots, noindex, 404, sitemap terhadap konten terbit, draf yang harus 404, nominal tiap paket di halaman dan pesan chat, tujuan tautan WhatsApp di setiap halaman, kebocoran penanda konfigurasi server, dan pengalihan ke HTTPS. Kode keluar 1 berarti ada kegagalan.
+Skrip memeriksa pengalihan URL lama, status dan H1 semua rute utama serta setiap URL sitemap, canonical, robots, noindex, 404, sitemap terhadap konten terbit, draf yang harus 404, nominal tiap paket di halaman dan pesan chat, tujuan tautan WhatsApp di setiap halaman, kebocoran penanda konfigurasi server, dan pengalihan ke HTTPS. Kode keluar 1 berarti ada kegagalan.
 
 Pemeriksaan yang tetap manual:
 
@@ -56,7 +58,7 @@ Lakukan segera bila harga salah, data bocor, atau form maupun WhatsApp gagal.
 4. Ulangi smoke test pada domain publik dari checkout SHA versi yang dipulihkan. Skrip ini tidak berlaku untuk situs lama di `vour.dev`. Untuk versi itu, periksa manual Beranda, kontak, harga dan satu artikel blog. Rollback menahan domain di versi lama sampai ada promosi berikutnya, jadi promosikan perbaikan secara sadar.
 5. Catat waktu, penyebab, ID deployment dan keputusan pemilik di tiket.
 
-Untuk rilis pertama di domain baru belum ada versi stabil. Lepaskan domain dari proyek atau aktifkan Deployment Protection sampai perbaikan lolos smoke test.
+Versi stabil untuk rilis pertama adalah situs lama. Browser menyimpan pengalihan 308, jadi pengunjung yang sudah dialihkan bisa tetap menuju alamat baru setelah rollback.
 
 ## Minggu pertama
 
@@ -102,5 +104,7 @@ Dijalankan 22 Desember 2026 pada workspace develop di atas `3cdca2e`, termasuk p
 | Uji negatif | Skrip keluar dengan kode 1 saat preview diperiksa sebagai produksi, saat origin dan nomor chat salah, saat tarif paket berbeda dari halaman, dan saat konten draf masih terbuka |
 | [Matriks layout dan tautan](../tests/e2e/uat.mjs) | Lulus di build produksi sebelum teks alt hero disunting. 336 kombinasi, 11 rute dari 320 sampai 1440 px, dengan dan tanpa JavaScript |
 | Pengujian gerak, `tests/e2e/motion.mjs` (belum di-commit) | 34 dari 34 lulus di build preview sebelum teks alt hero disunting |
+
+Kandidat berikutnya, build `gOeYIxwb5DJs4FxuPP693` dengan origin `https://vour.dev`, juga lulus smoke test. Dari 38 URL sitemap lama, 2 merespons 200, 5 merespons 308 dan 31 merespons 404.
 
 HTTPS, domain, Search Console, GA4, inbox, firewall dan rollback belum diuji karena belum ada rilis.

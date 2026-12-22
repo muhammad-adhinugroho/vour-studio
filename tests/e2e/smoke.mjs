@@ -12,6 +12,7 @@ import {
   studentPackages,
   websitePackages,
 } from "../../src/config/pricing.ts";
+import { legacyRedirects } from "../../src/config/redirects.ts";
 import { businessWhatsApp } from "../../src/config/site.ts";
 
 const base = new URL(process.env.SMOKE_URL ?? "http://localhost:3000").origin;
@@ -182,6 +183,23 @@ await visitAll(
   new Set([...expected, ...listed.map((url) => url.pathname)]),
   async (path) => pages.set(path, await checkPage(path)),
 );
+
+await visitAll(legacyRedirects, async ({ source, destination }) => {
+  const { response } = await get(source);
+  const target = new URL(destination, base);
+  const location = response.headers.get("location");
+  check(
+    response.status === 308 &&
+      location !== null &&
+      new URL(location, base).href === target.href &&
+      pages.has(target.pathname) &&
+      (!target.hash ||
+        pages
+          .get(target.pathname)
+          .body.includes(`id="${target.hash.slice(1)}"`)),
+    `${source}: tidak dialihkan ke ${destination}`,
+  );
+});
 
 const { response: missing } = await get("/smoke-halaman-tidak-ada");
 check(missing.status === 404, `Rute asing: status ${missing.status}`);
