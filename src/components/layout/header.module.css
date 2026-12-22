@@ -1,0 +1,14 @@
+@media (prefers-reduced-motion: no-preference) {
+  .header {
+    animation: slide var(--motion-header) var(--ease-enter);
+  }
+  .header:focus-within {
+    animation-duration: 0s;
+  }
+}
+
+@keyframes slide {
+  from {
+    translate: 0 -100%;
+  }
+}

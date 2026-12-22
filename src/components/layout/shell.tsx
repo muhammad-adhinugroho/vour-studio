@@ -1,3 +1,4 @@
+import styles from "./header.module.css";
 import Link from "next/link";
 import Image from "next/image";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
@@ -29,7 +30,7 @@ function Brand() {
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-10 bg-canvas">
+    <header className={`sticky top-0 z-10 bg-canvas ${styles.header}`}>
       <TextLink
         href="#utama"
         className="sr-only focus:fixed focus:top-label focus:left-margin focus:z-10 focus:not-sr-only focus:bg-canvas focus:p-actions"

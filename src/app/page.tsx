@@ -12,7 +12,7 @@ import { FloatingChat } from "@/components/home/floating-chat";
 import { Hero } from "@/components/home/hero";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Container } from "@/components/ui/container";
+import { HomeSections } from "@/components/home/home-sections";
 import { Consultation } from "@/components/home/consultation";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { readSite } from "@/config/site";
@@ -28,7 +28,7 @@ export default function Home() {
 
   return (
     <>
-      <Container>
+      <HomeSections>
         <Hero project={hero} />
         <Technologies items={technologies} />
         <section id="konsultasi" tabIndex={-1} className="mt-section">
@@ -109,7 +109,7 @@ export default function Home() {
         <Workflow />
         <ArticleSection articles={publishedArticles().slice(0, 3)} latest />
         <Faq />
-      </Container>
+      </HomeSections>
       <FinalCallToAction />
       <FloatingChat {...chat} />
     </>

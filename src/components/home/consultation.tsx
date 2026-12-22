@@ -1,4 +1,5 @@
 "use client";
+import motion from "@/components/ui/panel.module.css";
 import { track } from "@/lib/analytics";
 
 import {
@@ -47,7 +48,7 @@ export function Consultation() {
             : result.reason)}
       </div>
       {result ? (
-        <div className={styles.panel}>
+        <div className={motion.panel}>
           <h3 tabIndex={-1}>{result.name}</h3>
           <p className="mt-label">{result.reason}</p>
           {result.costs.length > 0 && (
@@ -116,7 +117,7 @@ export function Consultation() {
         <form
           noValidate
           key={step}
-          className={styles.panel}
+          className={motion.panel}
           onSubmit={(event) => {
             event.preventDefault();
             if (!current) {

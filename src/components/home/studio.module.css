@@ -4,25 +4,9 @@
     top: calc(var(--header) + var(--spacing-group));
   }
 
-  @supports (animation-timeline: view()) {
-    .step {
-      view-timeline-name: --step;
-      view-timeline-inset: 49% 49%;
-    }
-    .step > span {
-      animation: highlight linear both;
-      animation-timeline: --step;
-    }
-  }
-}
-
-@keyframes highlight {
-  0%,
-  100% {
-    color: var(--color-text-muted);
-  }
-  15%,
-  85% {
+  .step[data-current] > span {
     color: var(--color-action);
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
   }
 }

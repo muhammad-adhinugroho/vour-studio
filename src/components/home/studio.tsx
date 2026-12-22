@@ -1,3 +1,4 @@
+import { Timeline } from "./timeline";
 import { websiteTerms } from "@/config/pricing";
 import styles from "./studio.module.css";
 
@@ -98,7 +99,7 @@ export function Workflow() {
           keluar untuk menghitung pengembalian dana.
         </p>
       </div>
-      <ol role="list" className="col-span-full desktop:col-span-7">
+      <Timeline>
         {steps.map(([title, description], index) => (
           <li
             key={title}
@@ -113,7 +114,7 @@ export function Workflow() {
             </div>
           </li>
         ))}
-      </ol>
+      </Timeline>
     </section>
   );
 }

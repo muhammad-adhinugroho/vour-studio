@@ -1,0 +1,22 @@
+@media (prefers-reduced-motion: no-preference) and (pointer: fine) and (hover: hover) {
+  .action :global(.lucide-arrow-right),
+  .action :global(.lucide-arrow-up-right) {
+    --x: var(--shift-arrow);
+  }
+  .action :global(.lucide-arrow-left) {
+    --x: calc(-1 * var(--shift-arrow));
+  }
+  .action :global(.lucide-arrow-down) {
+    --y: var(--shift-arrow);
+  }
+  .action :global(.lucide-arrow-up),
+  .action :global(.lucide-arrow-up-right) {
+    --y: calc(-1 * var(--shift-arrow));
+  }
+  .action svg {
+    transition: translate var(--motion-action) var(--ease-enter);
+  }
+  .action:hover svg {
+    translate: var(--x, 0) var(--y, 0);
+  }
+}

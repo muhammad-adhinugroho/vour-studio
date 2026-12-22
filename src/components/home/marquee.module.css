@@ -5,29 +5,30 @@
   gap: var(--spacing-strip);
 }
 
-.track {
-  display: flex;
-}
+@media (prefers-reduced-motion: no-preference) {
+  .track {
+    display: flex;
+  }
 
-.track .logos {
-  flex: none;
-  min-width: 100%;
-  justify-content: space-around;
-  flex-wrap: nowrap;
-  padding-inline-end: var(--spacing-strip);
-  animation: loop var(--motion-marquee) linear infinite paused;
-}
+  .track .logos {
+    flex: none;
+    min-width: 100%;
+    justify-content: space-around;
+    flex-wrap: nowrap;
+    padding-inline-end: var(--spacing-strip);
+    animation: loop var(--motion-marquee) linear infinite paused;
+  }
 
-.strip:not(:focus-within) .track[data-running="true"] .logos {
-  animation-play-state: running;
-}
+  .strip:not(:focus-within) .track[data-running="true"] .logos {
+    animation-play-state: running;
+  }
 
-@media (hover: hover) {
-  .strip:hover .track[data-running="true"] .logos {
-    animation-play-state: paused;
+  @media (hover: hover) {
+    .strip:hover .track[data-running="true"] .logos {
+      animation-play-state: paused;
+    }
   }
 }
-
 @keyframes loop {
   to {
     transform: translateX(-100%);

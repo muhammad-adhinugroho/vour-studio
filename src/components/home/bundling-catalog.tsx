@@ -1,4 +1,5 @@
 "use client";
+import styles from "./sections.module.css";
 import { track, selectPackage } from "@/lib/analytics";
 
 import { ArrowUpRight, MessageCircle } from "lucide-react";
@@ -296,7 +297,9 @@ function BundleCard({
               <p className="min-h-[1lh] text-help text-text-muted">
                 {result.kind === "from" && "Mulai"}
               </p>
-              <p className="price">{formatRupiah(total)}</p>
+              <p key={total} className={`price ${styles.price}`}>
+                {formatRupiah(total)}
+              </p>
               <p className="text-help text-text-muted">{period}</p>
             </>
           )}

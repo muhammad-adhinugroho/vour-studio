@@ -3,6 +3,7 @@
 import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { observeMotion } from "./motion";
 import styles from "./marquee.module.css";
 
 export function Marquee({ children }: { children: ReactNode }) {
@@ -13,21 +14,18 @@ export function Marquee({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const node = section.current;
-    if (!node || !("IntersectionObserver" in window)) return;
-    const preference = window.matchMedia(
-      "(prefers-reduced-motion: no-preference)",
-    );
-    const update = () => setMotion(preference.matches);
-    const observer = new IntersectionObserver(([entry]) =>
-      setVisible(entry.isIntersecting),
-    );
-    observer.observe(node);
-    update();
-    preference.addEventListener("change", update);
-    return () => {
-      observer.disconnect();
-      preference.removeEventListener("change", update);
-    };
+    if (!node) return;
+    return observeMotion(() => {
+      const observer = new IntersectionObserver(([entry]) => {
+        setMotion(true);
+        setVisible(entry.isIntersecting);
+      });
+      observer.observe(node);
+      return () => {
+        observer.disconnect();
+        setMotion(false);
+      };
+    });
   }, []);
 
   return (

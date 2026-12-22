@@ -1,3 +1,4 @@
+import motion from "./action.module.css";
 import type { ComponentProps } from "react";
 import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
@@ -28,7 +29,7 @@ export function Button({ asChild, variant, className, type, ...props }: Props) {
   return (
     <Component
       type={asChild ? undefined : (type ?? "button")}
-      className={cn(styles({ variant }), className)}
+      className={cn(motion.action, styles({ variant }), className)}
       {...props}
     />
   );
