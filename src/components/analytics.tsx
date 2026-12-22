@@ -2,8 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
-import { track } from "@/lib/analytics";
-import type { BrowserEvent } from "@/app/api/analytics/route";
+import { track, selectPackage } from "@/lib/analytics";
+import type { BrowserEvent } from "@/lib/analytics-event";
 
 type Params = BrowserEvent["params"];
 
@@ -53,18 +53,19 @@ export function Analytics() {
                     : "other";
       const params: Params = {
         source,
-        category,
+        category: category ?? (pkg?.dataset.mode as Params["category"]),
         service_id: pkg?.dataset.package as Params["service_id"],
         value: pkg?.dataset.price ? Number(pkg.dataset.price) : undefined,
       };
       if (
         pkg &&
         (chat ||
+          (target.matches("summary") && !target.closest("details")?.open) ||
           target.matches(
             '[aria-haspopup="dialog"],a[href^="/kontak?service="]',
           ))
       )
-        track("select_package", params);
+        selectPackage(pkg, params);
       if (
         project &&
         (target.matches('a[href^="/kontak?project="]') ||

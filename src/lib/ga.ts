@@ -1,4 +1,5 @@
 import "server-only";
+import type { BrowserEvent } from "./analytics-event";
 import { createHash, randomUUID } from "node:crypto";
 import { readSite } from "@/config/site";
 
@@ -13,7 +14,15 @@ export function analyticsEnabled() {
 // Only validated events reach this server-only transport. Never forward browser headers.
 export async function publish(
   request: Request,
-  event: { name: string; params: Record<string, string | number> },
+  event:
+    | BrowserEvent
+    | {
+        name: "generate_lead";
+        params: {
+          source: "catalog" | "project" | "contact";
+          service_id: string;
+        };
+      },
 ) {
   try {
     if (!analyticsEnabled()) return;

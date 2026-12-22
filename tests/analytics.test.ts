@@ -46,6 +46,7 @@ it("accepts only catalog data and disallows browser leads, private values and di
     { service_id: "private@example.org" },
     { description: "secret" },
     { category: "private" },
+    { duration: 99 },
     { value: 628123456789 },
   ]) {
     expect((await post(params)).status).toBe(400);
@@ -60,4 +61,28 @@ it("accepts only catalog data and disallows browser leads, private values and di
   vi.stubEnv("NEXT_PUBLIC_GA_ID", "");
   await post(params);
   expect(fetcher).toHaveBeenCalledTimes(1);
+});
+
+it("keeps package selection separate from continuing to chat", async () => {
+  const { selectPackage, track } = await import("@/lib/analytics");
+  const fetcher = vi
+    .fn<typeof fetch>()
+    .mockResolvedValue(new Response(null, { status: 204 }));
+  vi.stubGlobal("fetch", fetcher);
+  vi.stubGlobal("document", { body: { hasAttribute: () => true } });
+  const card = {} as HTMLElement;
+  const params = {
+    service_id: "landing-page",
+    category: "bundle",
+    duration: 6,
+  } as const;
+  selectPackage(card, params);
+  track("calculate_bundle", params);
+  selectPackage(card, params);
+  track("click_whatsapp", params);
+  expect(
+    fetcher.mock.calls.map(
+      ([, options]) => JSON.parse(String(options?.body)).name,
+    ),
+  ).toEqual(["select_package", "calculate_bundle", "click_whatsapp"]);
 });

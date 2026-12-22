@@ -1,4 +1,4 @@
-import type { BrowserEvent } from "@/app/api/analytics/route";
+import type { BrowserEvent } from "@/lib/analytics-event";
 
 let session: string | undefined;
 export function analyticsHeaders(): Record<string, string> {
@@ -27,4 +27,15 @@ export function track(
     referrerPolicy: "origin",
     credentials: "omit",
   }).catch(() => {});
+}
+
+// Opening details and continuing to WhatsApp represent one package choice.
+const selections = new WeakMap<HTMLElement, string>();
+export function selectPackage(
+  card: HTMLElement,
+  params: BrowserEvent["params"],
+) {
+  if (!params.service_id || selections.get(card) === params.service_id) return;
+  selections.set(card, params.service_id);
+  track("select_package", params);
 }

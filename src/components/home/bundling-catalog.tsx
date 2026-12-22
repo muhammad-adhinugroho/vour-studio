@@ -1,5 +1,5 @@
 "use client";
-import { track } from "@/lib/analytics";
+import { track, selectPackage } from "@/lib/analytics";
 
 import { ArrowUpRight, MessageCircle } from "lucide-react";
 import { useRef, useEffect, useState, type ReactNode } from "react";
@@ -244,22 +244,28 @@ function BundleCard({
   const { care, total, alternative } = result;
   const chat = buildWhatsAppLink(context);
 
+  const card = useRef<HTMLElement>(null);
   const changed = useRef(false);
   useEffect(() => {
     if (!changed.current) return;
     changed.current = false;
-    track("calculate_bundle", {
+    const params = {
       service_id: serviceId,
       category: mode,
       value: total ?? undefined,
       duration: mode === "bundle" ? months : undefined,
-    });
+    };
+    if (card.current)
+      selectPackage(card.current, { ...params, source: "catalog" });
+    track("calculate_bundle", params);
   }, [serviceId, mode, total, months, careId, ownsDomain, hosting]);
   const period = standalone ? "Per bulan" : totalLabel(hosting);
   const minimumHosting = annualRates.hosting[website.hosting].kind === "from";
   return (
     <Card className="flex flex-col">
       <article
+        ref={card}
+        data-mode={mode}
         data-package={serviceId}
         data-price={total}
         className="flex flex-1 flex-col gap-glyph numeric"
