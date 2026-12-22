@@ -1,0 +1,15 @@
+/* With large default fonts, keep the amount intact and move its period below. */
+@container (width < 12rem) {
+  .catalog :global(.price) {
+    font-size: min(1.75rem, 14cqi);
+  }
+
+  .catalog :global(.price) span {
+    display: block;
+  }
+}
+
+.catalog [data-mode="online"] dd {
+  white-space: normal;
+  text-align: end;
+}

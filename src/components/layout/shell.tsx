@@ -54,7 +54,7 @@ export function Footer({ email }: { email: string | null }) {
     <footer
       id="navigasi"
       tabIndex={-1}
-      className="inverse focus-visible:-outline-offset-4"
+      className="inverse focus-visible:-outline-offset-4 max-[16rem]:[&_.page-grid>*]:col-span-full max-[16rem]:[&_a]:flex-wrap"
     >
       <Container className="flex flex-col items-start justify-between gap-group py-intro tablet:flex-row tablet:flex-wrap">
         <Brand />

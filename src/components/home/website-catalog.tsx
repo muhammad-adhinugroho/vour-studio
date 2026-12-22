@@ -1,3 +1,4 @@
+import styles from "./catalog.module.css";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -168,7 +169,7 @@ function WebsiteCard({ item }: { item: Package }) {
 
 export function WebsiteCatalog() {
   return (
-    <section id="harga" className="mt-section">
+    <section id="harga" className={`mt-section ${styles.catalog}`}>
       <h2 className="mb-intro">Layanan dan harga</h2>
       <PricingTabs custom={<CustomCatalog />}>
         <div className="grid gap-gutter tablet:grid-cols-2 desktop:grid-cols-3">

@@ -1,3 +1,7 @@
+.item > summary {
+  overflow-wrap: anywhere;
+}
+
 @supports (interpolate-size: allow-keywords) {
   @media (prefers-reduced-motion: no-preference) {
     .item::details-content {
