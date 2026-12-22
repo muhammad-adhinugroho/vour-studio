@@ -41,7 +41,7 @@ export function PriceCard({
       data-price={id && amount}
       data-mode={mode}
       className={cn(
-        "@container-normal relative row-span-3 grid min-w-0 grid-rows-subgrid gap-y-0 rounded-card border px-card py-10 numeric",
+        "@container-normal relative grid min-w-0 grid-rows-[auto_auto_1fr] tablet:row-span-3 tablet:grid-rows-subgrid gap-y-0 rounded-card border px-field py-6 numeric tablet:px-card",
         recommended
           ? "card-blue border-transparent"
           : "border-separator bg-canvas",
@@ -62,8 +62,8 @@ export function PriceCard({
       </div>
       <p className="mt-actions text-help text-text-secondary">{audience}</p>
       <div className="flex min-w-0 flex-col">
-        <div className="@container mt-group">
-          <p className="min-h-[1lh] text-help text-text-secondary">
+        <div className="@container mt-glyph">
+          <p className="text-help text-text-secondary tablet:min-h-[1lh]">
             {minimum && "Mulai "}
           </p>
           <p
@@ -85,7 +85,7 @@ export function PriceCard({
             </p>
           ))}
         </div>
-        <ul role="list" className="mt-group grid gap-field">
+        <ul role="list" className="mt-glyph grid gap-field">
           {features.map((text) => (
             <li key={text} className="flex gap-actions">
               <BadgeCheck
@@ -99,8 +99,8 @@ export function PriceCard({
           ))}
         </ul>
         {(action || children) && (
-          <div className="mt-auto pt-10">
-            <div className="grid gap-actions">
+          <div className="mt-auto pt-6">
+            <div className="@container grid gap-actions [&>a]:px-label @max-[14.5rem]:[&>a]:text-help">
               {action}
               {children}
             </div>
