@@ -30,8 +30,44 @@ describe("deployment", () => {
     { CONTACT_TO: "demo@example.com" },
     { RESEND_API_KEY: "" },
     { NEXT_PUBLIC_SITE_URL: "http://localhost" },
+    { NEXT_PUBLIC_SITE_URL: "https://-studio.id" },
+    { NEXT_PUBLIC_SITE_URL: "https://studio-.id" },
+    { NEXT_PUBLIC_SITE_URL: "https://" + "a".repeat(64) + ".id" },
+    { NEXT_PUBLIC_SITE_URL: "https://studio.localhost" },
+    { NEXT_PUBLIC_WHATSAPP: "" },
+    { CONTACT_FROM: "" },
+    { CONTACT_FROM: ".web@studio.id" },
+    { CONTACT_FROM: "web..contact@studio.id" },
+    { CONTACT_TO: "admin.@studio.id" },
+    { CONTACT_TO: "admin@-studio.id" },
+    { CONTACT_TO: "a".repeat(65) + "@studio.id" },
+    { NEXT_PUBLIC_CONTACT_EMAIL: "halo..studio@studio.id" },
+    { CONTACT_TO: "" },
+    { NEXT_PUBLIC_CONTACT_EMAIL: "" },
   ])("blocks %o in production", (patch) => {
     expect(() => readSite({ ...live, ...patch })).toThrow(/kontak/);
+  });
+  it("omits an invalid public mailbox in preview", () => {
+    expect(
+      readSite({
+        APP_ENV: "preview",
+        NEXT_PUBLIC_CONTACT_EMAIL: ".web@studio.id",
+      }).email,
+    ).toBeNull();
+  });
+  it("reports every invalid setting without printing values", () => {
+    const check = () =>
+      readSite({
+        ...live,
+        CONTACT_FROM: "private@example.com",
+        CONTACT_TO: "",
+        RESEND_API_KEY: "",
+        CONTACT_DOMAIN_VERIFIED: "false",
+      });
+    expect(check).toThrow(
+      /CONTACT_FROM.*CONTACT_TO.*RESEND_API_KEY.*CONTACT_DOMAIN_VERIFIED/,
+    );
+    expect(check).not.toThrow(/private|studio.id/);
   });
   it("returns only public configuration", () => {
     expect(readSite(live)).toEqual({
