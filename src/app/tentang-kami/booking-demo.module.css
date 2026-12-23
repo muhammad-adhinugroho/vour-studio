@@ -1,0 +1,233 @@
+.product {
+  position: relative;
+  --product-inset: var(--spacing-field);
+}
+@container (min-width: 23rem) {
+  .product {
+    --product-inset: 1.25rem;
+  }
+}
+.selected {
+  display: none;
+}
+
+.phone {
+  --rim: color-mix(in srgb, var(--color-text) 55%, var(--color-canvas));
+  padding: 6px;
+  border-radius: calc(1.35rem + 7px);
+  border: 1px solid var(--color-text);
+  background-color: var(--color-text);
+  box-shadow:
+    inset 0 0 0 1px var(--color-text-inverse-secondary),
+    inset 0 0 0 2px var(--rim),
+    inset 0 0 0 6px var(--color-media-edge),
+    var(--shadow-popover);
+}
+
+/* Volume buttons and the longer side key sit just outside the rim. */
+.phone::before,
+.phone::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  border: 1px solid var(--color-surface-inverse);
+  border-radius: 2px;
+  background: var(--rim);
+}
+.phone::before {
+  inset: 24% auto auto -3px;
+  height: 24px;
+  box-shadow: 0 30px var(--rim);
+}
+.phone::after {
+  inset: 32% -3px auto auto;
+  height: 40px;
+}
+
+.camera {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  height: 14px;
+  padding-inline: 4px;
+  border-radius: 1rem;
+  background: var(--color-surface-inverse);
+  filter: brightness(0.45);
+}
+.camera::after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-surface-inverse);
+  box-shadow: inset 1px 1px var(--color-action);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-playing] .cursor {
+    --button-x: calc(var(--product-inset) + 9.375rem);
+    --button-y: calc(100% - var(--product-inset) - 0.7rem);
+    color: var(--color-canvas);
+    animation: point 2200ms var(--ease-enter);
+  }
+  [data-playing] .photo {
+    transform-origin: 29% 78%;
+    animation: zoom 1650ms var(--ease-enter) 520ms;
+  }
+  [data-playing] .selected {
+    position: absolute;
+    left: 15%;
+    top: 41cqi;
+    translate: -50% -50%;
+    display: grid;
+    place-items: center;
+    width: 1.375rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    color: var(--color-success-text);
+    background: var(--color-canvas);
+    opacity: 0;
+    animation: selected 1600ms var(--ease-enter) 600ms;
+  }
+  [data-playing] .order {
+    animation: press var(--motion-action) ease-out 1500ms;
+  }
+
+  /* Start the booking after the storefront cursor fades out. */
+  [data-playing] .day {
+    --tap: 2450ms;
+    /* Switch both colors at contact so the date keeps its contrast. */
+    animation:
+      selectDay 0s step-end var(--tap) backwards,
+      press var(--motion-action) ease-out calc(var(--tap) - 120ms);
+  }
+  [data-playing] .time {
+    --tap: 3450ms;
+    animation:
+      selectTime var(--motion-row) var(--ease-enter) var(--tap) backwards,
+      press var(--motion-action) ease-out calc(var(--tap) - 120ms);
+  }
+  [data-playing] .next {
+    --tap: 4600ms;
+    --touch-x: 83%;
+    --touch-y: 55%;
+    animation: press var(--motion-action) ease-out calc(var(--tap) - 150ms);
+  }
+  [data-playing] .next svg {
+    stroke-dasharray: 24;
+    animation: check var(--motion-panel) ease-out var(--tap) backwards;
+  }
+
+  /* The fingertip settles before the selection, then the outer ring expands. */
+  [data-playing] :is(.day, .time, .next) {
+    position: relative;
+  }
+  [data-playing] :is(.day, .time, .next)::before,
+  [data-playing] :is(.day, .time, .next)::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    left: var(--touch-x, 78%);
+    top: var(--touch-y, 72%);
+    translate: -50% -50%;
+    width: 1.55rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-canvas);
+    box-shadow: 0 0 0 1px var(--color-separator-hover);
+    opacity: 0;
+  }
+  [data-playing] :is(.day, .time, .next)::before {
+    background-color: var(--color-separator-inverse);
+    animation: touch 370ms ease-out calc(var(--tap) - 160ms);
+  }
+  [data-playing] :is(.day, .time, .next)::after {
+    animation: release 390ms ease-out calc(var(--tap) - 40ms);
+  }
+}
+
+@keyframes point {
+  from {
+    translate: 49% 10cqi;
+    opacity: 0;
+  }
+  24%,
+  46% {
+    translate: 29% 39cqi;
+    opacity: 1;
+  }
+  70%,
+  90% {
+    translate: var(--button-x) var(--button-y);
+    opacity: 1;
+  }
+  to {
+    translate: var(--button-x) var(--button-y);
+    opacity: 0;
+  }
+}
+@keyframes zoom {
+  20%,
+  81% {
+    scale: 1.04;
+  }
+}
+@keyframes selected {
+  from,
+  to {
+    scale: 0.75;
+    opacity: 0;
+  }
+  14%,
+  85% {
+    scale: 1;
+    opacity: 1;
+  }
+}
+@keyframes selectDay {
+  from {
+    color: var(--color-text-inverse);
+    background-color: var(--color-surface-inverse-raised);
+  }
+}
+@keyframes selectTime {
+  from {
+    color: var(--color-text-inverse);
+    border-color: var(--color-separator-inverse);
+  }
+}
+@keyframes touch {
+  from {
+    scale: 1.25;
+    opacity: 0;
+  }
+  36%,
+  58% {
+    scale: 0.83;
+    opacity: 0.95;
+  }
+  to {
+    scale: 1;
+    opacity: 0;
+  }
+}
+@keyframes release {
+  from {
+    scale: 0.83;
+    opacity: 0.8;
+  }
+  to {
+    scale: 2.1;
+    opacity: 0;
+  }
+}
+@keyframes press {
+  50% {
+    scale: 0.96;
+  }
+}
+@keyframes check {
+  from {
+    stroke-dashoffset: 24;
+  }
+}

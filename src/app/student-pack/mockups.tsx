@@ -1,150 +1,127 @@
-import { Plus, Search } from "lucide-react";
-import type { ReactNode } from "react";
+import Image from "next/image";
+import { LibraryBig, Search, Terminal, X } from "lucide-react";
+import type { CSSProperties, ReactNode } from "react";
+import { MockBrowser } from "@/components/shared/mock-browser";
+import { MockCursor } from "@/components/shared/mock-cursor";
+import { MockupDemo } from "@/components/shared/mockup-demo";
 import { cn } from "@/lib/utils";
+import styles from "./book-demo.module.css";
+import { CodeEditor, Step } from "./code-editor";
 
+// Horizontal positions of the three covers in the same photograph.
 const books = [
-  ["BK-014", "Algoritma Dasar", "12"],
-  ["BK-021", "Basis Data", "8"],
-  ["BK-027", "Jaringan Komputer", "5"],
-  ["BK-033", "Statistika Terapan", "9"],
+  { stock: 12, position: "2%" },
+  { stock: 8, position: "49.6%" },
+  { stock: 5, position: "98%" },
 ];
 
-/** Lines with a step carry the number of the control they belong to. */
-const code: { text: string; call?: string; rest?: string; step?: number }[] = [
-  { text: "public function ", call: "store", rest: "(Request $request)" },
-  { text: "{" },
-  { text: "  $data = $request->", call: "validate", rest: "([" },
-  { text: "    'judul' => 'required|string',", step: 1 },
-  { text: "    'stok' => 'required|integer',", step: 2 },
-  { text: "  ]);" },
-  { text: "  Buku::", call: "create", rest: "($data);", step: 3 },
-  { text: "  return ", call: "to_route", rest: "('buku.index');" },
-  { text: "}" },
-];
+function Bookshelf() {
+  return (
+    <div className="mx-auto w-full max-w-88 p-field">
+      <div className="flex items-center gap-label">
+        <LibraryBig size={20} className="text-link" />
+        <span className="font-heading text-control">Koleksi buku</span>
+        <Search size={16} className="ms-auto text-text-secondary" />
+      </div>
+      <div className="mt-actions grid grid-cols-3 gap-actions">
+        {books.map(({ stock, position }) => (
+          <div key={position}>
+            <div className="relative aspect-[3/5] overflow-hidden rounded-button">
+              <Image
+                src="/images/student-pack-books.webp"
+                width={1080}
+                height={720}
+                alt=""
+                sizes="350px"
+                className="absolute -top-[15%] h-[128%] w-full object-cover"
+                style={{ objectPosition: position }}
+              />
+            </div>
+            <span className="mt-label block text-text-secondary numeric">
+              {stock} buku
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const fields = [
   ["Judul", "Struktur Data", 1],
   ["Stok", "6", 2],
 ] as const;
 
-function Bar({ children, dark = false }: { children: string; dark?: boolean }) {
+function BookForm() {
   return (
     <div
-      className={cn(
-        "flex items-center gap-label border-b px-actions py-label",
-        dark
-          ? "border-separator-inverse text-text-inverse-secondary"
-          : "border-separator text-text-secondary",
-      )}
+      data-demo-target
+      className="border-separator bg-surface-tint p-field @min-[31rem]:border-s"
     >
-      <span className="flex gap-1">
-        {[0, 1, 2].map((dot) => (
-          <span
-            key={dot}
-            className="size-2 rounded-full bg-current opacity-40"
-          />
-        ))}
-      </span>
-      <span className="truncate">{children}</span>
-    </div>
-  );
-}
-
-function Step({ children }: { children: number }) {
-  return (
-    <span className="grid size-5 shrink-0 place-items-center rounded-full bg-label font-sans text-[0.75rem] text-text numeric">
-      {children}
-    </span>
-  );
-}
-
-/** A form and the code behind it. Matching numbers tie each control to its line. */
-export function LibraryMockup() {
-  return (
-    <div
-      role="img"
-      aria-label="Ilustrasi formulir tambah buku di aplikasi perpustakaan. Angka 1 sampai 3 menghubungkan kolom judul, kolom stok, dan tombol simpan dengan baris kode Laravel yang memprosesnya."
-      className="rounded-card bg-action p-field text-[0.75rem] leading-[1.4] text-text tablet:p-card"
-    >
-      <div aria-hidden className="overflow-hidden rounded-card bg-canvas">
-        <Bar>localhost:8000/buku</Bar>
-        <div className="flex">
-          <div className="hidden min-w-0 flex-1 p-field pb-20 tablet:block">
-            <div className="flex items-center justify-between gap-label">
-              <span className="font-heading text-control">Data buku</span>
-              <span className="flex items-center gap-1 rounded-button bg-surface px-label py-1.5">
-                <Plus size={14} />
-                Tambah buku
-              </span>
-            </div>
-            <span className="mt-actions flex items-center gap-label rounded-button border border-separator px-label py-1.5 text-text-secondary">
-              <Search size={14} />
-              Cari judul atau kode
-            </span>
-            <div className="mt-label numeric">
-              {books.map(([id, title, stock]) => (
-                <div
-                  key={id}
-                  className="flex items-center gap-actions border-b border-separator py-label"
-                >
-                  <span className="w-12 shrink-0 whitespace-nowrap text-text-secondary">
-                    {id}
-                  </span>
-                  <span className="min-w-0 flex-1 truncate">{title}</span>
-                  <span className="w-6 text-end">{stock}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="flex-1 border-separator p-field pb-20 tablet:max-w-60 tablet:border-s">
-            <span className="font-heading text-control">Tambah buku</span>
-            {fields.map(([label, value, step]) => (
-              <div key={label} className="mt-actions">
-                <span className="flex items-center gap-label">
-                  <Step>{step}</Step>
-                  {label}
-                </span>
-                <span className="mt-1.5 block rounded-button border border-control-border px-actions py-label numeric">
-                  {value}
-                </span>
-              </div>
-            ))}
-            <span className="mt-field flex items-center gap-label">
-              <Step>{3}</Step>
-              <span className="flex-1 rounded-button bg-action py-label text-center text-text-on-action">
-                Simpan
-              </span>
-            </span>
-          </div>
-        </div>
+      <div className="flex items-center justify-between">
+        <span className="font-heading text-control">Tambah buku</span>
+        <X size={16} className="text-text-secondary" />
       </div>
-      <div
-        aria-hidden
-        className="relative -mt-14 overflow-hidden rounded-card bg-surface-inverse leading-[1.6] text-text-inverse tablet:me-20 tablet:-ms-3"
-      >
-        <Bar dark>BukuController.php</Bar>
-        <div className="py-actions font-mono text-[0.625rem] whitespace-pre tablet:text-[0.75rem]">
-          {code.map(({ text, call, rest, step }) => (
-            <div
-              key={text}
+      <div className="relative mt-actions">
+        {fields.map(([label, value, step]) => (
+          <div key={label} className="not-first:mt-actions">
+            <span className="flex items-center gap-label">
+              <Step>{step}</Step>
+              {label}
+            </span>
+            <span
+              data-step={step}
               className={cn(
-                "flex min-h-6 items-center gap-label px-label tablet:gap-actions tablet:px-actions",
-                step && "bg-surface-inverse-raised",
+                "mt-1.5 block overflow-hidden rounded-button border border-control-border bg-canvas px-actions py-label numeric",
+                styles.field,
               )}
             >
-              <span className="w-5 shrink-0">
-                {step && <Step>{step}</Step>}
+              <span
+                className="relative inline-block font-mono whitespace-pre"
+                style={{ "--letters": value.length } as CSSProperties}
+              >
+                {value}
               </span>
-              <span>
-                {text}
-                <span className="text-label">{call}</span>
-                {rest}
-              </span>
-            </div>
-          ))}
-        </div>
+            </span>
+          </div>
+        ))}
+        <span className="mt-field flex items-center gap-label">
+          <Step>{3}</Step>
+          <span
+            data-step={3}
+            className={cn(
+              "flex-1 rounded-button bg-action py-label text-center text-text-on-action",
+              styles.save,
+            )}
+          >
+            Simpan
+          </span>
+        </span>
+        <MockCursor className={styles.cursor} clicks={[350, 2150, 3300]} />
       </div>
     </div>
+  );
+}
+
+export function LibraryMockup() {
+  return (
+    <MockupDemo
+      label="Ilustrasi formulir tambah buku di aplikasi perpustakaan. Angka 1 sampai 3 menghubungkan kolom judul, kolom stok, dan tombol simpan dengan baris kode Laravel yang memprosesnya."
+      className="@container mx-auto max-w-[44rem] rounded-card bg-action p-actions text-[0.75rem] leading-[1.4] tracking-normal text-text tablet:p-card"
+    >
+      <MockBrowser
+        title="Perpustakaan"
+        icon={<LibraryBig size={12} className="text-link" />}
+        address="localhost:8000/buku"
+        className="@min-[31rem]:me-10"
+      >
+        <div className="grid pb-glyph @min-[31rem]:grid-cols-[1.45fr_1fr]">
+          <Bookshelf />
+          <BookForm />
+        </div>
+      </MockBrowser>
+      <CodeEditor />
+    </MockupDemo>
   );
 }
 
@@ -238,7 +215,10 @@ export function LearningTiles() {
         description="Ikuti README untuk menjalankan aplikasi, tabel, dan data awal di komputermu."
       >
         <div className="w-full max-w-64 overflow-hidden rounded-card bg-surface-inverse text-text-inverse">
-          <Bar dark>Terminal</Bar>
+          <div className="flex items-center gap-label border-b border-separator-inverse px-actions py-label text-text-inverse-secondary">
+            <Terminal size={14} />
+            Terminal
+          </div>
           <div className="grid gap-label p-actions font-mono">
             {[
               "composer install",
