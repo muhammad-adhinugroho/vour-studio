@@ -86,11 +86,12 @@ export function Header({ email }: { email: string | null }) {
           <Drawer email={email} />
           <Wordmark descriptor="hidden min-[30rem]:inline" />
         </div>
-        <div className={styles.consult}>
-          <Button asChild className="min-h-target px-5 py-label text-help">
-            <a href={contactHref}>Konsultasi</a>
-          </Button>
-        </div>
+        <Button
+          asChild
+          className="min-h-target shrink-0 px-5 py-label text-help max-tablet:relative max-tablet:min-h-9 max-tablet:px-3.5 max-tablet:py-1 max-tablet:after:absolute max-tablet:after:-inset-y-1.5 max-tablet:after:inset-x-0"
+        >
+          <a href={contactHref}>Konsultasi</a>
+        </Button>
       </Container>
     </header>
   );

@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { choiceRing } from "@/components/ui/control";
+import tabs from "@/components/ui/tabs.module.css";
 import { cn } from "@/lib/utils";
 
 type Item = { slug: string; category: string; card: ReactNode };
@@ -33,13 +34,14 @@ export function ArticleList({
       )}
       <fieldset className="mt-intro min-w-0 [@media(scripting:none)]:hidden">
         <legend className="sr-only">Filter artikel berdasarkan kategori</legend>
-        <div className="flex flex-wrap gap-label">
+        <div className={cn("flex flex-wrap gap-label", tabs.pill)}>
           {["", ...categories].map((name) => (
             <label
               key={name}
               className={cn(
-                "action-transition relative inline-flex min-h-target cursor-pointer items-center rounded-button border border-separator px-field text-body text-text-secondary hover:border-action hover:text-link has-checked:border-action has-checked:bg-action has-checked:text-text-on-action",
+                "action-transition relative inline-flex min-h-target cursor-pointer items-center rounded-button border border-separator px-field text-body text-text-secondary hover:border-action hover:text-link has-checked:border-action has-checked:text-text-on-action",
                 choiceRing,
+                tabs.tab,
               )}
             >
               <input
