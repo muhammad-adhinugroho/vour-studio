@@ -93,7 +93,7 @@ export function Dialog({
   );
 }
 
-/** An outline button that shows details in a dialog instead of growing its card. */
+/** An underlined button that shows details in a dialog instead of growing its card. */
 export function DetailsDialog({
   name,
   eyebrow,
@@ -110,8 +110,8 @@ export function DetailsDialog({
   return (
     <>
       <Button
-        variant="outline"
-        className="px-label text-body"
+        variant="underline"
+        className="justify-self-center"
         aria-haspopup="dialog"
         onClick={(event) => {
           // Safari does not focus a clicked button, so focus could not return.

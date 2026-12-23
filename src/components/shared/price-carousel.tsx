@@ -69,12 +69,12 @@ export function PriceCarousel({
             aria-label={`Tampilkan ${name}`}
             aria-current={active === index ? "true" : undefined}
             onClick={() => show(index)}
-            className="grid h-target cursor-pointer place-items-center rounded-button px-1.5 focus-visible:-outline-offset-2"
+            className="grid h-target cursor-pointer place-items-center rounded-button px-1 focus-visible:-outline-offset-2"
           >
             <span
               className={cn(
-                "h-3 rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-(--motion-action) motion-safe:ease-enter",
-                active === index ? "w-8 bg-action" : "w-3 bg-action/30",
+                "h-2 rounded-full motion-safe:transition-[width,background-color] motion-safe:duration-(--motion-action) motion-safe:ease-enter",
+                active === index ? "w-5 bg-action" : "w-2 bg-action/30",
               )}
             />
           </button>

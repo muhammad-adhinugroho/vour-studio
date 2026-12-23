@@ -86,9 +86,11 @@ export function Header({ email }: { email: string | null }) {
           <Drawer email={email} />
           <Wordmark descriptor="hidden min-[30rem]:inline" />
         </div>
-        <Button asChild className="min-h-target px-5 py-label text-help">
-          <a href={contactHref}>Konsultasi</a>
-        </Button>
+        <div className={styles.consult}>
+          <Button asChild className="min-h-target px-5 py-label text-help">
+            <a href={contactHref}>Konsultasi</a>
+          </Button>
+        </div>
       </Container>
     </header>
   );

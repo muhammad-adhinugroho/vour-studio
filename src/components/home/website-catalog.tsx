@@ -88,7 +88,7 @@ function WebsiteCard({ item }: { item: Package }) {
         `Revisi minor ${item.minorRevisions}x, garansi ${item.warrantyDays} hari`,
       ]}
     >
-      <div className="flex flex-wrap gap-actions *:flex-auto">
+      <div className="flex flex-wrap justify-center gap-x-actions @min-[14.5rem]:gap-x-glyph">
         <DetailsDialog
           name={item.name}
           eyebrow="Rincian paket"
@@ -141,7 +141,7 @@ function WebsiteCard({ item }: { item: Package }) {
           </div>
         </DetailsDialog>
         {example && (
-          <Button asChild variant="outline" className="px-label text-body">
+          <Button asChild variant="underline">
             <Link href={`/projects/${example}`}>
               <span>
                 Lihat konsep<span className="sr-only"> {item.name}</span>

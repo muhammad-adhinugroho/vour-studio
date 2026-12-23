@@ -1,9 +1,26 @@
+/* The open menu covers only part of this button on narrow screens. */
+@media (width < 48rem) {
+  .header:has(dialog[open]) .consult {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .header {
     animation: slide var(--motion-header) var(--ease-enter);
   }
   .header:focus-within {
     animation-duration: 0s;
+  }
+  .consult {
+    transition:
+      opacity var(--motion-row),
+      visibility var(--motion-row);
+    transition-delay: var(--motion-menu-exit);
+  }
+  .header:has(dialog[open]) .consult {
+    transition-delay: 0s;
   }
 }
 
