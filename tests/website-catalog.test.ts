@@ -69,7 +69,7 @@ it("links to Student Pack once after the last price block", () => {
   expect(html).toContain("Mulai " + formatRupiah(300000));
 });
 
-it("puts the features first, then the order button, then the outline buttons", () => {
+it("puts the features first, then the order button, then the underlined buttons", () => {
   const html = renderToStaticMarkup(createElement(WebsiteCatalog));
   const cards = html
     .split('id="harga-website"')[1]

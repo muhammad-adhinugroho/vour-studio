@@ -32,7 +32,7 @@ export function PriceCard({
   features: readonly string[];
   recommended?: boolean;
   heading?: "h3" | "h4";
-  /** Outline buttons below the main action. */
+  /** Underlined buttons below the main action. */
   children?: ReactNode;
 }) {
   return (
