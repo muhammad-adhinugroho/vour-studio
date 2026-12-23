@@ -1,0 +1,57 @@
+.cursor {
+  display: none;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-playing] .cursor {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+  }
+  [data-playing] .cursor svg {
+    translate: -3px -3px;
+    transform-origin: 3px 3px;
+    filter: drop-shadow(0 1px 1px var(--color-control-border));
+    animation-name: click, click;
+    animation-duration: 220ms;
+    animation-timing-function: ease-out;
+    animation-delay: var(--press-delays);
+  }
+  [data-playing] .cursor::before {
+    content: "";
+    position: absolute;
+    width: 1.75rem;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    border-radius: 50%;
+    border: 1.5px solid currentColor;
+    opacity: 0;
+    animation-name: ripple, ripple;
+    animation-duration: 400ms;
+    animation-timing-function: ease-out;
+    animation-delay: var(--ripple-delays);
+  }
+  [data-playing] .cursor[data-clicks="3"] svg {
+    animation-name: click, click, click;
+  }
+  [data-playing] .cursor[data-clicks="3"]::before {
+    animation-name: ripple, ripple, ripple;
+  }
+}
+@keyframes click {
+  47% {
+    scale: 0.86;
+  }
+}
+@keyframes ripple {
+  from {
+    scale: 0.3;
+    opacity: 0.85;
+  }
+  to {
+    scale: 1.3;
+    opacity: 0;
+  }
+}

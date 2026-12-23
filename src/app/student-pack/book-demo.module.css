@@ -1,0 +1,139 @@
+@media screen and (prefers-reduced-motion: no-preference) {
+  [data-playing] .cursor {
+    animation: point 3950ms var(--ease-enter);
+  }
+
+  /* The form control and its line of PHP share a start time and a highlight. */
+  [data-playing] :is(.field, .line)[data-step="1"] {
+    --start: 350ms;
+    --hold: 1800ms;
+  }
+  [data-playing] :is(.field, .line)[data-step="2"] {
+    --start: 2150ms;
+    --hold: 1000ms;
+  }
+  [data-playing] :is(.save, .line)[data-step="3"] {
+    --start: 3150ms;
+    --hold: 800ms;
+  }
+  [data-playing] .field {
+    animation: focusField var(--hold) ease-out var(--start);
+  }
+  /* A moving mask reveals each monospace character without resizing the field. */
+  [data-playing] .field > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-canvas);
+    border-left: 1.5px solid transparent;
+    animation:
+      typeValue calc(var(--letters) * 90ms) steps(var(--letters))
+        calc(var(--start) + 300ms) backwards,
+      caret var(--hold) ease-out var(--start);
+    translate: 100% 0;
+  }
+  [data-playing] .save {
+    animation: save var(--motion-action) ease-out var(--start);
+  }
+  [data-playing] .line {
+    animation: highlight var(--hold) ease-out var(--start);
+  }
+}
+
+/* Positions relative to the two fields and save row, independent of the shelf. */
+@keyframes point {
+  0% {
+    translate: 92% 8%;
+    opacity: 0;
+  }
+  8%,
+  47% {
+    translate: 76% 24%;
+    opacity: 1;
+    color: var(--color-action);
+  }
+  54%,
+  68% {
+    translate: 29% 64%;
+    color: var(--color-action);
+  }
+  80%,
+  93% {
+    translate: 78% 91%;
+    opacity: 1;
+    color: var(--color-canvas);
+  }
+  100% {
+    translate: 82% 94%;
+    opacity: 0;
+  }
+}
+@keyframes focusField {
+  12%,
+  86% {
+    border-color: var(--color-action);
+    box-shadow: inset 0 0 0 1px var(--color-action);
+  }
+}
+@keyframes typeValue {
+  from {
+    translate: 0;
+  }
+  to {
+    translate: 100% 0;
+  }
+}
+@keyframes caret {
+  10%,
+  88% {
+    border-color: var(--color-action);
+  }
+}
+@keyframes save {
+  50% {
+    scale: 0.96;
+    background-color: var(--color-action-hover);
+  }
+}
+@keyframes highlight {
+  12%,
+  86% {
+    background-color: var(--color-separator-inverse);
+    box-shadow: inset 3px 0 var(--color-label);
+  }
+}
+
+/* Local syntax colours for the dark editor. */
+.activeTab {
+  border-color: color-mix(in srgb, var(--color-link), var(--color-canvas) 45%);
+}
+.source {
+  counter-reset: line;
+}
+.row {
+  counter-increment: line;
+}
+@container (min-width: 17rem) {
+  .row::before {
+    content: counter(line);
+    min-width: 1.4em;
+    color: var(--color-text-inverse-secondary);
+    text-align: center;
+  }
+}
+.keyword {
+  color: color-mix(
+    in srgb,
+    var(--color-action-bright) 32%,
+    var(--color-canvas)
+  );
+}
+.variable {
+  color: color-mix(in srgb, var(--color-action) 33%, var(--color-canvas));
+}
+.type {
+  color: color-mix(in srgb, var(--color-success-text) 45%, var(--color-canvas));
+}
+.string {
+  color: color-mix(in srgb, var(--color-accent-start) 38%, var(--color-canvas));
+}

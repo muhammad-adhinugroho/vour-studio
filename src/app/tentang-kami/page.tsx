@@ -130,7 +130,7 @@ export default function About() {
                 sistem khusus sesuai alur kerjanya.
               </p>
             </div>
-            <StudioIllustration className="col-span-full mx-auto w-full max-w-2xl tablet:mb-16 desktop:col-span-5 desktop:mb-8" />
+            <StudioIllustration className="col-span-full mx-auto w-full max-w-lg desktop:col-span-5" />
           </div>
         </header>
 
