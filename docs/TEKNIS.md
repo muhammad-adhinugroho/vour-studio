@@ -80,7 +80,7 @@ type Estimate = {
 5. Tentukan persentase termin dari jasa neto. Bulatkan DP dan termin kedua ke rupiah terdekat, termin akhir menjadi selisih. Tagihan awal = DP + seluruh Care terpilih. Student dan pembelian mandiri Care 100% di muka, tanpa DP tambahan.
 6. Untuk custom, estimasi minimum boleh ditampilkan. DP final menunggu quotation. Jangan menampilkan harga nol untuk kebutuhan belum jelas. Gunakan total null untuk quote. Server menghitung ulang dari ID, tidak mempercayai harga yang dikirim klien.
 
-Harga tampil dalam satu halaman dengan anchor #harga-website, #harga-custom, #maintenance dan #paket-hemat. Tautan lama /?tab=custom#harga dan /?tab=bundling#harga menggulir ke #harga-custom dan #paket-hemat. Pilihan add-on hidup di dialog pesanan (`src/lib/order.ts`) dan tidak masuk URL. Reset opsi turunan yang tidak kompatibel ketika jenis website berubah.
+Harga tampil dalam satu halaman dengan anchor #harga-website, #harga-custom, #maintenance dan #paket-hemat. Tautan lama /?tab=custom#harga dan /?tab=bundling#harga menggulir ke #harga-custom dan #paket-hemat. Pilihan add-on hidup di dialog pesanan (`src/lib/order.ts`) dan tidak masuk URL. Tombol “Isi brief dulu” meneruskan tingkat dan durasi Care ke brief lewat sessionStorage tab. Reset opsi turunan yang tidak kompatibel ketika jenis website berubah.
 
 ## 4. WhatsApp dan brief
 

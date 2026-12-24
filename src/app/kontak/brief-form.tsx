@@ -28,6 +28,7 @@ import {
   type Catalog,
 } from "@/lib/brief";
 import { pricingVersion, websiteTerms } from "@/config/pricing";
+import { rememberedOrder } from "@/lib/order";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { ChatLink } from "@/components/shared/chat-link";
 import { Select } from "@/components/ui/select";
@@ -81,10 +82,12 @@ export function BriefForm({ catalog, simulate }: Props) {
     } catch {
       /* Storage can be disabled. */
     }
+    const query = new URLSearchParams(location.search);
     const initial = initialBrief(
       catalog,
-      new URLSearchParams(location.search),
+      query,
       stored,
+      rememberedOrder(query.get("service") ?? undefined),
     );
     queueMicrotask(() => setDraft(initial));
   }, [catalog]);
@@ -700,6 +703,8 @@ function Steps({
                 })),
                 { multiple: true },
               )}
+            {values.extras.length > 0 &&
+              pills("careMonths", "Durasi Care", plain(options.careMonths))}
             <div className="grid gap-group border-y border-separator py-group tablet:col-span-2 tablet:grid-cols-2">
               <div className="tablet:col-span-2">
                 <p className="text-control">Jadwal Zoom konsultasi *</p>

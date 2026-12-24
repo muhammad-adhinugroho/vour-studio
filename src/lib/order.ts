@@ -1,4 +1,8 @@
-import { carePlans, defaultBundleMonths } from "@/config/maintenance";
+import {
+  bundleDiscountPercent,
+  carePlans,
+  defaultBundleMonths,
+} from "@/config/maintenance";
 import { websitePackages } from "@/config/pricing";
 import { estimate, type EstimateInput } from "./pricing";
 
@@ -55,4 +59,31 @@ export function estimateOrder(order: Order) {
   return context.type === "website"
     ? estimate({ mode: "service", serviceId: context.serviceId })
     : estimate({ ...context.input, mode: "bundle" });
+}
+
+const orderKey = "vourdev.order.v1";
+
+/** Hands the choices in the order dialog to the brief, within this tab only. */
+export function rememberOrder(order: Order) {
+  try {
+    sessionStorage.setItem(orderKey, JSON.stringify(order));
+  } catch {
+    /* The brief still opens with the package from its link. */
+  }
+}
+
+export function rememberedOrder(serviceId: string | undefined): Order | null {
+  const website = findWebsite(serviceId);
+  if (!website) return null;
+  try {
+    const order = JSON.parse(sessionStorage.getItem(orderKey) ?? "null");
+    return order?.serviceId === website.id &&
+      typeof order.care === "boolean" &&
+      eligiblePlans(website).some(({ id }) => id === order.careId) &&
+      Object.hasOwn(bundleDiscountPercent, order.months)
+      ? order
+      : null;
+  } catch {
+    return null;
+  }
 }
