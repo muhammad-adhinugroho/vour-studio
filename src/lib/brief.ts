@@ -1,5 +1,6 @@
 import { z } from "zod";
-import { carePlans } from "@/config/maintenance";
+import { bundleDiscountPercent, carePlans } from "@/config/maintenance";
+import type { Order } from "./order";
 
 type Option = { id: string; name: string; price?: string };
 export type Catalog = {
@@ -37,6 +38,7 @@ export const emptyBrief = {
   domain: "",
   deadline: "",
   extras: list,
+  careMonths: "",
   meetingDate: "",
   meetingTime: "",
   notes: "",
@@ -105,6 +107,9 @@ export const options = {
     "Sudah punya keduanya",
   ],
   extras: carePlans.map(({ name }) => "Care " + name),
+  careMonths: Object.keys(bundleDiscountPercent).map(
+    (months) => months + " bulan",
+  ),
   meetingTime: ["09.00", "10.00", "13.00", "15.00", "16.00", "19.00", "20.00"],
 };
 export const moodLimit = 3;
@@ -141,6 +146,7 @@ export const steps: { title: string; fields: Key[] }[] = [
       "domain",
       "deadline",
       "extras",
+      "careMonths",
       "meetingDate",
       "meetingTime",
       "notes",
@@ -245,6 +251,7 @@ export const briefSchema = z.object({
   domain: short,
   deadline: day,
   extras: many(options.extras),
+  careMonths: one(options.careMonths, "Pilih ulang durasi Care.", true),
   meetingDate: day.min(1, "Pilih tanggal konsultasi."),
   meetingTime: one(options.meetingTime, "Pilih jam konsultasi."),
   notes: long,
@@ -304,6 +311,7 @@ export function briefSections(
       ["domain", "Nama domain", b.domain],
       ["deadline", "Target online", longDate(b.deadline)],
       ["extras", "Layanan lanjutan", b.extras],
+      ["careMonths", "Durasi Care", b.extras.length ? b.careMonths : ""],
       [
         "meetingDate",
         "Usulan Zoom",
@@ -362,15 +370,19 @@ export function initialBrief(
   catalog: Catalog,
   query: URLSearchParams,
   stored: string | null,
+  order: Order | null = null,
 ) {
   const project = catalog.projects.find((p) => p.slug === query.get("project"));
   const id = query.get("service") || project?.service;
   const service = catalog.services.find(
     (s) => s.id === id || s.packages.some((p) => p.id === id),
   );
-  const context = [service?.id, id && service ? id : "", project?.slug].join(
-    "/",
-  );
+  const context = [
+    service?.id,
+    id && service ? id : "",
+    project?.slug,
+    ...(order?.care ? [order.careId, order.months] : []),
+  ].join("/");
   const source = project ? "project" : service ? "catalog" : "contact";
   let values = { ...emptyBrief };
   let step = 0;
@@ -408,6 +420,11 @@ export function initialBrief(
   values.service = service?.id ?? "";
   values.packageId = service?.packages.find((p) => p.id === id)?.id ?? "";
   values.projectSlug = project?.slug ?? "";
+  if (order) {
+    const plan = order.care && carePlans.find(({ id }) => id === order.careId);
+    values.extras = plan ? ["Care " + plan.name] : [];
+    values.careMonths = plan ? order.months + " bulan" : "";
+  }
   return {
     values,
     step,

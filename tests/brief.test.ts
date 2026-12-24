@@ -54,6 +54,7 @@ it.each([
   { pages: ["Halaman lain"] },
   { mood: options.mood.slice(0, 4) },
   { extras: ["Care Gratis"] },
+  { careMonths: "5 bulan" },
   { deadline: "2020-01-01" },
   { meetingDate: "" },
   { meetingDate: wibDate() },
@@ -149,4 +150,14 @@ it("lists only filled answers and keeps contact details out of the chat", () => 
   const chat = chatSummary(sections);
   expect(chat).toContain("Nama usaha: Rina Barber");
   expect(chat).not.toMatch(/0812|rina@|private/);
+});
+
+it("lists the Care duration only next to a chosen Care tier", () => {
+  const brief = { ...valid, careMonths: "6 bulan" };
+  const chosen = { ...brief, extras: ["Care Business"] };
+  expect(briefSchema.safeParse(chosen).success).toBe(true);
+  expect(chatSummary(briefSections(chosen, {}))).toContain(
+    "Layanan lanjutan: Care Business\nDurasi Care: 6 bulan",
+  );
+  expect(briefText(briefSections(brief, {}))).not.toContain("Durasi Care");
 });

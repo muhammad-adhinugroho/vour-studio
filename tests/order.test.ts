@@ -6,10 +6,15 @@ import {
   findWebsite,
   newOrder,
   orderContext,
+  rememberOrder,
+  rememberedOrder,
 } from "../src/lib/order";
 import { buildWhatsAppLink } from "../src/lib/whatsapp";
 
-afterEach(() => vi.restoreAllMocks());
+afterEach(() => {
+  vi.restoreAllMocks();
+  vi.unstubAllGlobals();
+});
 
 const company = findWebsite("company-profile")!;
 const shop = findWebsite("toko-online")!;
@@ -49,4 +54,50 @@ it("raises Care to the new package minimum", () => {
     careId: "pro",
   });
   expect(estimateOrder(changeWebsite(order, shop)).care?.id).toBe("pro");
+});
+
+function stubStorage() {
+  const items = new Map<string, string>();
+  vi.stubGlobal("sessionStorage", {
+    getItem: (key: string) => items.get(key) ?? null,
+    setItem: (key: string, value: string) => void items.set(key, value),
+  });
+  return items;
+}
+
+it("remembers the latest order for its own package only", () => {
+  stubStorage();
+  const order = { ...newOrder(company, true), months: 12 as const };
+  rememberOrder(order);
+  expect(rememberedOrder("company-profile")).toEqual(order);
+  expect(rememberedOrder("toko-online")).toBeNull();
+  expect(rememberedOrder(undefined)).toBeNull();
+  rememberOrder(newOrder(company));
+  expect(rememberedOrder("company-profile")?.care).toBe(false);
+});
+
+it.each([
+  "{",
+  "null",
+  JSON.stringify({ ...newOrder(company, true), months: 5 }),
+  JSON.stringify({ ...newOrder(company, true), careId: "basic" }),
+])("ignores a damaged or ineligible order %#", (raw) => {
+  const items = stubStorage();
+  rememberOrder(newOrder(company, true));
+  const [key] = items.keys();
+  items.set(key, raw);
+  expect(rememberedOrder("company-profile")).toBeNull();
+});
+
+it("keeps the brief usable when storage is blocked", () => {
+  vi.stubGlobal("sessionStorage", {
+    getItem() {
+      throw new Error("blocked");
+    },
+    setItem() {
+      throw new Error("blocked");
+    },
+  });
+  expect(() => rememberOrder(newOrder(company, true))).not.toThrow();
+  expect(rememberedOrder("company-profile")).toBeNull();
 });

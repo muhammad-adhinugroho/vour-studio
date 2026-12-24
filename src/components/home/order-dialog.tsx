@@ -22,6 +22,7 @@ import {
   findWebsite,
   newOrder,
   orderContext,
+  rememberOrder,
   type Months,
   type Order,
 } from "@/lib/order";
@@ -208,7 +209,10 @@ export function OrderArea({ children }: { children: ReactNode }) {
                 <ChatLink chat={chat}>Lanjut pesan lewat WhatsApp</ChatLink>
               </Button>
               <Button asChild variant="light-gray" className="flex-1 basis-56">
-                <a href={`/kontak?service=${order.serviceId}`}>
+                <a
+                  href={`/kontak?service=${order.serviceId}`}
+                  onClick={() => rememberOrder(order)}
+                >
                   Isi brief dulu
                 </a>
               </Button>
