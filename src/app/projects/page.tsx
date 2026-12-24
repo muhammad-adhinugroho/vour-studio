@@ -1,7 +1,7 @@
 import { Breadcrumbs } from "@/components/seo";
 import { pageMetadata } from "@/lib/seo";
 import { ProjectShowcase } from "@/components/projects/project-showcase";
-import { services } from "@/components/projects/project-meta";
+import { services } from "@/lib/project-kinds";
 import { Button } from "@/components/ui/button";
 import { choiceRing } from "@/components/ui/control";
 import tabs from "@/components/ui/tabs.module.css";
@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata(
   "/projects",
-  "Lihat contoh rancangan website dan aplikasi vourdev, dari kebutuhan pengguna hingga pilihan fitur.",
+  "Lihat contoh website dan aplikasi beserta masalah, solusi, fitur, teknologi, dan paket yang mendekati.",
   "Portofolio dan Konsep Website & Aplikasi",
 );
 
@@ -36,8 +36,8 @@ export default function Projects() {
           <form className={styles.gallery}>
             <div className="mt-group flex flex-wrap items-center justify-between gap-x-group gap-y-field">
               <p className="max-w-description">
-                Jelajahi portofolio dan konsep rancangan kami, dari menu kedai
-                hingga portal pendaftaran.
+                Buka satu proyek untuk membaca masalah, solusi, fitur, dan harga
+                paket yang mendekati.
               </p>
               <fieldset className="min-w-0">
                 <legend className="sr-only">

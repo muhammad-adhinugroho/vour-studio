@@ -4,12 +4,12 @@ const basic = [
 ];
 const business = [
   ...basic,
-  "Pembaruan produk, katalog dan artikel",
-  "Optimasi ringan, keamanan dan pembaruan dependensi",
+  "Pembaruan produk, katalog, dan artikel",
+  "Optimasi ringan, keamanan, dan pembaruan dependensi",
 ];
 const pro = [
   ...business,
-  "Perawatan server dan database, perbaikan error server dan pemulihan",
+  "Perawatan server dan database, perbaikan error server, dan pemulihan",
   "Penanganan masalah API yang sudah ada dan layanan prioritas",
 ];
 
@@ -37,14 +37,14 @@ export const carePlans = [
     kind: "from",
     included: [
       ...pro,
-      "Web app, PWA, aplikasi mobile dan kebutuhan khusus sesuai penawaran",
+      "Web app, PWA, aplikasi mobile, dan kebutuhan khusus sesuai penawaran",
     ],
   },
 ] as const;
 
 export const careTerms = [
-  "Tanpa kuota jumlah permintaan atau menit. Pekerjaan diantrekan sesuai prioritas, cakupan paket dan penggunaan wajar.",
-  "Fitur baru, integrasi baru, desain ulang, perubahan arsitektur dan migrasi besar perlu penawaran terpisah.",
+  "Tanpa kuota jumlah permintaan atau menit. Pekerjaan diantrekan sesuai prioritas, cakupan paket, dan penggunaan wajar.",
+  "Fitur baru, integrasi baru, desain ulang, perubahan arsitektur, dan migrasi besar perlu penawaran terpisah.",
   "Kamu mengurus pembelian dan perpanjangan domain serta hosting langsung dengan penyedia pilihanmu.",
   "Care dan garansi berjalan bersamaan setelah peluncuran atau serah terima sesuai kesepakatan. Website pihak lain perlu audit.",
   "Care dibayar penuh di muka untuk durasi terpilih dan diperpanjang dengan tarif bulanan normal.",

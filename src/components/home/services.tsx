@@ -6,27 +6,26 @@ const services = [
   {
     title: "Website bisnis",
     description:
-      "Landing page, company profile, katalog, booking, dan toko online dengan harga paket yang jelas.",
+      "Landing page, company profile, katalog, booking, dan toko online. Harga setiap paket tertulis di bawah.",
   },
   {
     title: "Website custom",
     description:
-      "Desain dari nol untuk bisnis yang membutuhkan tampilan khas di luar pilihan paket.",
+      "Desain dibuat dari nol kalau tampilan paket belum cocok untuk bisnismu.",
   },
   {
     title: "Aplikasi web & PWA",
     description:
-      "Kelola data, alur kerja, dan hak akses tim dari browser. PWA bisa dipasang di perangkat.",
+      "Timmu mengelola data dari browser sesuai hak akses masing-masing. PWA juga bisa dipasang di perangkat.",
   },
   {
     title: "Aplikasi Android",
-    description:
-      "Aplikasi Android untuk layananmu, lengkap dengan dashboard web untuk mengelolanya.",
+    description: "Aplikasi Android beserta dashboard web untuk mengelolanya.",
   },
   {
-    title: "Bundling & maintenance",
+    title: "Paket Hemat & perawatan",
     description:
-      "Gabungkan pembuatan website dengan perawatan bulanan sesuai kebutuhanmu.",
+      "Pembuatan website sekaligus perawatannya selama 3, 6, atau 12 bulan.",
   },
   {
     title: "Student Pack",
@@ -38,7 +37,7 @@ export function Services() {
   return (
     <section id="layanan" tabIndex={-1} className="mt-section outline-none">
       <h2 data-enter className="max-w-[16ch]">
-        Layanan untuk setiap tahap bisnismu
+        Layanan kami
       </h2>
       <ul
         role="list"

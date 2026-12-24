@@ -1,5 +1,10 @@
+/* The header and the drawer each draw this icon. Both copies move as one, so
+   the panel edge only swaps dark lines for white ones as it passes. */
+.icon {
+  --indent: 26px;
+}
 .icon line {
-  stroke-width: 2.5px;
+  stroke-width: 2px;
 }
 .icon line:first-child {
   transform: translateY(-3px);
@@ -7,17 +12,28 @@
 .icon line:last-child {
   transform: translateY(3px);
 }
-.drawer[open] .icon line,
-.trigger:has(+ .drawer[open]) .icon line {
-  stroke-width: 3.5px;
-  transform: none;
+.trigger:has(+ .drawer[open]) .icon {
+  translate: var(--indent);
+}
+.drawer:not([open]) .icon {
+  translate: calc(-1 * var(--indent));
+}
+.drawer[open] .icon line:first-child,
+.trigger:has(+ .drawer[open]) .icon line:first-child {
+  transform: translateY(-1px);
+}
+.drawer[open] .icon line:last-child,
+.trigger:has(+ .drawer[open]) .icon line:last-child {
+  transform: translateY(1px);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Measured on Clerica: slide for 200ms, merge from 100ms to 400ms. */
+  .icon {
+    transition: translate 200ms linear;
+  }
   .icon line {
-    transition:
-      transform var(--motion-icon) var(--ease-enter),
-      stroke-width var(--motion-icon) var(--ease-enter);
+    transition: transform var(--motion-icon) linear;
   }
   .drawer {
     transition:
@@ -33,8 +49,9 @@
     clip-path: inset(0);
     transition-duration: var(--motion-menu);
   }
-  .drawer[open] .icon line {
-    transition-delay: 150ms;
+  .drawer[open] .icon line,
+  .trigger:has(+ .drawer[open]) .icon line {
+    transition-delay: 100ms;
   }
   .drawer[open] .item {
     animation: arrive var(--motion-menu) var(--ease-enter)
@@ -44,8 +61,8 @@
     .drawer[open] {
       clip-path: inset(0 0 100%);
     }
-    .drawer[open] .icon line {
-      stroke-width: 2.5px;
+    .drawer[open] .icon {
+      translate: calc(-1 * var(--indent));
     }
     .drawer[open] .icon line:first-child {
       transform: translateY(-3px);

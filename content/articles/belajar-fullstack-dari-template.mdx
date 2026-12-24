@@ -2,18 +2,18 @@
 title: Belajar membangun aplikasi fullstack dari template
 author: vourdev
 category: Tips & Insight
-summary: Ikuti perjalanan satu data barang dari formulir ke database, lalu uji perubahan kecil pada template latihanmu.
+summary: Telusuri satu data barang dari formulir ke database, lalu uji perubahan kecil pada template latihanmu.
 cover: /images/articles/belajar-fullstack-dari-template.webp
 coverAlt: Tiga lapisan aplikasi berupa antarmuka, kode, dan basis data.
 published: true
 publishedAt: "2026-12-21T16:00:00+07:00"
 featured: false
-relatedProjects: [stockly]
+relatedProjects: [spmb-online]
 ---
 
 ## Mulai dari satu barang
 
-Gunakan tabel inventaris pada konsep Stockly sebagai contoh latihan. Target pertamamu sederhana. Ketik nama barang dan jumlah stok di formulir, simpan, lalu pastikan barang itu masih terlihat setelah halaman dimuat ulang.
+Gunakan tabel inventaris sederhana sebagai contoh latihan. Ketik nama barang dan jumlah stok di formulir, simpan, lalu pastikan barang itu masih terlihat setelah halaman dimuat ulang.
 
 Jalankan template di komputer sendiri mengikuti README. Pakai database latihan dengan data contoh. Jika template menyediakan contoh pengelolaan data lain, coba dulu fitur tambah, lihat, ubah, dan hapus sebelum mengganti apa pun.
 
@@ -21,7 +21,7 @@ Jalankan template di komputer sendiri mengikuti README. Pakai database latihan d
 
 Pada template Laravel dengan Blade dan MySQL, buka formulir Blade dan catat nama kolom serta tujuan pengirimannya. Cari rute yang menerima permintaan itu. Ikuti kode yang memeriksa isian dan menyimpan data, lalu cocokkan nama kolom dengan definisi tabel di berkas migrasi.
 
-Coba simpan lima buku catatan. Buka kembali formulir untuk mengubah jumlahnya menjadi empat. Di bagian mana aplikasi menentukan baris yang harus diperbarui? Tambahkan barang kedua agar kamu bisa memeriksa apakah jumlahnya ikut berubah.
+Coba simpan lima buku catatan. Buka kembali formulir untuk mengubah jumlahnya menjadi empat. Cari bagian kode yang menentukan baris mana yang diperbarui. Tambahkan barang kedua agar kamu bisa memeriksa apakah jumlahnya ikut berubah.
 
 ## Uji satu aturan baru
 

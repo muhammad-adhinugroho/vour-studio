@@ -42,9 +42,13 @@ export function publicationPath(item: Article | Project) {
 export const shareImageSize = { width: 1200, height: 630 };
 export const homeShareImage = "/og/vourdev.jpg";
 
+/** The sentence under the Home headline, also used as its search description. */
+export const heroDescription =
+  "Jasa pembuatan website dan aplikasi untuk UMKM, perusahaan, dan mahasiswa di seluruh Indonesia. Mari kembangkan bisnismu bersama vourdev.";
+
 /** Shown in the Home hero and shared by every page without its own cover. */
 export const heroImage = {
-  src: "/images/hero-vourdev.webp",
+  src: "/images/hero-vourdev-depok.webp",
   alt: "Dua laptop di atas permukaan beton, laptop depan menampilkan Beranda vourdev.",
 };
 

@@ -85,14 +85,14 @@ export function Faq() {
             garansinya {service.warrantyDays} hari kalender.
           </p>
           <p>
-            Garansi tidak mencakup biaya perpanjangan, perubahan oleh pihak lain
-            atau gangguan eksternal di luar tanggung jawab kami.
+            Garansi tidak mencakup biaya perpanjangan, perubahan oleh pihak
+            lain, atau gangguan eksternal di luar tanggung jawab kami.
           </p>
         </FaqItem>
         <FaqItem question="Kapan saya menerima source code?">
           <p>
-            Setelah pelunasan, kami menyerahkan kode sumber, data, akses dan
-            file desain sesuai paket. Domain, data, konten dan identitas merek
+            Setelah pelunasan, kami menyerahkan kode sumber, data, akses, dan
+            file desain sesuai paket. Domain, data, konten, dan identitas merek
             tetap milikmu. Penggunaan komponen bersama dan lisensi pihak ketiga
             mengikuti kontrak.
           </p>
@@ -105,7 +105,7 @@ export function Faq() {
           </p>
           <p>
             Tidak ada kuota permintaan atau menit. Pekerjaan masuk antrean
-            sesuai prioritas, cakupan paket dan penggunaan wajar. Fitur baru,
+            sesuai prioritas, cakupan paket, dan penggunaan wajar. Fitur baru,
             desain ulang dan migrasi besar perlu penawaran terpisah.
           </p>
         </FaqItem>

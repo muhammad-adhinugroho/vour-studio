@@ -1,6 +1,6 @@
 ---
 title: Tripzo
-summary: Website pencarian destinasi dengan pilihan lokasi, tanggal, dan jumlah pelancong sejak bagian pembuka.
+summary: Website pencarian destinasi. Pengunjung mencari berdasarkan lokasi, tanggal, dan jumlah pelancong.
 tagline: Website pencarian destinasi wisata.
 cover: /images/projects/tripzo.webp
 coverAlt: Beranda Tripzo dengan judul Find the perfect place for you, kolom pencarian perjalanan, dan kartu destinasi.
@@ -11,20 +11,37 @@ featuredOrder: 5
 kind: concept
 service: website
 industry: Perjalanan
+package: custom-website
+url: https://tripzo-eta.vercel.app
+stack: [HTML, CSS, JavaScript]
 features:
-  - Pencarian lokasi, tanggal, dan jumlah pelancong
-  - Kartu destinasi berukuran beragam
-  - Filter destinasi berdasarkan negara
+  - title: Pencarian di bagian pembuka
+    description: Pengunjung mengisi lokasi, tanggal masuk, tanggal keluar, dan jumlah pelancong.
+  - title: Kartu destinasi beragam ukuran
+    description: Foto besar dan kecil disusun bergantian agar tiap tempat mudah dibedakan.
+  - title: Filter negara
+    description: Satu tombol negara menyaring daftar destinasi.
+  - title: Pencarian kota
+    description: Kolom pencarian menerima nama negara atau kota.
+screens:
+  - src: /images/projects/detail/tripzo-kartu.webp
+    alt: Empat kartu destinasi Tripzo dengan ukuran berbeda.
+    title: Kartu destinasi
+    caption: Nama tempat dan ceritanya terbaca di atas foto.
+  - src: /images/projects/detail/tripzo-filter.webp
+    alt: Tombol filter negara dan kolom pencarian kota di atas kartu destinasi Tripzo.
+    title: Filter dan pencarian
+    caption: Pengunjung memilih negara atau mengetik nama kota.
 ---
 
-## Skenario
+## Kebutuhan
 
-Kamu sudah tahu tanggal cuti, tetapi masih membandingkan beberapa kota. Kamu ingin mencari berdasarkan waktu, lalu melihat pilihan lain di negara yang sama.
+Halaman ini dirancang untuk pelancong yang sudah tahu tanggal cutinya, tetapi masih membandingkan beberapa kota.
 
-## Tantangan
+## Masalah
 
-Sebagian pengunjung datang dengan tujuan yang jelas, sebagian lagi hanya ingin mencari ide. Halaman harus melayani keduanya tanpa membuat bagian pembuka penuh.
+Sebagian pengunjung datang dengan tujuan yang jelas, sebagian lagi hanya mencari ide. Bagian pembuka harus melayani keduanya tanpa terasa penuh.
 
-## Pendekatan
+## Solusi
 
-Kolom pencarian berada di bawah judul untuk pengunjung yang sudah punya tanggal. Di bagian berikutnya, kartu foto dengan ukuran beragam mengajak pengunjung menjelajah. Filter negara membantu mempersempit pilihan.
+Kolom pencarian berada di bawah judul untuk pengunjung yang sudah punya tanggal. Pengunjung yang masih mencari ide bisa melihat kartu foto di bagian berikutnya, lalu menyaringnya berdasarkan negara.

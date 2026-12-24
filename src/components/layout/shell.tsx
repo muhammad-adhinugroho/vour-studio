@@ -82,7 +82,7 @@ export function Header({ email }: { email: string | null }) {
         Lewati ke konten utama
       </a>
       <Container className="flex min-h-header items-center justify-between gap-label">
-        <div className="-ms-[11px] flex items-center gap-1">
+        <div className="-ms-2.5 flex items-center gap-1">
           <Drawer email={email} />
           <Wordmark descriptor="hidden min-[30rem]:inline" />
         </div>
@@ -112,8 +112,8 @@ export function Footer({ email }: { email: string | null }) {
           <div className="col-span-full grid content-start gap-glyph tablet:col-span-4">
             <Wordmark />
             <p className="max-w-[36ch] text-text-secondary">
-              Kami membuat website dan aplikasi untuk UMKM, startup, dan
-              perusahaan, dari konsultasi sampai perawatan.
+              Jasa pembuatan website dan aplikasi untuk UMKM, perusahaan, dan
+              mahasiswa.
             </p>
             <ContactIcons email={email} />
           </div>
@@ -171,8 +171,8 @@ export function Footer({ email }: { email: string | null }) {
             </div>
             <div>
               <h2 className={columnTitle}>Lokasi</h2>
-              <p className="mt-label">Indonesia</p>
-              <p className="text-text-secondary">Zona waktu WIB (UTC+7)</p>
+              <p className="mt-label">Depok, Jawa Barat</p>
+              <p className="text-text-secondary">Melayani seluruh Indonesia</p>
             </div>
           </div>
         </div>

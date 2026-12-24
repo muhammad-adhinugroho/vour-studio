@@ -1,6 +1,6 @@
 ---
 title: Portal Ujian BPPP
-summary: Portal pendaftaran ujian yang membawa peserta dari pembuatan akun, kelengkapan data diri, sampai pembayaran.
+summary: Portal pendaftaran ujian BPPP. Peserta membuat akun, melengkapi berkas, memilih ujian, dan membayar di satu tempat.
 tagline: Portal pendaftaran ujian dengan satu akun.
 cover: /images/projects/portal-ujian-bppp.webp
 coverAlt: Beranda Portal Pendaftaran Ujian BPPP berwarna hijau dengan peta Indonesia dari titik-titik.
@@ -11,20 +11,36 @@ featuredOrder: 7
 kind: portfolio
 service: web-app
 industry: Pendidikan
+package: web-app
+stack: [Next.js, React, TypeScript, Tailwind CSS]
 features:
-  - Alur pendaftaran dalam lima langkah
-  - Daftar dokumen yang perlu disiapkan
-  - Pembayaran lewat VA Mandiri atau QRIS
+  - title: Pendaftaran lima langkah
+    description: Setiap langkah punya kartu bernomor dengan penjelasan singkat.
+  - title: Daftar dokumen
+    description: Peserta tahu KTP, email aktif, dan ijazah perlu disiapkan sebelum mulai.
+  - title: Pembayaran ujian
+    description: Biaya ujian dibayar lewat VA Mandiri atau QRIS.
+  - title: Pertanyaan umum
+    description: Jawaban bisa dibuka dari halaman depan tanpa masuk ke akun.
+screens:
+  - src: /images/projects/detail/portal-ujian-bppp-langkah.webp
+    alt: Lima kartu langkah pendaftaran di Portal Ujian BPPP.
+    title: Alur pendaftaran
+    caption: Peserta melihat seluruh langkah sebelum membuat akun.
+  - src: /images/projects/detail/portal-ujian-bppp-dokumen.webp
+    alt: Tiga kartu persyaratan berisi KTP, email aktif, dan ijazah.
+    title: Dokumen yang disiapkan
+    caption: Setiap dokumen dijelaskan bersama kegunaannya.
 ---
 
-## Gambaran
+## Tentang proyek
 
-Portal ini menjadi pintu masuk peserta yang ingin mendaftar ujian BPPP. Peserta membuat akun, melengkapi data diri, memilih ujian, mengunggah persyaratan, lalu membayar.
+Peserta ujian BPPP memakai portal ini untuk mendaftar. Mereka masuk ke akun, melengkapi data diri, memilih ujian, mengunggah persyaratan, memilih lokasi, lalu membayar.
 
-## Tantangan
+## Masalah
 
-Pendaftaran ujian melibatkan banyak langkah dan dokumen. Peserta perlu tahu apa yang harus disiapkan sebelum mulai, supaya tidak berhenti di tengah jalan.
+Pendaftaran ujian melibatkan banyak langkah dan dokumen. Peserta yang tidak tahu persyaratannya sejak awal bisa berhenti di tengah pendaftaran.
 
-## Pendekatan
+## Solusi
 
-Tautan ke alur pendaftaran, dokumen, dan pertanyaan umum tersedia langsung di bawah tombol masuk. Lima langkah pendaftaran tampil dalam kartu bernomor, lalu persyaratan seperti KTP, email aktif, dan ijazah dijelaskan satu per satu.
+Tautan ke alur pendaftaran, dokumen, dan pertanyaan umum tersedia di bawah tombol masuk. Kelima langkahnya tampil dalam kartu bernomor, dan setiap dokumen dijelaskan satu per satu.

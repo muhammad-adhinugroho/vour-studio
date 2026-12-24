@@ -4,7 +4,7 @@ import { ChatLink, type Chat } from "@/components/shared/chat-link";
 import { Button } from "@/components/ui/button";
 import { StatusIndicator } from "@/components/shared/status-indicator";
 import styles from "./hero.module.css";
-import { heroImage } from "@/lib/seo";
+import { heroDescription, heroImage } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
 export function Hero({ chat }: { chat: Chat }) {
@@ -13,9 +13,9 @@ export function Hero({ chat }: { chat: Chat }) {
       <div className={styles.item}>
         <StatusIndicator />
       </div>
-      <h1 className="mt-(--hero-gap) max-w-[24ch]">
+      <h1 className="mt-(--hero-gap) max-w-[28ch]">
         <span className={cn("block [--order:1]", styles.item)}>
-          Website dan aplikasi yang{" "}
+          Situs jasa pembuatan{" "}
         </span>
         <span
           className={cn(
@@ -23,7 +23,7 @@ export function Hero({ chat }: { chat: Chat }) {
             styles.item,
           )}
         >
-          tumbuh bersama bisnismu.
+          website & aplikasi di Depok
         </span>
       </h1>
       <p
@@ -32,8 +32,7 @@ export function Hero({ chat }: { chat: Chat }) {
           styles.item,
         )}
       >
-        Kami membantu kamu memilih dan membangun website atau aplikasi, dari
-        katalog sederhana sampai toko online dengan stok otomatis.
+        {heroDescription}
       </p>
       <div
         className={cn(

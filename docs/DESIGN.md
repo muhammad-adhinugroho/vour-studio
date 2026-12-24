@@ -132,7 +132,7 @@ Seluruh halaman memakai Container dengan `max-width: 1200px`, `margin: 0 auto` d
 - **Dialog** — Semua dialog isi memakai `Dialog` di `src/components/ui/dialog.tsx`. Lebar maksimal 44rem, radius 16 px, tinggi maksimal 92dvh. Judul dan tombol tutup tetap di atas, aksi tetap di bawah, hanya isi yang menggulir dengan `overscroll-behavior: contain`. Pada layar sangat pendek seluruh dialog menggulir. Pembuka memakai `command` dan `commandfor`, jadi dialog tetap berfungsi sebelum JavaScript siap di browser yang mendukungnya. Rincian paket memakai `DetailsDialog`.
 - **Dropdown** — Semua pilihan memakai `Select` di `src/components/ui/select.tsx`, yaitu select native dengan chevron Lucide yang berjarak tetap dari tepi. Jangan menata ulang chevron per halaman.
 - **Responsif** — Angka breakpoint adalah titik awal. Saat isi tidak muat, pindah ke kolom lebih sedikit sebelum label bertabrakan. Gunakan container query untuk kartu. Batasi overflow horizontal pada track tab dan carousel. Jangan memakai overflow-x hidden di root untuk menutupi masalah layout.
-- **Navigasi** — Header sticky minimum 80 px desktop, 64 px mobile, di semua lebar memakai menu yang sama. Pasang scroll-padding-block-start setinggi header + 16 px. Menu memakai dialog native. Kunci fokus selama dialog terbuka, Escape dan klik latar menutup, fokus kembali ke pemicu. Sebelum JavaScript siap, tombol menu menuju navigasi footer.
+- **Navigasi** — Header sticky minimum 80 px desktop, 64 px mobile, di semua lebar memakai menu yang sama. Pasang scroll-padding-block-start setinggi header + 16 px. Garis bawah 1 px `separator-hover` selebar layar muncul setelah halaman digulir, tanpa bayangan. Browser tanpa scroll-driven animation selalu menampilkan garis. Menu memakai dialog native. Kunci fokus selama dialog terbuka, Escape dan klik latar menutup, fokus kembali ke pemicu. Sebelum JavaScript siap, tombol menu menuju navigasi footer.
 
 ## 5. Home dari atas ke bawah
 
@@ -143,7 +143,7 @@ Logo ringkas hanya dipakai sebagai favicon, yaitu satu huruf V putih di dalam li
 Menu adalah panel #312ECB yang mengambang di atas ikon menu, lebar 350 px, setinggi isinya, tanpa radius dan tanpa penggelap latar. Tepi kirinya sejajar isi container. Panel membuka dari atas ke bawah. Di bawah 48rem, tombol “Konsultasi” berukuran lebih kecil dan tetap di tempatnya saat menu dibuka. Panel menutupi bagian tombol yang berada di belakangnya. Tombol tutup “−” putih menempati posisi ikon menu. Tautan besar berakhiran titik: Beranda, Layanan, Proyek, Student Pack, Artikel, Tentang, Kontak. Bagian bawah berisi Kebijakan Privasi, Syarat & Ketentuan, lalu ikon WhatsApp dan email. Ikon Instagram, LinkedIn dan Facebook baru tampil setelah URL resmi diisi di `src/config/navigation.ts`.
 
 1. Baris status berisi jam WIB dan titik biru dengan label ketersediaan. Titik menjadi lingkaran kosong saat jadwal penuh atau studio libur. Tulis “Konsultasikan jadwal proyek” jika data kosong atau kedaluwarsa. Hanya tampilkan jumlah slot terverifikasi. Jam tidak diumumkan ulang tiap detik.
-2. H1 “Website dan aplikasi yang tumbuh bersama bisnismu.” dengan `accent-warm` pada “tumbuh bersama bisnismu.”
+2. H1 “Situs jasa pembuatan website & aplikasi di Depok” dengan `accent-warm` pada “website & aplikasi di Depok”. Paragrafnya “Jasa pembuatan website dan aplikasi untuk UMKM, perusahaan, dan mahasiswa di seluruh Indonesia. Mari kembangkan bisnismu bersama vourdev.” dan dipakai juga sebagai deskripsi pencarian (`heroDescription`). Keduanya ditentukan pemilik.
 3. Subjudul maksimal 60ch, lalu tombol `blue` “Mulai konsultasi” dan `light-gray` “Lihat proyek”.
 4. Gambar hero menampilkan mockup situs vourdev, tanpa keterangan atau tautan di bawahnya. Tab setengah lingkaran biru “LET’S CHAT” berukuran 136 × 68 px, 112 × 56 px di HP, menempel di tepi kanan atas bingkai gambar dan langsung membuka WhatsApp. Saat hover warnanya berubah menjadi #A010FF tanpa bergerak. Gambar memakai rasio 16:9 desktop dan 4:3 mobile, tanpa radius. Sediakan dimensi sejak render server, prioritaskan gambar LCP dan tulis alt yang menjelaskan tampilan. Tidak ada video autoplay, teks di atas foto atau slider hero.
 
@@ -175,7 +175,7 @@ Harga tampil berurutan di satu halaman tanpa tab, mengikuti urutan membeli seper
 
 | Blok | Desktop | Isi dan aksi |
 |---|---|---|
-| Paket website · #harga-website | 3 × 2 | Enam paket. “Pesan …” membuka dialog add-on. “Lihat rincian” membuka dialog berisi harga, termin dan cakupan. “Lihat konsep” membuka Concept Project sejenis bila ada |
+| Paket website · #harga-website | 3 × 2 | Enam paket. “Pesan …” membuka dialog add-on. “Lihat rincian” membuka dialog berisi harga, termin dan cakupan. “Lihat konsep” membuka contoh website sejenis di tab baru, bukan halaman detail proyek. Tautan disembunyikan bila paket belum punya contoh |
 | Custom · #harga-custom | 4 kolom | Custom Website, Web Application, PWA dan Android. Harga upgrade PWA menjadi butir fitur di kartu PWA dan cakupannya ada di dalam dialog PWA. Chat WhatsApp hanya ada di dialog. Tampilkan “Mulai” dan “Diskusikan proyek” menuju brief terisi |
 | Perawatan · #maintenance | 4 kolom | Empat tingkat Care per bulan |
 | Paket Hemat · #paket-hemat | 1 baris | Durasi 3, 6 dan 12 bulan. Jenis website dipilih di dialog |
@@ -202,7 +202,17 @@ Kartu tanpa latar, border atau bayangan. Isinya gambar, nama, `tagline` satu bar
 
 Halaman /projects mengikuti halaman Our Work Clerica dan memakai kartu yang sama (`ProjectShowcase`). Urutannya H1 dengan `accent-warm`, satu baris berisi pengantar dan filter, grid tiga kolom dengan rasio campuran, lalu ajakan akhir. Breadcrumb hanya berupa data terstruktur.
 
-### 07 · Route map pelayanan · #proses
+Halaman /projects/[slug] menjawab satu pertanyaan per bagian. Semua H2 berukuran judul fitur agar H1 tetap paling menonjol.
+
+1. Pembuka berisi H1, ringkasan, tombol `blue` “Buat proyek serupa” dan `light-gray` “Kunjungi website”. Di kanan ada daftar fakta berisi jenis, layanan, bidang, teknologi, dan tahun bila ada. Concept Project diberi keterangan bahwa proyek itu contoh rancangan, bukan pesanan klien. “Kunjungi website” hanya tampil bila pemilik menyetujui tautannya (`url`).
+2. Gambar sampul selebar grid.
+3. Cerita dalam baris berpemisah, judul di kiri dan teks di kanan. Concept Project memakai Kebutuhan, Masalah, Solusi. Portofolio memakai Tentang proyek, Masalah, Solusi, tanpa menyebut peran vourdev.
+4. Fitur utama dengan judul dan satu kalimat penjelas.
+5. Tampilan halaman, yaitu dua potongan tangkapan layar 16:10 dengan keterangan. Tombol di sudut gambar membuka ukuran penuh di tab baru.
+6. Paket yang mendekati, dengan harga dan lama pengerjaan dari konfigurasi. Tulis bahwa itu harga proyek baru, bukan biaya proyek yang sedang dibuka.
+7. Artikel terkait dan proyek berikutnya.
+
+### 07 · Alur pengerjaan proyek · #proses
 
 Section selebar layar dengan latar #F5F5FF dan tinggi maksimal satu layar, termasuk pada 1280 × 720 dan 375 × 812. H2 di kiri, subjudul di kanan. Enam langkah disusun 3 × 2 berpola S pada ≥ 1120 px. Baris pertama berjalan 1 → 2 → 3, garis putus-putus berbelok di sisi kanan, lalu baris kedua berjalan kanan ke kiri 4 → 5 → peluncuran. Urutan DOM tetap 1 sampai 6. Di bawah 1120 px, langkah berurutan vertikal dengan garis vertikal. Jarak menyusut lebih dulu pada layar pendek.
 
@@ -229,7 +239,7 @@ Diletakkan setelah FAQ. Tiga artikel terbit terbaru dalam tiga kolom, satu kolom
 
 Halaman /artikel mengikuti halaman blog Clerica. Urutannya H1 “Artikel terbaru”, kalimat pengantar, satu artikel pilihan dua kolom dengan tombol “Baca artikel”, satu baris tombol kategori, lalu grid tiga kolom. Sampul artikel adalah karya abstrak buatan sendiri di `public/images/articles`. Artikel pilihan tetap di atas saat menyaring dan ikut masuk ke grid jika kategorinya dipilih, sehingga tidak ada kategori kosong. Kategori berupa radio berbentuk kotak bersudut 4 px dengan “Semua” di awal, dan pilihan aktif berwarna biru. Tidak ada kolom pencarian. “Muat lebih banyak” berada di tengah. Jumlah hasil hanya tampil saat menyaring. Kartu menampilkan kategori dan tanggal, waktu baca ada di halaman artikel. Breadcrumb di /artikel dan /kontak hanya berupa data terstruktur. Halaman artikel dibuka dengan header #1D1D1D berisi metadata, H1, ringkasan, penulis, tombol bagikan dan gambar selebar grid. Isi memakai daftar isi di kiri dan kolom baca maksimal 68ch. Kedua halaman ditutup dengan ajakan akhir.
 
-Halaman /tentang-kami mengikuti halaman tentang Aje Media. Urutannya panel biru berisi H1 dan ilustrasi, strip fakta studio, empat layanan dengan harga mulai dari konfigurasi, alur kerja, kepemilikan aset, perawatan Care, enam prinsip kerja, teknologi, lalu ajakan akhir menuju proyek. Setiap fakta berasal dari KATALOG, PRD atau konfigurasi. Panel tidak punya tombol karena navbar sudah memuat “Konsultasi”. Ilustrasinya menggambarkan kalimat pembuka, yaitu katalog dan pesanan dari konsep Nusa Goods serta jadwal dari konsep Ruang Barber. Di HP, layar jadwal turun ke bawah katalog. Di desktop, fakta studio menjadi strip ringkas di tepi bawah panel. Di HP dan tablet, fakta menjadi section “Sekilas vourdev” dengan ikon. Perawatan Care tampil sebagai satu panel daftar yang tingginya mengikuti diagram kepemilikan aset.
+Halaman /tentang-kami mengikuti halaman tentang Aje Media. Urutannya panel biru berisi H1 dan ilustrasi, strip fakta studio, empat layanan dengan harga mulai dari konfigurasi, alur kerja, kepemilikan aset, perawatan Care, enam prinsip kerja, teknologi, lalu ajakan akhir menuju proyek. Setiap fakta berasal dari KATALOG, PRD atau konfigurasi. Panel tidak punya tombol karena navbar sudah memuat “Konsultasi”. Ilustrasinya menggambarkan kalimat pembuka, yaitu katalog dan pesanan toko Nusa Goods serta jadwal Ruang Barber. Keduanya hanya nama di dalam ilustrasi dan tidak punya halaman proyek. Di HP, layar jadwal turun ke bawah katalog. Di desktop, fakta studio menjadi strip ringkas di tepi bawah panel. Di HP dan tablet, fakta menjadi section “Sekilas vourdev” dengan ikon. Perawatan Care tampil sebagai satu panel daftar yang tingginya mengikuti diagram kepemilikan aset.
 
 Halaman /student-pack dibuka dengan teks di kiri dan ilustrasi di atas bidang biru di kanan. Ilustrasi menampilkan formulir tambah buku dan kode Laravel di baliknya. Angka 1 sampai 3 menghubungkan setiap kontrol dengan baris kodenya. Ilustrasi dibuat dengan HTML, bukan gambar, tanpa keterangan di bawahnya. Setelah itu tiga kartu isi template, lalu Student Basic dan Student Plus dengan `PriceCard` yang sama seperti paket website.
 
@@ -237,9 +247,9 @@ Halaman /student-pack dibuka dengan teks di kiri dan ilustrasi di atas bidang bi
 
 FAQ satu kolom selebar grid. H2 besar rata kiri di atas, pertanyaan 20 px dipisah garis 1 px, chevron dalam lingkaran 45 px di kanan. Jawaban pertama terbuka saat halaman dimuat dan hanya satu jawaban terbuka pada satu waktu. Saat terbuka, lingkaran menjadi #1D1D1D dan garis bawah menjadi 4 px. Pertanyaan dan jawaban memakai Outfit. Jawaban 18 px bobot 400, line-height 1,2 di desktop dan 1,4 di HP, selebar grid, 24 px di bawah pertanyaan. Bahas biaya, DP, jadwal, hosting, revisi, garansi, source code dan maintenance.
 
-Penutup memakai #1D1D1D dengan titik status “Konsultasi terbuka”, headline dua baris (putih, lalu `accent-cool`), tombol `white` “Ceritakan proyekmu” dan tombol `default` “Tentang kami”. Stempel melingkar biru “vourdev • web & app studio •” berada di kanan bawah. Tulisannya berputar, lingkaran dan wordmark di tengah tetap diam.
+Penutup memakai #1D1D1D dengan titik status “Konsultasi terbuka”, headline dua baris “Punya rencana website?” (putih) dan “Bahas dulu dengan kami.” (`accent-cool`), tombol `white` “Ceritakan proyekmu” dan tombol `default` “Tentang kami”. Stempel melingkar biru “vourdev • web & app studio •” berada di kanan bawah. Lingkaran jatuh dan memantul seperti bola sebelum diam. Tulisannya berputar, wordmark di tengah tetap diam.
 
-Footer putih dengan empat kolom. Kolom berisi wordmark, bio dan ikon kontak, lalu navigasi, legal, serta kontak dan lokasi. Kota tidak ditampilkan sampai pemilik memberikannya. Wordmark “vourdev” #312ECB membentang selebar container di baris terakhir.
+Footer putih dengan empat kolom. Kolom berisi wordmark, bio dan ikon kontak, lalu navigasi, legal, serta kontak dan lokasi. Lokasi berisi “Depok, Jawa Barat” dan “Melayani seluruh Indonesia”. Wordmark “vourdev” #312ECB membentang selebar container di baris terakhir.
 
 Halaman 404 memakai H1 dua baris dengan baris kedua `accent-warm`, tombol `blue` “Kembali ke Beranda”, tautan ke layanan, lalu angka 404 bergradasi selebar grid.
 
@@ -247,7 +257,7 @@ Tombol WhatsApp melayang muncul setelah hero, 56 px desktop atau 48 px HP, berbe
 
 ## 6. Bahasa antarmuka
 
-Gunakan Bahasa Indonesia profesional, kami–kamu dan sentence case. Pertahankan nama paket, Projects, Student Pack dan WhatsApp. Awali tombol dengan kata kerja. Bedakan “Lihat rincian”, “Buka WhatsApp” dan “Kirim brief”. Gunakan “Lanjutkan” dan “Kembali” secara konsisten. Tulis kalimat utuh per kondisi dan hilangkan baris yang tidak punya data. Gunakan angka dari konfigurasi yang sama dengan tampilan.
+Gunakan Bahasa Indonesia profesional, kami–kamu dan sentence case. Sebut pelaku dan tindakannya. Hindari pembuka “Bayangkan”, slogan penutup, rentang semu “dari X sampai Y”, judul berupa pertanyaan retoris dan tanda pisah em dash. Pakai koma sebelum “dan” atau “atau” pada rincian tiga unsur atau lebih. Pertahankan nama paket, Projects, Student Pack dan WhatsApp. Awali tombol dengan kata kerja. Bedakan “Lihat rincian”, “Buka WhatsApp” dan “Kirim brief”. Gunakan “Lanjutkan” dan “Kembali” secara konsisten. Tulis kalimat utuh per kondisi dan hilangkan baris yang tidak punya data. Gunakan angka dari konfigurasi yang sama dengan tampilan.
 
 ### Dari halaman ke WhatsApp
 
@@ -258,7 +268,7 @@ Setiap CTA ke WhatsApp membuka pesan siap edit. Semua tautan langsung menuju Wha
 | Umum | Konsultasi via WhatsApp | Halo vourdev, saya ingin membuat website untuk usaha saya. Bisa bantu memilih paket? |
 | Widget | Konsultasi gratis | Halo vourdev, saya ingin menampilkan produk dan menerima pesanan lewat WhatsApp. Saya mendapat rekomendasi Katalog Produk seharga Rp2.000.000 untuk jasa pembuatan. Bisa kita bahas? |
 | Website | Lanjut pesan lewat WhatsApp | Halo vourdev, saya tertarik paket Company Profile seharga Rp1.500.000. Saya menyiapkan domain dan hosting sendiri. Bagaimana proses pemesanannya? |
-| Concept Project | Bahas proyek serupa | Halo vourdev, saya melihat Arunika Living (Concept Project). Saya ingin membahas website serupa untuk bisnis saya. |
+| Concept Project | Bahas proyek serupa | Halo vourdev, saya melihat GoTravel (Concept Project). Saya ingin membahas website serupa untuk bisnis saya. |
 | Brief | Lanjut via WhatsApp | Halo vourdev, saya ingin membuat sistem reservasi untuk satu cabang. Saya menargetkan peluncuran bulan depan. Bisa kita bahas jadwalnya? |
 
 Contoh memakai sudut pandang calon klien. Jangan mengisi kebutuhan, anggaran atau target yang tidak dipilih. Tampilkan ringkasan brief sebelum membuka WhatsApp. Jangan otomatis menyertakan nomor, email atau tautan privat. Membuka chat belum mengirim pesan, membayar DP atau mengunci slot.
@@ -306,7 +316,7 @@ Timing mengacu pada pengamatan langsung situs Clerica, 22 Desember 2026. Reveal 
 |---|---|---|
 | Hero | Status, dua baris H1, subjudul dan tombol muncul berurutan, 900 ms dengan jeda 100 ms dan naik 32 px. Gambar LCP tidak disembunyikan, hanya settle dari skala 1,015 | Posisi final sejak awal |
 | Tab “Let’s chat” | Mengintip dari balik gambar saat halaman dibuka. Hover dan fokus hanya mengubah warna dalam 300 ms | Langsung berwarna |
-| Menu | Panel terbuka dari tepi atas ke bawah dalam 500 ms dan menutup 300 ms. Dua garis ikon menyatu menjadi satu. Item muncul berjeda 50 ms | Langsung terbuka dan tertutup |
+| Menu | Panel terbuka dari tepi atas ke bawah dalam 500 ms dan menutup 300 ms. Ikon mengikuti Clerica, yaitu dua garis 24 × 3 px bergeser 26 px dalam 200 ms sambil menyatu selama 300 ms dengan jeda 100 ms. Saat menutup, gerakannya berbalik tanpa jeda. Item muncul berjeda 50 ms | Langsung terbuka dan tertutup |
 | Section | Judul dan item di bawah layar muncul sekali saat masuk 12% dari tepi bawah, 900 ms dengan jeda 100 ms | Selalu terlihat |
 | Baris layanan | Teks bergeser 24 px dalam 200 ms, biru mengisi dari bawah dan deskripsi muncul dalam 350 ms | Langsung biru dan terbuka |
 | Kartu layanan mobile | Menempel di bawah header dan menumpuk mengikuti scroll native, kartu di belakang mengecil 3% per tingkat, tanpa hover dan reveal | Daftar kartu biasa, juga pada layar yang lebih pendek dari 32rem |
@@ -319,7 +329,9 @@ Timing mengacu pada pengamatan langsung situs Clerica, 22 Desember 2026. Reveal 
 | Modal | Fade, naik 12 px dan skala 0,98 → 1 dalam 350 ms, keluar 200 ms | Langsung |
 | FAQ | Tinggi grid 0fr → 1fr dan chevron 180° dalam 300 ms | Langsung |
 | Testimoni | Kursor menjadi lingkaran “Drag”, mengecil dan panahnya melebar saat ditekan. Drag mengikuti penunjuk, lemparan cepat meneruskan ke kutipan berikutnya | Navigasi instan, lingkaran tanpa transisi |
-| Stempel penutup | Berputar linear, 18 detik per putaran | Diam |
+| Garis bawah navbar | Muncul mengikuti 48 px pertama gulir | Selalu terlihat |
+| Panah “Gulir ke bawah” di /kontak | Memantul 8 px lalu 3 px, kemudian diam. Satu putaran 1,8 detik | Diam |
+| Stempel penutup | Jatuh dari tepi atas section saat 60% tempat mendaratnya terlihat, memantul tiga kali yang makin rendah lalu diam, total 1,6 detik dan hanya sekali. Tulisannya berputar linear, 18 detik per putaran | Diam |
 | Tombol dan tautan | Warna 300 ms | Warna langsung |
 | Marquee | Linear 32 detik, pause pada hover, fokus, tombol atau di luar viewport | Daftar statis membungkus |
 

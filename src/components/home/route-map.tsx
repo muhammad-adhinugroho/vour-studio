@@ -19,14 +19,14 @@ const steps = [
     label: "Tanda jadi",
     title: "Penawaran dan DP",
     description:
-      "Kita sepakati hasil kerja, termin, revisi, dan garansi. DP menjadi tanda jadi untuk slotmu.",
+      "Kita sepakati hasil kerja, termin, revisi, dan garansi. DP adalah tanda jadi untuk slotmu.",
     place: "desktop:col-start-2 desktop:row-start-1",
   },
   {
     label: "Persetujuan",
     title: "Materi dan desain",
     description:
-      "Desain dimulai setelah DP terverifikasi dan materi lengkap, lalu kamu setujui.",
+      "Kami mulai mendesain setelah DP terverifikasi dan materi lengkap. Kamu menyetujui desainnya sebelum kami lanjut.",
     place: "desktop:col-start-3 desktop:row-start-1",
   },
   {
@@ -77,14 +77,13 @@ export function RouteMap() {
       <RevealContainer>
         <div className="page-grid items-end gap-y-actions">
           <h2 data-enter className="col-span-full text-row desktop:col-span-7">
-            Route map pelayanan
+            Alur pengerjaan proyek
           </h2>
           <p
             data-enter
             className="col-span-full max-w-description text-help text-text-secondary desktop:col-span-4 desktop:col-start-9 desktop:text-body"
           >
-            Enam langkah dari konsultasi pertama sampai proyekmu diluncurkan dan
-            dirawat.
+            Ada enam langkah, dimulai dari konsultasi gratis.
           </p>
         </div>
         <div className={cn("relative", styles.map)}>

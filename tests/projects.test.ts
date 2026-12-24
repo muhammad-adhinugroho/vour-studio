@@ -1,7 +1,13 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
-import { featuredProjects, selectPublishedProjects } from "../src/lib/projects";
+import { formatRupiah } from "../src/lib/pricing";
+import {
+  closestPackage,
+  featuredProjects,
+  publishedProjects,
+  selectPublishedProjects,
+} from "../src/lib/projects";
 
 vi.mock("server-only", () => ({}));
 
@@ -15,7 +21,7 @@ slug: ${slug}
 title: Contoh interior
 summary: Profil studio interior
 tagline: Profil studio
-cover: /images/arunika-living.webp
+cover: /images/projects/estate.webp
 coverAlt: Ilustrasi kursi dan lampu
 published: ${published}
 publishedAt: "${at}"
@@ -24,7 +30,8 @@ featuredOrder: 1
 kind: concept
 service: website
 industry: Interior
-features: [Galeri]
+package: landing-page
+features: [{ title: Galeri, description: Foto ruangan }]
 stack: [Next.js]
 ---
 `,
@@ -128,16 +135,59 @@ it("offers all service filters and links each concept once on the Projects page"
     expect(html).toContain(service + "</label>");
   }
   expect(html).toContain("Tampilkan semua proyek");
-  expect(linkedProjects(html)).toEqual([
-    ...featured,
-    ...more,
-    "ruang-barber",
-    "rona-coffee",
-    "arunika-living",
-    "stockly",
-    "forma-supply",
-    "nusa-goods",
-  ]);
+  expect(linkedProjects(html)).toEqual([...featured, ...more]);
   // Work that exists outside this site is never presented as a concept.
   expect(html.match(/Portofolio/g)).toHaveLength(6);
+});
+
+async function detail(slug: string) {
+  const { default: Detail } = await import("../src/app/projects/[slug]/page");
+  return renderToStaticMarkup(
+    await Detail({
+      params: Promise.resolve({ slug }),
+      searchParams: Promise.resolve({}),
+    }),
+  ).replaceAll("&amp;", "&");
+}
+
+it("explains every project with facts, features, screens and the closest package", async () => {
+  const projects = publishedProjects();
+  expect(projects).toHaveLength(14);
+  for (const project of projects) {
+    const html = await detail(project.slug);
+    const offer = closestPackage(project);
+    for (const text of [
+      project.title,
+      project.summary,
+      project.stack.join(", "),
+      ...project.features.flatMap((item) => [item.title, item.description]),
+      ...project.screens.flatMap((item) => [item.title, item.caption]),
+      offer.name,
+      formatRupiah(offer.price),
+      `/kontak?project=${project.slug}`,
+    ])
+      expect(html).toContain(text);
+    expect(project.screens.length).toBeGreaterThanOrEqual(2);
+    // Only a concept needs the note that no client ordered it.
+    expect(html.includes("bukan pesanan klien")).toBe(
+      project.kind === "concept",
+    );
+  }
+});
+
+it("links only the live websites the owner approved", async () => {
+  const live = publishedProjects().filter((project) => project.url);
+  expect(live.map(({ slug }) => slug)).toEqual([
+    "gotravel",
+    "bakal-kopi",
+    "restro",
+    "agency-ai",
+    "tripzo",
+    "metaversus",
+    "hoobank",
+  ]);
+  expect(await detail("bakal-kopi")).toMatch(
+    /<a href="https:\/\/bakalkopi\.vour\.dev" target="_blank" rel="noopener"[^>]*>Kunjungi website/,
+  );
+  expect(await detail("estate")).not.toContain("Kunjungi website");
 });

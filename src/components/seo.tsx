@@ -45,6 +45,13 @@ export function HomeSchema() {
             ...studio,
             logo: siteUrl("/apple-icon.png"),
             image: siteUrl(homeShareImage),
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Depok",
+              addressRegion: "Jawa Barat",
+              addressCountry: "ID",
+            },
+            areaServed: "ID",
             email: email ?? undefined,
             sameAs: profiles.length ? profiles : undefined,
           },

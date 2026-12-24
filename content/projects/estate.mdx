@@ -1,6 +1,6 @@
 ---
 title: Estate
-summary: Website pengembang properti yang memamerkan proyek rumah dan mengarahkan calon pembeli ke formulir kontak.
+summary: Website pengembang properti. Calon pembeli membandingkan proyek rumah, lalu mengisi formulir kontak.
 tagline: Website pengembang properti dan rumah.
 cover: /images/projects/estate.webp
 coverAlt: Beranda Estate dengan judul Explore homes that fit your dreams di atas foto rumah saat senja.
@@ -11,20 +11,34 @@ featuredOrder: 6
 kind: concept
 service: website
 industry: Properti
+package: company-profile
+stack: [React, Tailwind CSS]
 features:
-  - Galeri proyek rumah yang bisa digeser
-  - Harga dan lokasi pada setiap proyek
-  - Formulir kontak di akhir halaman
+  - title: Galeri proyek
+    description: Pengunjung menggeser galeri untuk melihat rumah satu per satu.
+  - title: Harga dan lokasi di setiap foto
+    description: Nama, harga, dan lokasi rumah tertulis di kartu yang sama.
+  - title: Formulir kontak
+    description: Calon pembeli mengisi nama, email, dan pesan di akhir halaman.
+screens:
+  - src: /images/projects/detail/estate-proyek.webp
+    alt: Galeri proyek Estate dengan nama rumah, harga, dan lokasi.
+    title: Galeri proyek
+    caption: Beberapa rumah bisa dibandingkan tanpa berpindah halaman.
+  - src: /images/projects/detail/estate-kontak.webp
+    alt: Formulir kontak Estate dengan kolom nama, email, dan pesan.
+    title: Formulir kontak
+    caption: Tiga kolom cukup untuk memulai percakapan.
 ---
 
-## Skenario
+## Kebutuhan
 
-Kamu mencari rumah pertama dan ingin membandingkan beberapa proyek dari satu pengembang sebelum menjadwalkan kunjungan.
+Halaman ini dirancang untuk pencari rumah pertama. Mereka ingin membandingkan beberapa proyek dari satu pengembang sebelum menjadwalkan kunjungan.
 
-## Tantangan
+## Masalah
 
 Foto rumah perlu tampil besar, tetapi pengunjung juga harus bisa membandingkan lokasi dan harga tanpa membuka setiap proyek satu per satu.
 
-## Pendekatan
+## Solusi
 
-Foto rumah saat senja membuka halaman dengan dua pilihan, yaitu melihat proyek atau menghubungi tim. Galeri proyek menampilkan nama, harga, dan lokasi di atas setiap foto, lalu halaman ditutup dengan formulir kontak.
+Halaman dibuka dengan foto rumah saat senja dan dua pilihan, yaitu melihat proyek atau menghubungi tim. Galeri menampilkan nama, harga, dan lokasi di atas setiap foto, lalu formulir kontak menutup halaman.

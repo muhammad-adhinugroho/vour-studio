@@ -1,0 +1,29 @@
+/* The arrow hops twice, then rests before the next round. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrow {
+    animation: bounce 1800ms infinite;
+  }
+
+  @keyframes bounce {
+    0% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    20% {
+      translate: 0 -8px;
+      animation-timing-function: ease-in;
+    }
+    40% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    52% {
+      translate: 0 -3px;
+      animation-timing-function: ease-in;
+    }
+    64%,
+    100% {
+      translate: 0 0;
+    }
+  }
+}

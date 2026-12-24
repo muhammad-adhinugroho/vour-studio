@@ -1,3 +1,14 @@
+/* Header and page share one color, so this line marks where the header ends. */
+.header::after {
+  position: absolute;
+  inset-inline: 0;
+  top: 100%;
+  height: 1px;
+  background-color: var(--color-separator-hover);
+  content: "";
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .header {
     animation: slide var(--motion-header) var(--ease-enter);
@@ -5,10 +16,25 @@
   .header:focus-within {
     animation-duration: 0s;
   }
+
+  /* Hidden at the top of the page. Other browsers always show the line. */
+  @supports (animation-timeline: scroll()) {
+    .header::after {
+      animation: edge linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 48px;
+    }
+  }
 }
 
 @keyframes slide {
   from {
     translate: 0 -100%;
+  }
+}
+
+@keyframes edge {
+  from {
+    opacity: 0;
   }
 }

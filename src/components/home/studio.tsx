@@ -1,15 +1,15 @@
 const benefits = [
   [
     "Desain sesuai merek",
-    "Kami menyesuaikan template paket reguler dengan identitas usahamu, sedangkan desain dari nol perlu penawaran terpisah.",
+    "Template paket reguler kami sesuaikan dengan identitas usahamu. Desain dari nol perlu penawaran terpisah.",
   ],
   [
     "Tampilan responsif",
     "Kami menguji tata letak dan navigasi di HP, tablet, dan desktop.",
   ],
   [
-    "Harga transparan",
-    "Penawaran merinci biaya pembuatan, jadwal pembayaran, dan perawatan yang kamu pilih.",
+    "Rincian biaya tertulis",
+    "Biaya pembuatan, jadwal pembayaran, dan perawatan yang kamu pilih tercantum di penawaran.",
   ],
   [
     "SEO dasar",

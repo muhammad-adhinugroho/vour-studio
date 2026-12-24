@@ -5,18 +5,19 @@ import { parse } from "yaml";
 import { z } from "zod";
 
 export const text = z.string().trim().min(1);
+export const image = z
+  .string()
+  .regex(/^\/images\/(?:[\w-]+\/)*[\w-]+\.(?:webp|png|jpe?g|avif)$/)
+  .refine(
+    (path) =>
+      statSync(join("public", path), { throwIfNoEntry: false })?.isFile(),
+    "Berkas gambar tidak ditemukan",
+  );
 export const publication = z.strictObject({
   slug: z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/),
   title: text,
   summary: text,
-  cover: z
-    .string()
-    .regex(/^\/images\/(?:[\w-]+\/)*[\w-]+\.(?:webp|png|jpe?g|avif)$/)
-    .refine(
-      (path) =>
-        statSync(join("public", path), { throwIfNoEntry: false })?.isFile(),
-      "Berkas cover tidak ditemukan",
-    ),
+  cover: image,
   coverAlt: text,
   published: z.boolean(),
   publishedAt: z.iso.datetime({ offset: true }),

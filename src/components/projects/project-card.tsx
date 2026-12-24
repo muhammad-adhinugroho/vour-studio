@@ -3,9 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { Dot } from "@/components/ui/badge";
-import { projectKinds } from "@/lib/project-kinds";
+import { projectKinds, services } from "@/lib/project-kinds";
 import type { Project } from "@/lib/projects";
-import { services } from "./project-meta";
 import { cn } from "@/lib/utils";
 
 // Each desktop column keeps its own crop. A tall crop needs a wider source.

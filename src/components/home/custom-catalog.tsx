@@ -20,8 +20,7 @@ import { DetailRow, Scope } from "./scope";
 type Service = (typeof customServices)[number];
 
 const descriptions = {
-  "custom-website":
-    "Untuk bisnis yang membutuhkan tampilan khas dengan desain dari nol.",
+  "custom-website": "Untuk bisnis yang ingin desainnya dibuat dari nol.",
   "web-app":
     "Untuk tim yang mengelola data, alur kerja, dan hak akses pengguna.",
   pwa: "Untuk aplikasi web baru yang bisa dipasang di perangkat.",

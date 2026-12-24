@@ -11,7 +11,7 @@ title: Mengenal studio
 summary: Cara kerja
 author: vourdev
 category: Tentang vourdev
-cover: /images/rona-coffee.webp
+cover: /images/projects/bakal-kopi.webp
 coverAlt: Contoh menu kedai
 published: ${published}
 publishedAt: "${date}"

@@ -24,15 +24,22 @@ import { cn } from "@/lib/utils";
 
 type Package = (typeof websitePackages)[number];
 
-/** Audience, two highlights and a concept project of the same kind. */
+/** Audience, two highlights and a live website of the same kind. */
 const summaries: Record<
   Package["id"],
-  { audience: string; features: [string, string]; example?: string }
+  {
+    audience: string;
+    features: [string, string];
+    example?: { name: string; href: string };
+  }
 > = {
   "landing-page": {
     audience: "Untuk promosi satu produk atau acara.",
     features: ["1 halaman dengan 6 bagian", "Formulir langsung ke WhatsApp"],
-    example: "rona-coffee",
+    example: {
+      name: "GoTravel",
+      href: "https://gotravel-landing-page.vercel.app",
+    },
   },
   "personal-portfolio": {
     audience: "Untuk pekerja lepas yang ingin memamerkan karya.",
@@ -40,26 +47,29 @@ const summaries: Record<
       "3 halaman dengan 10 karya",
       "Galeri dengan filter dan detail karya",
     ],
+    example: { name: "Adhi Nugroho", href: "https://adhinugroho.tech" },
   },
   "company-profile": {
     audience: "Untuk perusahaan yang ingin mengenalkan layanan dan tim.",
     features: ["5 halaman fleksibel", "Galeri proyek dan peta lokasi"],
-    example: "arunika-living",
+    example: {
+      name: "Agency AI",
+      href: "https://agency-ai-six-black.vercel.app",
+    },
   },
   "katalog-produk": {
     audience: "Untuk toko yang menerima pesanan lewat WhatsApp.",
     features: ["30 produk dalam 5 kategori", "Pesan berisi produk dan varian"],
-    example: "nusa-goods",
+    example: { name: "Bakal Kopi", href: "https://bakalkopi.vour.dev" },
   },
   "booking-reservasi": {
     audience: "Untuk usaha yang menerima janji temu.",
     features: ["10 layanan dalam 1 kalender", "Pemeriksaan jadwal bentrok"],
-    example: "ruang-barber",
+    example: { name: "Restro", href: "https://restro-nine-psi.vercel.app" },
   },
   "toko-online": {
     audience: "Untuk toko yang mengelola pembayaran dan stok online.",
     features: ["50 produk dengan varian", "Midtrans dan pelacakan RajaOngkir"],
-    example: "forma-supply",
   },
 };
 
@@ -142,11 +152,15 @@ function WebsiteCard({ item }: { item: Package }) {
         </DetailsDialog>
         {example && (
           <Button asChild variant="underline">
-            <Link href={`/projects/${example}`}>
+            <a href={example.href} target="_blank" rel="noopener">
               <span>
-                Lihat konsep<span className="sr-only"> {item.name}</span>
+                Lihat konsep
+                <span className="sr-only">
+                  {" "}
+                  {item.name}, contoh website {example.name} di tab baru
+                </span>
               </span>
-            </Link>
+            </a>
           </Button>
         )}
       </div>
@@ -160,13 +174,13 @@ export function WebsiteCatalog() {
     <section id="harga" className={cn("mt-section", styles.catalog)}>
       <SectionHeader
         title="Layanan dan harga"
-        intro="Pilih paket dan lihat rincian pembayaran. Kamu bisa menambahkan Care untuk perawatan setelah website diluncurkan."
+        intro="Setiap paket punya rincian cakupan dan jadwal pembayaran. Perawatan Care bisa kamu tambahkan saat memesan."
       />
       <OrderArea>
         <PriceBlock
           id="harga-website"
           title="Paket website"
-          intro="Harga jasa untuk website yang memakai template sesuai brand kamu."
+          intro="Harga jasa pembuatan. Template kami sesuaikan dengan brand kamu."
         >
           <PriceCarousel
             label="Paket website"

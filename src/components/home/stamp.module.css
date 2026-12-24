@@ -1,0 +1,60 @@
+/* Makes 100cqh the height of the section, which is how far the ball falls. */
+.court {
+  container-type: size;
+}
+.ring {
+  transform-origin: 100px 100px;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .ring {
+    animation: spin var(--motion-stamp) linear infinite;
+  }
+  [data-drop="waiting"] > .ball {
+    visibility: hidden;
+  }
+  [data-drop="falling"] > .ball {
+    animation: drop 1600ms backwards;
+  }
+
+  /* Each bounce keeps 55% of the speed: heights shrink by 0.55 squared, times by 0.55. */
+  @keyframes drop {
+    0% {
+      translate: 0 -100cqh;
+      animation-timing-function: ease-in;
+    }
+    32.9% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    51% {
+      translate: 0 -30.3cqh;
+      animation-timing-function: ease-in;
+    }
+    69.1% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    79.1% {
+      translate: 0 -9.2cqh;
+      animation-timing-function: ease-in;
+    }
+    89% {
+      translate: 0 0;
+      animation-timing-function: ease-out;
+    }
+    94.5% {
+      translate: 0 -2.8cqh;
+      animation-timing-function: ease-in;
+    }
+    100% {
+      translate: 0 0;
+    }
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
