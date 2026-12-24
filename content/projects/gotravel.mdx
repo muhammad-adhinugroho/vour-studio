@@ -1,6 +1,6 @@
 ---
 title: GoTravel
-summary: Landing page agen perjalanan yang menuntun pengunjung dari foto destinasi ke pilihan paket.
+summary: Landing page agen perjalanan. Foto destinasi, layanan, dan pilihan paket wisata ada di satu halaman.
 tagline: Landing page agen perjalanan dan paket wisata.
 cover: /images/projects/gotravel.webp
 coverAlt: Beranda GoTravel dengan foto pantai dari udara, judul Start Your Memorable Journey Here, dan tiga layanan perjalanan.
@@ -11,20 +11,37 @@ featuredOrder: 1
 kind: concept
 service: website
 industry: Perjalanan
+package: landing-page
+url: https://gotravel-landing-page.vercel.app
+stack: [React, TypeScript, Vite, Tailwind CSS]
 features:
-  - Tiga layanan utama tepat di bawah foto pembuka
-  - Langkah merencanakan perjalanan secara berurutan
-  - Berita dan cerita destinasi
+  - title: Tiga layanan di dekat foto pembuka
+    description: Pemesanan, penjemputan bandara, dan pemandu langsung terbaca tanpa menggulir jauh.
+  - title: Langkah merencanakan perjalanan
+    description: Tiga langkah bernomor berakhir di tombol untuk mulai menjelajah.
+  - title: Kartu destinasi
+    description: Enam destinasi tampil dengan foto, penilaian, lokasi, dan harga per orang.
+  - title: Berita perjalanan
+    description: Cerita destinasi memberi ide untuk pengunjung yang belum punya tujuan.
+screens:
+  - src: /images/projects/detail/gotravel-langkah.webp
+    alt: Tiga langkah merencanakan perjalanan di samping foto laut dari udara.
+    title: Langkah perjalanan
+    caption: Pengunjung membaca urutan rencana, lalu menekan tombol mulai.
+  - src: /images/projects/detail/gotravel-destinasi.webp
+    alt: Enam kartu destinasi GoTravel dengan foto, penilaian, lokasi, dan harga.
+    title: Pilihan destinasi
+    caption: Harga dan lokasi bisa dibandingkan langsung dari kartunya.
 ---
 
-## Skenario
+## Kebutuhan
 
-Kamu ingin liburan ke pantai, tetapi belum menentukan tujuan. Kamu membuka situs agen perjalanan untuk mencari ide sekaligus memeriksa apa saja yang mereka urus.
+Halaman ini dirancang untuk orang yang ingin berlibur, tetapi belum menentukan tujuan. Mereka membuka situs agen perjalanan untuk mencari ide dan memeriksa apa saja yang diurus oleh agen.
 
-## Tantangan
+## Masalah
 
-Foto destinasi mudah menarik perhatian, tetapi belum menjawab siapa yang menjemput di bandara atau apakah ada pemandu. Kalau jawabannya terlalu jauh di bawah, pengunjung bisa pergi lebih dulu.
+Foto destinasi menarik perhatian, tetapi belum menjawab siapa yang menjemput di bandara atau apakah ada pemandu. Kalau jawabannya terlalu jauh di bawah, pengunjung bisa pergi lebih dulu.
 
-## Pendekatan
+## Solusi
 
-Foto pantai mengisi bagian pembuka. Tiga layanan, yaitu pemesanan, penjemputan bandara, dan pemandu, langsung menyusul pada kartu yang menumpuk di tepi foto. Setelah itu, tiga langkah bernomor mengarahkan pengunjung ke tombol untuk mulai menjelajah.
+Pemesanan, penjemputan bandara, dan pemandu tampil pada kartu yang menumpuk di tepi foto pembuka. Di bawahnya ada langkah perjalanan, jenis layanan, berita, lalu kartu destinasi beserta harganya.

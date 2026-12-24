@@ -1,5 +1,5 @@
 import { HomeSchema } from "@/components/seo";
-import { pageMetadata } from "@/lib/seo";
+import { heroDescription, pageMetadata } from "@/lib/seo";
 import { ArticleSection } from "@/components/articles/article-section";
 import { publishedArticles } from "@/lib/articles";
 import { featuredProjects, publishedProjects } from "@/lib/projects";
@@ -23,8 +23,8 @@ import { readSite } from "@/config/site";
 
 export const metadata = pageMetadata(
   "/",
-  "Bandingkan paket jasa pembuatan website dan aplikasi, lihat contoh proyek, dan konsultasikan kebutuhan bisnismu dengan vourdev.",
-  "Jasa Pembuatan Website & Aplikasi Profesional",
+  heroDescription,
+  "Situs Jasa Pembuatan Website & Aplikasi di Depok",
 );
 
 export default function Home() {

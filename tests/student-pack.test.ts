@@ -39,7 +39,7 @@ it("only previews published templates for compatible packages", () => {
     source: `---
 title: "${slug} & + 📚"
 summary: Latihan
-cover: /images/arunika-living.webp
+cover: /images/projects/estate.webp
 coverAlt: Contoh
 published: ${published}
 publishedAt: ${year}-01-01T00:00:00Z

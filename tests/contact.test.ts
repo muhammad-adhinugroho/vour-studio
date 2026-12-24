@@ -14,7 +14,7 @@ const input = {
   serviceId: "website",
   packageId: "landing-page",
   source: "project",
-  projectSlug: "rona-coffee",
+  projectSlug: "bakal-kopi",
   description: "Buat reservasi",
   brand: "Rina\r\nBcc: other",
   industry: "Kedai kopi",
@@ -149,7 +149,7 @@ it("sends only plain text to configured inbox first and tolerates confirmation f
     "Landing Page",
     "Rina",
     "project",
-    "Rona Coffee · Concept Project",
+    "Bakal Kopi · Concept Project",
     "https://wa.me/6281234567890?text=",
     formatRupiah(
       estimate({ serviceId: input.packageId, mode: "service" }).total!,

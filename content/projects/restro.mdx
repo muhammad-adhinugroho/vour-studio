@@ -1,6 +1,6 @@
 ---
 title: Restro
-summary: Website restoran yang menyandingkan hidangan andalan dengan langkah reservasi meja.
+summary: Website restoran. Pengunjung melihat hidangan andalan, lalu memesan meja dalam tiga langkah.
 tagline: Website restoran dengan reservasi meja.
 cover: /images/projects/restro.webp
 coverAlt: Beranda Restro dengan judul Crafted for unforgettable dining moments di samping piring ayam panggang.
@@ -11,20 +11,37 @@ featuredOrder: 3
 kind: concept
 service: website
 industry: Restoran
+package: booking-reservasi
+url: https://restro-nine-psi.vercel.app
+stack: [React, Tailwind CSS]
 features:
-  - Delapan hidangan andalan dengan harga
-  - Penjelasan reservasi dalam tiga langkah
-  - Tombol Book a table di navigasi dan bagian pembuka
+  - title: Hidangan andalan
+    description: Delapan hidangan tampil dengan foto, nama, dan harga.
+  - title: Reservasi tiga langkah
+    description: Pengunjung memilih tanggal dan jam, mengisi data, lalu mengonfirmasi pesanan.
+  - title: Tombol pesan meja di dua tempat
+    description: Tombol Book a table ada di navigasi dan di bagian pembuka.
+  - title: Jam buka dan pertanyaan umum
+    description: Pengunjung bisa memeriksa jam buka dan jawaban umum tanpa menghubungi restoran.
+screens:
+  - src: /images/projects/detail/restro-hidangan.webp
+    alt: Delapan hidangan Restro dalam dua baris dengan nama dan harga.
+    title: Hidangan andalan
+    caption: Foto, nama, dan harga disusun dalam satu grid.
+  - src: /images/projects/detail/restro-reservasi.webp
+    alt: Tiga langkah reservasi meja di situs Restro.
+    title: Langkah reservasi
+    caption: Pengunjung tahu data apa yang perlu diisi sebelum memesan.
 ---
 
-## Skenario
+## Kebutuhan
 
-Kamu merencanakan makan malam untuk merayakan ulang tahun. Kamu ingin melihat hidangannya dulu, lalu memesan meja pada tanggal tertentu.
+Halaman ini dirancang untuk orang yang merencanakan makan malam, misalnya untuk merayakan ulang tahun. Mereka ingin melihat hidangannya dulu, lalu memesan meja pada tanggal tertentu.
 
-## Tantangan
+## Masalah
 
-Pengunjung yang sudah yakin ingin langsung memesan. Pengunjung lain masih perlu melihat menu. Keduanya membuka halaman yang sama.
+Pengunjung yang sudah yakin ingin langsung memesan, sedangkan yang lain masih perlu melihat menu. Keduanya membuka halaman yang sama.
 
-## Pendekatan
+## Solusi
 
-Tombol reservasi tersedia di navigasi dan bagian pembuka. Untuk yang masih memilih, delapan hidangan tampil dalam grid dengan nama dan harga. Tiga langkah reservasi kemudian menjelaskan data apa yang perlu diisi.
+Tombol reservasi tersedia di navigasi dan bagian pembuka. Untuk yang masih memilih, delapan hidangan tampil dengan nama dan harga. Setelah itu, tiga langkah reservasi menjelaskan data yang perlu diisi.

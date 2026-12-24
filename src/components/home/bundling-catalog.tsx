@@ -32,7 +32,7 @@ export function CareCatalog() {
     <PriceBlock
       id="maintenance"
       title="Perawatan setelah online"
-      intro="Care menjaga website tetap aman dan diperbarui. Tersedia untuk website yang sudah berjalan."
+      intro="Lewat Care, kami memantau, membuat backup, dan memperbarui website yang sudah berjalan."
     >
       <PriceCarousel
         label="Perawatan setelah online"

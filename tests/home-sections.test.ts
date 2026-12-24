@@ -39,7 +39,7 @@ it("renders six benefits and the commercial terms without JavaScript", () => {
 
 it("condenses the service route into six ordered steps with every commercial duty", () => {
   const html = renderToStaticMarkup(createElement(RouteMap));
-  expect(html).toMatch(/<h2[^>]*>Route map pelayanan<\/h2>/);
+  expect(html).toMatch(/<h2[^>]*>Alur pengerjaan proyek<\/h2>/);
   expect(html.match(/<ol\b/g)).toHaveLength(1);
   const steps = html.split(/<li\b/).slice(1);
   expect(steps).toHaveLength(6);

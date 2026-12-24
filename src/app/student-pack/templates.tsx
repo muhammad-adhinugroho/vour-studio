@@ -66,7 +66,7 @@ export function StudentTemplates({
               ))}
             </ul>
             <p className="text-text-secondary">
-              Teknologi yang digunakan — {template.stack.join(", ")}
+              Teknologi: {template.stack.join(", ")}
             </p>
             <TextLink href={template.preview}>
               Lihat pratinjau {template.title}

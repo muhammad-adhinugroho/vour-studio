@@ -16,8 +16,8 @@ const menuIcon = (
     stroke="currentColor"
     className={cn("size-9", styles.icon)}
   >
-    <line x1="5" x2="19" y1="12" y2="12" />
-    <line x1="5" x2="19" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="12" y2="12" />
+    <line x1="4" x2="20" y1="12" y2="12" />
   </svg>
 );
 
@@ -80,7 +80,7 @@ export function SiteMenu({ children }: { children: ReactNode }) {
             <button
               type="submit"
               aria-label="Tutup menu"
-              className={cn(control, "-ms-[11px]")}
+              className={cn(control, "-ms-2.5")}
             >
               {menuIcon}
             </button>

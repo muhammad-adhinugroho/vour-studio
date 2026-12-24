@@ -267,7 +267,7 @@ export function briefSections(
       ["brand", "Nama usaha", b.brand],
       ["industry", "Bidang", b.industry],
       ["area", "Kota & area layanan", b.area],
-      ["links", "Instagram, Maps atau marketplace", b.links],
+      ["links", "Instagram, Maps, atau marketplace", b.links],
       ["description", "Tentang usaha", b.description],
       ["products", "Produk / layanan utama", b.products],
       ["audience", "Pelanggan utama", b.audience],

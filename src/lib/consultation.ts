@@ -78,7 +78,7 @@ export function recommend(need: string): Recommendation {
     return {
       name: service.name,
       price: price(total),
-      detail: `Template siap pakai dan bantuan instalasi dengan dukungan ${service.supportDays} hari.`,
+      detail: `Template siap pakai, bantuan instalasi, dan dukungan teknis selama ${service.supportDays} hari.`,
       chat: buildWhatsAppLink({ type: "student", serviceId: need }),
     };
   }
@@ -86,7 +86,8 @@ export function recommend(need: string): Recommendation {
   return {
     name: "Konsultasi umum",
     price: null,
-    detail: "Ceritakan tujuanmu. Kami bantu memilih layanan dan biayanya.",
+    detail:
+      "Ceritakan kebutuhanmu. Kami sarankan layanan yang cocok beserta biayanya.",
     chat: buildWhatsAppLink({
       type: "widget",
       goal: "bantuan memilih layanan",

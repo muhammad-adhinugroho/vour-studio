@@ -95,6 +95,8 @@ const PROJECT = "#projects li:nth-child(1) a";
 const FAQ = "#faq details:nth-of-type(2)";
 const BUBBLE = "[aria-hidden=true] > [class*=disc]";
 const RING = "svg text:has(textPath)";
+const STAMP = "svg:has(textPath)";
+const ARROW = "a[href='#brief'] svg";
 
 async function heroAndMenu(page) {
   await page.cdp("Page.addScriptToEvaluateOnNewDocument", {
@@ -135,11 +137,14 @@ async function heroAndMenu(page) {
   await away(page);
 
   const line = `${DRAWER} svg line`;
-  const [reveal, bar, late] = await record(
+  const trigger = "header button[aria-label='Buka menu'] line";
+  const [reveal, bar, slide, twin, late] = await record(
     page,
     [
       [DRAWER, "clipPath"],
       [line, "transform"],
+      [line, "x"],
+      [trigger, "x"],
       [`${DRAWER} li:nth-child(7)`, "opacity"],
     ],
     () => press(page, "header button[aria-label='Buka menu']"),
@@ -152,8 +157,17 @@ async function heroAndMenu(page) {
   );
   check(
     "menu icon closes from two bars to one",
-    distinct(bar) > 4 && last(bar) === "none",
+    distinct(bar) > 4 && last(bar).endsWith("-1)"),
     last(bar),
+  );
+  // The first drawer frames are not laid out yet, so x is 0.
+  const pairs = slide.map((x, i) => [x, twin[i]]).filter(([x]) => x > 0);
+  check(
+    "menu icon slides 26px as one object",
+    distinct(slide) > 4 &&
+      Math.abs(last(slide) - twin[0] - 26) < 0.1 &&
+      pairs.every(([a, b]) => Math.abs(a - b) < 0.1),
+    [twin[0], last(slide), distinct(slide)],
   );
   check(
     "menu items arrive in sequence",
@@ -235,6 +249,51 @@ async function heroAndMenu(page) {
       store.includes("2.200.000") &&
       store.includes("kamu siapkan sendiri"),
     [before, store, await advice()],
+  );
+}
+
+async function edges(page) {
+  await open(page);
+  const edge = () => style(page, "header", "opacity", "::after");
+  const top = await edge();
+  await page.evaluate(() => scrollTo({ top: 600, behavior: "instant" }));
+  await page.waitForTimeout(100);
+  check(
+    "header shows its lower edge only after scrolling",
+    top === "0" && (await edge()) === "1",
+    [top, await edge()],
+  );
+
+  const hidden = await style(page, STAMP, "visibility");
+  const [fall] = await record(
+    page,
+    [[STAMP, "translate"]],
+    () => show(page, STAMP),
+    2600,
+  );
+  const heights = fall.map((value) => -parseFloat(value.split(" ")[1] ?? 0));
+  // A peak is a frame higher than the ones around it, after the first landing.
+  const peaks = heights.filter(
+    (h, i) => i > 2 && h > 5 && h > heights[i - 1] && h >= heights[i + 1],
+  );
+  check(
+    "closing stamp falls, bounces lower each time and rests",
+    hidden === "hidden" &&
+      Math.max(...heights) > 500 &&
+      peaks.length === 3 &&
+      peaks[0] > peaks[1] &&
+      peaks[1] > peaks[2] &&
+      last(heights) === 0,
+    [hidden, Math.max(...heights), peaks, last(heights)],
+  );
+
+  await open(page, { path: "/kontak" });
+  const [hop] = await record(page, [[ARROW, "translate"]], () => {}, 2000);
+  check(
+    "contact arrow bounces",
+    distinct(hop) > 10 &&
+      hop.some((value) => parseFloat(value.split(" ")[1]) < -7),
+    distinct(hop),
   );
 }
 
@@ -581,6 +640,7 @@ async function run(name, scenario) {
 }
 await Promise.all([
   run("hero and menu", heroAndMenu),
+  run("edges", edges),
   run("sections", sections),
   run("reduced motion", still),
   run("phone", phone),

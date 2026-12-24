@@ -1,39 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { contactHref } from "@/config/navigation";
-import styles from "./final-call.module.css";
 import { RevealContainer } from "./reveal-container";
-import { cn } from "@/lib/utils";
-
-function Stamp() {
-  return (
-    <svg
-      aria-hidden="true"
-      viewBox="0 0 200 200"
-      className="absolute end-edge bottom-group size-40 -rotate-12 select-none tablet:size-52 desktop:size-64"
-    >
-      <circle cx="100" cy="100" r="100" className="fill-action" />
-      <path id="stempel" d="M100 24a76 76 0 1 1-.01 0" fill="none" />
-      <text
-        className={cn(
-          "fill-text-on-action font-heading text-[25px]",
-          styles.ring,
-        )}
-      >
-        <textPath href="#stempel" textLength="470">
-          vourdev • web &amp; app studio •
-        </textPath>
-      </text>
-      <text
-        x="100"
-        y="107"
-        textAnchor="middle"
-        className="fill-text-inverse-secondary font-heading text-[22px]"
-      >
-        vourdev
-      </text>
-    </svg>
-  );
-}
+import { Stamp } from "./stamp";
 
 export function FinalCallToAction({
   secondary = { href: "/tentang-kami", label: "Tentang kami" },
@@ -51,14 +19,14 @@ export function FinalCallToAction({
           </span>
         </p>
         <h2 data-enter className="text-hero">
-          Dari ide sampai diluncurkan.{" "}
+          Punya rencana website?{" "}
           <span className="accent-cool block w-fit pb-[0.1em]">
-            Kita kerjakan bersama.
+            Bahas dulu dengan kami.
           </span>
         </h2>
         <p data-enter className="max-w-description text-lead">
-          Ceritakan apa yang ingin kamu buat. Kami bantu menentukan langkah
-          pertamanya.
+          Ceritakan apa yang ingin kamu buat. Kami sarankan paket yang cocok
+          beserta perkiraan biaya dan waktunya.
         </p>
         <div data-enter className="flex flex-wrap gap-actions">
           <Button asChild variant="white">

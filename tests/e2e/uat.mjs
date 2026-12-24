@@ -10,7 +10,7 @@ const paths = [
   "/",
   "/kontak",
   "/projects",
-  "/projects/rona-coffee",
+  "/projects/bakal-kopi",
   "/artikel",
   "/artikel/biaya-website-umkm",
   "/student-pack",

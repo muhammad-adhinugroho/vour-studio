@@ -31,13 +31,13 @@ import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata(
   "/tentang-kami",
-  "Kenali cara vourdev merancang website dan aplikasi untuk UMKM, startup, dan perusahaan, dari konsultasi hingga serah terima.",
+  "vourdev membuat website dan aplikasi untuk UMKM, perusahaan, dan mahasiswa. Studio kami ada di Depok dan melayani seluruh Indonesia.",
 );
 
 const facts = [
-  [Users, "Kami melayani", "UMKM, startup, perusahaan"],
+  [Users, "Kami melayani", "UMKM, perusahaan, mahasiswa"],
   [PanelsTopLeft, "Bidang", "Website, aplikasi web, Android"],
-  [MapPin, "Lokasi", "Indonesia, zona waktu WIB"],
+  [MapPin, "Lokasi", "Depok, Jawa Barat"],
   [Clock, "Respons awal", "Maksimal 1 hari kerja"],
 ] as const;
 
@@ -88,7 +88,7 @@ const standards = [
   ],
   [
     "Biaya dirinci sejak awal",
-    "Penawaran merinci jasa pembuatan, termin, revisi, dan perawatan yang kamu pilih.",
+    "Jasa pembuatan, termin, revisi, dan perawatan yang kamu pilih tercantum di penawaran.",
   ],
   [
     "Diuji di HP, tablet, dan desktop",
@@ -125,9 +125,9 @@ export default function About() {
                 Kami membuat website dan aplikasi untuk UMKM.
               </h1>
               <p className="mt-glyph max-w-description text-lead">
-                Kami membantu pelangganmu melihat katalog, memesan produk, atau
-                memilih jadwal. Untuk startup dan perusahaan, kami membangun
-                sistem khusus sesuai alur kerjanya.
+                Pelangganmu bisa melihat katalog, memesan produk, atau memilih
+                jadwal lewat website buatan kami. Untuk perusahaan, kami
+                membangun sistem sesuai alur kerjanya.
               </p>
             </div>
             <StudioIllustration className="col-span-full mx-auto w-full max-w-lg desktop:col-span-5" />
@@ -235,8 +235,8 @@ export default function About() {
           <section className="flex min-w-0 flex-col">
             <h2 className="text-feature">Tetap dirawat setelah online</h2>
             <p className="mt-actions max-w-description text-text-secondary">
-              Dengan Care, kamu tidak perlu memantau sendiri. Pekerjaan ini
-              termasuk mulai dari tingkat Basic.
+              Kalau kamu memilih Care, kami yang memantau websitemu. Empat
+              pekerjaan ini sudah termasuk di tingkat Basic.
             </p>
             <div className="mt-glyph flex flex-1 flex-col rounded-card bg-surface p-glyph">
               <div className="flex flex-1 flex-col rounded-card border border-separator bg-canvas">
@@ -276,7 +276,7 @@ export default function About() {
         <section className="mt-section" aria-labelledby="standar">
           <h2 id="standar">Prinsip kerja di setiap proyek</h2>
           <p className="mt-field max-w-description text-text-secondary">
-            Berlaku untuk semua paket, dari landing page sampai toko online.
+            Berlaku untuk semua paket.
           </p>
           <ul
             role="list"

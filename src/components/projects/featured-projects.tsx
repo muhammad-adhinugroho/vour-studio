@@ -15,7 +15,7 @@ export function FeaturedProjects({ projects }: { projects: Project[] }) {
             Pilihan.
           </>
         }
-        intro="Contoh rancangan kami untuk kebutuhan bisnis yang berbeda, dari kedai kopi sampai agen perjalanan."
+        intro="Contoh rancangan kami, termasuk website kedai kopi, restoran, dan agen perjalanan."
         action={
           <Button asChild>
             <Link href="/projects">Lihat semua proyek</Link>

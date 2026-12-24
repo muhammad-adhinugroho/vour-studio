@@ -612,7 +612,7 @@ function Steps({
             })}
             {field(
               "action",
-              "Setelah membuka website, satu hal apa yang kamu ingin pengunjung lakukan?",
+              "Apa satu hal yang kamu ingin pengunjung lakukan di website?",
             )}
             {pills(
               "service",
@@ -856,7 +856,7 @@ function Steps({
         <div className="grid gap-label text-help text-text-secondary tablet:col-span-2">
           {step === lastStep && (
             <p>
-              Nomor, email dan tautan tidak ikut di pesan WhatsApp. Brief belum
+              Nomor, email, dan tautan tidak ikut di pesan WhatsApp. Brief belum
               memesan slot proyek.
               {simulate && " Mode simulasi. Tidak ada email yang dikirim."}
             </p>

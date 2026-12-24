@@ -84,3 +84,29 @@ it("puts the features first, then the order button, then the underlined buttons"
     expect(order).toEqual([...order].sort((a, b) => a - b));
   }
 });
+
+it("opens a live example website in a new tab instead of a project page", () => {
+  const html = renderToStaticMarkup(createElement(WebsiteCatalog));
+  expect(html).not.toContain('href="/projects/');
+  const cards = html
+    .split('id="harga-website"')[1]
+    .split('id="harga-custom"')[0]
+    .split("<article")
+    .slice(1);
+  const examples = cards.map(
+    (card) =>
+      card.match(
+        /<a href="(https:[^"]+)" target="_blank" rel="noopener"[^>]*><span>Lihat konsep/,
+      )?.[1] ?? null,
+  );
+  // Toko Online has no example website yet.
+  expect(websitePackages.map((item, i) => [item.id, examples[i]])).toEqual([
+    ["landing-page", "https://gotravel-landing-page.vercel.app"],
+    ["personal-portfolio", "https://adhinugroho.tech"],
+    ["company-profile", "https://agency-ai-six-black.vercel.app"],
+    ["katalog-produk", "https://bakalkopi.vour.dev"],
+    ["booking-reservasi", "https://restro-nine-psi.vercel.app"],
+    ["toko-online", null],
+  ]);
+  expect(html.match(/Lihat konsep/g)).toHaveLength(5);
+});

@@ -9,6 +9,7 @@ import { readSite } from "@/config/site";
 import { briefCatalog } from "@/lib/brief-catalog";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { BriefForm } from "./brief-form";
+import styles from "./scroll-cue.module.css";
 import { cn } from "@/lib/utils";
 
 export const metadata = pageMetadata(
@@ -60,7 +61,7 @@ export default function Contact() {
             aria-hidden
             className="grid h-13 w-9 shrink-0 place-items-center rounded-full border border-text"
           >
-            <ArrowDown size={20} />
+            <ArrowDown size={20} className={styles.arrow} />
           </span>
           <span>
             <span className="text-text-secondary">Gulir ke bawah.</span> Isi
@@ -76,7 +77,7 @@ export default function Contact() {
         className="inverse inverse-form py-section outline-none"
       >
         <Container>
-          <h2 className="max-w-[16ch]">Siap mulai? Kirim brief proyekmu.</h2>
+          <h2 className="max-w-[16ch]">Kirim brief proyekmu.</h2>
           <div className="mt-intro">
             <BriefForm catalog={briefCatalog()} simulate={!indexable} />
           </div>

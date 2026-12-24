@@ -6,7 +6,7 @@ export const websiteTerms = {
   included: [
     "Template sesuai brand dan tampilan responsif",
     "Animasi dasar dan WhatsApp",
-    "SEO dasar, Google Analytics dan Search Console",
+    "SEO dasar, Google Analytics, dan Search Console",
     "Source code setelah lunas",
   ],
   excluded: [
@@ -62,8 +62,8 @@ export const websitePackages = [
     minimumCare: "basic",
     initialQuota: ["3 halaman", "10 karya", "3 kategori"],
     included: [
-      "Galeri lightbox, filter dan modal detail",
-      "CV, media sosial dan formulir WhatsApp",
+      "Galeri lightbox, filter, dan modal detail",
+      "CV, media sosial, dan formulir WhatsApp",
     ],
     excluded: ["Halaman studi kasus individual", "Blog", "CMS"],
   },
@@ -106,9 +106,9 @@ export const websitePackages = [
       "4 foto per produk",
     ],
     included: [
-      "SKU, spesifikasi dan status manual",
+      "SKU, spesifikasi, dan status manual",
       "Varian sederhana dengan harga sama dan opsi sembunyikan harga",
-      "Pencarian, filter dan pengurutan",
+      "Pencarian, filter, dan pengurutan",
       "Produk terkait dan unggulan",
       "Bagikan tautan dan pesan WhatsApp berisi produk dan varian",
     ],
@@ -139,14 +139,14 @@ export const websitePackages = [
       "Durasi per layanan dan slot harian",
       "Pemeriksaan bentrok saat menyimpan agar hanya ada satu reservasi aktif per rentang waktu",
       "Slot pending dilepas setelah 30 menit jika belum dikonfirmasi",
-      "Nomor reservasi, pesan WhatsApp yang dikirim pelanggan dan pembayaran manual",
-      "Dashboard untuk reservasi, layanan, harga, hari libur, jam operasional, blokir slot, pencarian dan filter",
+      "Nomor reservasi, pesan WhatsApp yang dikirim pelanggan, dan pembayaran manual",
+      "Dashboard untuk reservasi, layanan, harga, hari libur, jam operasional, blokir slot, pencarian, dan filter",
       "Database dan panduan",
     ],
     excluded: [
       "Akun pelanggan",
-      "Multi-staff, multi-resource dan reservasi multi-hari",
-      "DP otomatis, API WhatsApp dan sinkronisasi kalender",
+      "Multi-staff, multi-resource, dan reservasi multi-hari",
+      "DP otomatis, API WhatsApp, dan sinkronisasi kalender",
     ],
   },
   {
@@ -167,22 +167,22 @@ export const websitePackages = [
       "2 atribut",
       "20 kombinasi varian per produk",
       "3 banner",
-      "1 toko, 1 penjual, 1 gudang dan 1 admin",
+      "1 toko, 1 penjual, 1 gudang, dan 1 admin",
     ],
     included: [
       "Produk fisik domestik dalam rupiah, harga dan stok per varian. Penambahan mandiri sesuai kapasitas infrastruktur.",
-      "Keranjang, guest checkout, akun, alamat, riwayat dan invoice",
-      "Voucher sederhana, notifikasi email, pencarian, filter, produk terkait dan pelacakan transaksi dasar",
-      "Admin mengelola katalog, pesanan, pelanggan, stok, pembayaran, pengiriman, voucher, banner, pengaturan toko, laporan dan CSV",
+      "Keranjang, guest checkout, akun, alamat, riwayat, dan invoice",
+      "Voucher sederhana, notifikasi email, pencarian, filter, produk terkait, dan pelacakan transaksi dasar",
+      "Admin mengelola katalog, pesanan, pelanggan, stok, pembayaran, pengiriman, voucher, banner, pengaturan toko, laporan, dan CSV",
       "Satu gateway Midtrans dengan validasi notifikasi server, nominal dan identitas transaksi, pencegahan duplikasi serta pemeriksaan ulang status terlambat",
       "Stok ditahan hingga batas bayar dan dilepas saat kedaluwarsa. Transfer manual diverifikasi lewat mutasi.",
       "RajaOngkir menghitung ongkir tanpa menganggapnya nol saat API gagal. Admin memasukkan resi.",
-      "Riwayat pelacakan saat dibuka atau disegarkan, tautan privat untuk tamu, status terakhir dan tautan kurir bila tersedia",
-      "Status pembayaran, pesanan dan pengiriman terpisah",
+      "Riwayat pelacakan saat dibuka atau disegarkan, tautan privat untuk tamu, status terakhir, dan tautan kurir bila tersedia",
+      "Status pembayaran, pesanan, dan pengiriman terpisah",
     ],
     excluded: [
-      "Booking ekspedisi, cetak label, resi otomatis, pickup dan webhook pengiriman otomatis",
-      "Persetujuan akun merchant, biaya transaksi dan layanan pihak ketiga",
+      "Booking ekspedisi, cetak label, resi otomatis, pickup, dan webhook pengiriman otomatis",
+      "Persetujuan akun merchant, biaya transaksi, dan layanan pihak ketiga",
     ],
   },
 ] as const satisfies readonly WebsitePackage[];
@@ -210,16 +210,16 @@ export const customTerms = {
 };
 
 const applicationStandards = [
-  "Validasi server, otorisasi, perlindungan kredensial, HTTPS dan pembatasan laju permintaan",
-  "Penanganan error, pengujian alur utama, UAT, dokumentasi, pelatihan dan deployment sesuai kontrak",
+  "Validasi server, otorisasi, perlindungan kredensial, HTTPS, dan pembatasan laju permintaan",
+  "Penanganan error, pengujian alur utama, UAT, dokumentasi, pelatihan, dan deployment sesuai kontrak",
   "Backup mengikuti infrastruktur. Audit keamanan independen terpisah.",
 ];
 
 const applicationScope = [
   ...applicationStandards,
-  "3 modul sederhana, 2 peran pengguna, autentikasi dan otorisasi",
-  "Dashboard, CRUD, filter, paginasi dan CSV",
-  "API, database, unggah berkas sederhana dan log aktivitas penting",
+  "3 modul sederhana, 2 peran pengguna, autentikasi, dan otorisasi",
+  "Dashboard, CRUD, filter, paginasi, dan CSV",
+  "API, database, unggah berkas sederhana, dan log aktivitas penting",
   "Dokumentasi dan satu sesi pelatihan 60 menit",
 ];
 
@@ -231,10 +231,10 @@ const pwaUpgrade = {
   warrantyDays: 14,
   included: [
     "Audit kode sumber aplikasi yang sudah ada",
-    "Instalasi, ikon, cache aset, halaman cadangan saat offline dan panduan",
+    "Instalasi, ikon, cache aset, halaman cadangan saat offline, dan panduan",
   ],
   excluded: [
-    "Backend baru, notifikasi push, desain ulang besar dan data offline khusus",
+    "Backend baru, notifikasi push, desain ulang besar, dan data offline khusus",
   ],
 } as const;
 
@@ -247,11 +247,11 @@ export const customPackages = [
     developmentRevisions: 2,
     warrantyDays: 30,
     included: [
-      "5 halaman informasi, wireframe, desain Figma dari nol dan komponen dasar",
-      "Interaksi khusus sederhana, formulir email, SEO dan analitik",
+      "5 halaman informasi, wireframe, desain Figma dari nol, dan komponen dasar",
+      "Interaksi khusus sederhana, formulir email, SEO, dan analitik",
       "Aksesibilitas dasar dan optimasi performa",
     ],
-    excluded: ["CMS, backend dan animasi kompleks sesuai penawaran"],
+    excluded: ["CMS, backend, dan animasi kompleks sesuai penawaran"],
   },
   {
     id: "web-app",
@@ -272,12 +272,12 @@ export const customPackages = [
     warrantyDays: 60,
     included: [
       ...applicationScope,
-      "Desain mobile-first, manifest, service worker, instalasi dan cache aset",
-      "Halaman cadangan saat offline, akses baca untuk data tertentu dan indikator koneksi",
+      "Desain mobile-first, manifest, service worker, instalasi, dan cache aset",
+      "Halaman cadangan saat offline, akses baca untuk data tertentu, dan indikator koneksi",
       "Satu jenis notifikasi push sesuai dukungan perangkat dan izin pengguna",
     ],
     excluded: [
-      "Penulisan data saat offline, sinkronisasi dan penanganan konflik",
+      "Penulisan data saat offline, sinkronisasi, dan penanganan konflik",
     ],
     upgrade: pwaUpgrade,
   },
@@ -290,11 +290,11 @@ export const customPackages = [
     warrantyDays: 90,
     included: [
       ...applicationStandards,
-      "Flutter atau React Native, 15 layar aplikasi unik, 3 modul sederhana dan 2 peran pengguna",
-      "Autentikasi, profil, cache, tampilan cadangan, satu jenis notifikasi push dan unggah berkas",
-      "Backend, database dan dashboard web standar di luar kuota layar",
+      "Flutter atau React Native, 15 layar aplikasi unik, 3 modul sederhana, dan 2 peran pengguna",
+      "Autentikasi, profil, cache, tampilan cadangan, satu jenis notifikasi push, dan unggah berkas",
+      "Backend, database, dan dashboard web standar di luar kuota layar",
       "Dua sesi pelatihan masing-masing 60 menit",
-      "Build, penandatanganan aplikasi, listing, tangkapan layar dasar dan pengajuan awal ke Play Store",
+      "Build, penandatanganan aplikasi, listing, tangkapan layar dasar, dan pengajuan awal ke Play Store",
     ],
     excluded: [
       "Akun developer Play Store atas nama klien. Klien menanggung biaya publikasi.",
@@ -308,8 +308,8 @@ export const recommendedCustomId = "web-app";
 export const customServices = [...customPackages, pwaUpgrade] as const;
 
 const studentScope = [
-  "Template fullstack siap pakai, source code, README dan bantuan instalasi",
-  "Login, dashboard, pencarian, paginasi, migration dan seeder",
+  "Template fullstack siap pakai, source code, README, dan bantuan instalasi",
+  "Login, dashboard, pencarian, paginasi, migration, dan seeder",
 ] as const;
 
 export const studentTerms = {
@@ -317,8 +317,8 @@ export const studentTerms = {
   learning:
     "Mahasiswa mengembangkan tugas sendiri. Pendampingan terbatas pada pembelajaran teknis.",
   excluded: [
-    "Pengerjaan ujian, laporan atau tugas untuk dikumpulkan sebagai karya sendiri",
-    "Jaminan nilai, hosting dan desain dari nol",
+    "Pengerjaan ujian, laporan, atau tugas untuk dikumpulkan sebagai karya sendiri",
+    "Jaminan nilai, hosting, dan desain dari nol",
   ],
   payment:
     "Student Pack dibayar 100% di muka. Pembayaran awal menggantikan DP.",

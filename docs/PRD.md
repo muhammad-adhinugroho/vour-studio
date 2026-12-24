@@ -27,14 +27,14 @@ Ambil baseline 30 hari pertama. Pisahkan klik, email yang diterima penyedia, per
 
 Gunakan [logo JPEG kiriman pemilik](../public/images/brand/vourdev-logo.jpeg) dengan monogram putih dan sian pada bidang hitam. Pertahankan rasio, warna dan latar. Uji keterbacaan pada navbar terang dan footer gelap. Tampilkan teks vourdev di samping simbol bila perlu. Jangan menambahkan titik atau menggambar ulang logo. Electric Blue tetap menjadi aksen antarmuka.
 
-Bahasa Indonesia, istilah Inggris seperlunya, sapaan kami–kamu, nama brand lowercase. Headline kerja yang masih bisa diganti adalah “Website dan aplikasi yang tumbuh bersama bisnismu.” Utamakan kemampuan, bukti karya dan harga transparan. Hindari klaim hasil yang belum terbukti.
+Bahasa Indonesia, istilah Inggris seperlunya, sapaan kami–kamu, nama brand lowercase. Headline Home adalah “Situs jasa pembuatan website & aplikasi di Depok”. Utamakan kemampuan, bukti karya dan harga transparan. Hindari klaim hasil yang belum terbukti.
 
 | Rute | Isi wajib dan tindakan utama |
 |---|---|
 | / | Home sesuai urutan di bawah |
 | /tentang-kami | Fokus studio, siapa yang dilayani, fakta singkat, layanan dan harga mulai, proses, kepemilikan aset, perawatan setelah online, prinsip kerja, teknologi yang benar-benar dipakai, CTA konsultasi. Sembunyikan profil founder/tim sampai ada datanya |
 | /projects | Grid showcase, filter Semua / Website / Web App / PWA / Mobile App, label jenis proyek, industri dan tahun bila ada. Filter kosong punya tombol reset |
-| /projects/[slug] | Hero, ikhtisar, tantangan, pendekatan, visual, fitur, teknologi bila sudah dipastikan, hasil terverifikasi bila ada, artikel terkait, proyek berikutnya, CTA Buat Proyek Serupa |
+| /projects/[slug] | Hero dengan fakta proyek, tautan website bila diizinkan, kebutuhan, masalah, solusi, fitur, potongan tampilan, teknologi bila sudah dipastikan, paket yang mendekati beserta harganya, hasil terverifikasi bila ada, artikel terkait, proyek berikutnya, CTA Buat Proyek Serupa |
 | /artikel | Artikel pilihan, lalu filter kategori dan grid, Muat Lebih Banyak |
 | /artikel/[slug] | Cover, penulis, tanggal, estimasi baca, daftar isi, isi, bagikan, artikel terkait, CTA kontekstual |
 | /kontak | Informasi kontak dan jam WIB, form lima langkah, alternatif WhatsApp |
@@ -85,7 +85,7 @@ Status sukses menyebut respons maksimal satu hari kerja. Jika pengiriman gagal, 
 
 ## 6. Konten peluncuran
 
-Setiap proyek memakai label **Concept Project** atau **Portofolio** pada kartu, detail dan pesan referensi. Portofolio adalah situs yang sudah ada, konsep adalah rancangan vourdev. Jelaskan kebutuhan, tujuan dan fitur yang terlihat. Jangan menulis dampak bisnis, hubungan klien, URL live atau testimoni tanpa bukti dan izin.
+Setiap proyek memakai label **Concept Project** atau **Portofolio** pada kartu, detail dan pesan referensi. Portofolio adalah situs yang sudah ada, konsep adalah rancangan vourdev. Jelaskan kebutuhan, tujuan dan fitur yang terlihat. Jangan menulis dampak bisnis, hubungan klien, URL live atau testimoni tanpa bukti dan izin. Hanya proyek yang websitenya sudah jadi yang boleh tampil. Rancangan tanpa website tidak ditampilkan.
 
 | Konsep | Fokus demonstrasi | Pilihan Home |
 |---|---|---|
@@ -103,12 +103,6 @@ Setiap proyek memakai label **Concept Project** atau **Portofolio** pada kartu, 
 | SSO BTU (portofolio) | Halaman masuk terpusat | Tidak |
 | HooBank | Landing page pembayaran | Tidak |
 | vour.dev (portofolio) | Situs vourdev sebelumnya | Tidak |
-| Rona Coffee | Landing page promosi | Tidak |
-| Arunika Living | Company profile interior | Tidak |
-| Nusa Goods | Katalog produk | Tidak |
-| Ruang Barber | Booking satu kalender | Tidak |
-| Forma Supply | Checkout toko online | Tidak |
-| Stockly | Web app inventaris | Tidak |
 
 Siapkan delapan artikel awal. Daftar ini merupakan rencana editorial, bukan artikel yang sudah terbit.
 
@@ -125,4 +119,4 @@ Draft dan jadwal terbit mendatang tidak muncul. Topik artikel mencakup Tentang v
 
 ## 7. Data sementara
 
-Gunakan placeholder hanya untuk pratinjau internal. Nomor WhatsApp bisnis sudah ditetapkan, yaitu 087787388296, dan domain resminya vour.dev. Email, kota, jam operasional, founder, tim, media sosial dan kapasitas belum diberikan. Di produksi, sembunyikan informasi opsional yang kosong. Jangan menerbitkan placeholder atau jumlah slot spekulatif. Rilis publik menunggu kontak utama dan jalur email teruji. Jadikan status generik “Konsultasikan jadwal proyek” sebagai fallback sampai pemilik mengisi ketersediaan.
+Gunakan placeholder hanya untuk pratinjau internal. Nomor WhatsApp bisnis sudah ditetapkan, yaitu 087787388296, dan domain resminya vour.dev. Kota studio adalah Depok, Jawa Barat. Email, jam operasional, founder, tim, media sosial dan kapasitas belum diberikan. Di produksi, sembunyikan informasi opsional yang kosong. Jangan menerbitkan placeholder atau jumlah slot spekulatif. Rilis publik menunggu kontak utama dan jalur email teruji. Jadikan status generik “Konsultasikan jadwal proyek” sebagai fallback sampai pemilik mengisi ketersediaan.

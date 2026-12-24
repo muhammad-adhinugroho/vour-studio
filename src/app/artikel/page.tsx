@@ -11,7 +11,7 @@ import { publishedArticles } from "@/lib/articles";
 
 export const metadata = pageMetadata(
   "/artikel",
-  "Baca panduan website dan aplikasi untuk usaha kamu serta cerita di balik rancangan vourdev.",
+  "Panduan untuk pemilik usaha tentang biaya, jenis website, domain, hosting, dan perawatan. Ditulis oleh vourdev.",
   "Artikel dan Panduan Website & Aplikasi",
 );
 
@@ -38,7 +38,7 @@ export default function Articles() {
                 card: <ArticleCard article={pick} featured heading="h2" />,
               }
             }
-            intro="Panduan website dan aplikasi untuk usahamu, serta cerita di balik rancangan vourdev."
+            intro="Panduan untuk pemilik usaha tentang biaya, jenis website, domain, hosting, dan perawatan."
           />
         ) : (
           <EmptyState>Belum ada artikel yang terbit.</EmptyState>

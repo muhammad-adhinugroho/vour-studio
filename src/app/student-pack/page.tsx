@@ -17,7 +17,7 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 export const metadata = pageMetadata(
   "/student-pack",
-  "Belajar membuat aplikasi dari template fullstack dengan source code, bantuan instalasi dan pendampingan teknis. Bandingkan Student Basic dan Student Plus.",
+  "Belajar membuat aplikasi dari template fullstack dengan source code, bantuan instalasi, dan pendampingan teknis. Bandingkan Student Basic dan Student Plus.",
   "Student Pack, Belajar dari Template Fullstack",
 );
 
@@ -37,7 +37,7 @@ export default function StudentPack() {
             <h1>Student Pack</h1>
             <p className="mt-glyph max-w-description text-lead text-text-secondary">
               Belajar membuat aplikasi dari template fullstack. Kami membantumu
-              memasang aplikasi, membaca source code dan memahami cara kerja
+              memasang aplikasi, membaca source code, dan memahami cara kerja
               tiap modul.
             </p>
             <div className="mt-group flex flex-wrap items-center gap-x-glyph gap-y-actions">
@@ -109,15 +109,15 @@ export default function StudentPack() {
         <div className="mt-intro">
           <FaqItem question="Apa yang saya pelajari dari modul CRUD?">
             <p>
-              Kamu belajar menambah, membaca, mengubah dan menghapus data.
+              Kamu belajar menambah, membaca, mengubah, dan menghapus data.
               Misalnya, di aplikasi perpustakaan kamu bisa mencoba mencatat buku
               baru dan memperbarui judulnya.
             </p>
           </FaqItem>
           <FaqItem question="Teknologi apa yang digunakan?">
             <p>
-              Template menggunakan {studentTerms.stack.join(", ")}. README
-              memandu instalasi di komputer kamu.
+              Template menggunakan {studentTerms.stack.join(", ")}. Ikuti README
+              untuk memasangnya di komputermu.
             </p>
           </FaqItem>
           <FaqItem question="Apa batas pendampingan akademik?">

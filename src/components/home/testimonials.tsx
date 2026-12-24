@@ -29,14 +29,14 @@ export function Testimonials({ items }: { items: Testimonial[] }) {
             data-enter
             className="col-span-full max-w-[13ch] desktop:col-span-8"
           >
-            Cerita dari rekan kerja kami.
+            Cerita dari klien kami.
           </h2>
           <p
             data-enter
             className="col-span-full max-w-description desktop:col-span-4"
           >
-            Pengalaman bekerja bersama vourdev, dari konsultasi pertama sampai
-            website dan aplikasinya dipakai.
+            Pengalaman mereka selama pengerjaan dan setelah website atau
+            aplikasinya dipakai.
           </p>
         </div>
         <TestimonialSlider>
