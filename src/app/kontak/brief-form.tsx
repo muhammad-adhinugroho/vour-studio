@@ -27,7 +27,12 @@ import {
   type Brief,
   type Catalog,
 } from "@/lib/brief";
-import { pricingVersion, websiteTerms } from "@/config/pricing";
+import {
+  pricingVersion,
+  websitePackages,
+  websiteTerms,
+  type WebsitePackage,
+} from "@/config/pricing";
 import { rememberedOrder } from "@/lib/order";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { ChatLink } from "@/components/shared/chat-link";
@@ -638,12 +643,18 @@ function Steps({
                 { value: "", text: "Belum yakin, minta disarankan" },
               ])}
             <p className="text-help text-text-secondary tablet:col-span-2">
-              {values.service === "website" &&
-              values.packageId === "landing-page"
-                ? "Landing Page termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien."
-                : (values.service === "website" ||
-                    values.service === "custom") &&
-                  websiteTerms.clientHosting}{" "}
+              {(() => {
+                const selected: WebsitePackage | undefined =
+                  values.service === "website"
+                    ? websitePackages.find(
+                        (item) => item.id === values.packageId,
+                      )
+                    : undefined;
+                if (selected?.hostingNote) return selected.hostingNote;
+                if (values.service === "website" || values.service === "custom")
+                  return websiteTerms.clientHosting;
+                return null;
+              })()}{" "}
               Detail paket ada di{" "}
               <Link href="/#harga" className={inlineLink}>
                 daftar harga

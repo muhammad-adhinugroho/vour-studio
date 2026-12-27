@@ -21,8 +21,8 @@ const shop = findWebsite("toko-online")!;
 
 it("starts with the service price and its deposit", () => {
   expect(estimateOrder(newOrder(company))).toMatchObject({
-    total: 1_500_000,
-    dueAtStart: 750_000,
+    total: 2_500_000,
+    dueAtStart: 1_250_000,
   });
 });
 
@@ -34,14 +34,14 @@ it("keeps Care unpriced until bundle rates are approved", () => {
   );
   vi.spyOn(maintenance, "promoRatesApproved", "get").mockReturnValue(true);
   expect(estimateOrder(order)).toMatchObject({
-    discount: 150_000,
-    total: 3_150_000,
-    dueAtStart: 2_475_000,
+    discount: 250_000,
+    total: 4_050_000,
+    dueAtStart: 2_925_000,
   });
 });
 
 it("keeps client responsibility clear when adding Care", () => {
-  const order = newOrder(company, true);
+  const order = newOrder(shop, true);
   const { message } = buildWhatsAppLink(orderContext(order));
   expect(message).toContain("Saya menyiapkan domain dan hosting sendiri.");
   expect(message).not.toMatch(/perpanjangan|infrastruktur/i);

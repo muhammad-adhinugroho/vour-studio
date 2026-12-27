@@ -20,12 +20,12 @@ it.each([
     "H1",
     company,
     "fixed",
-    150_000,
-    1_350_000,
+    250_000,
+    2_250_000,
     300_000,
-    3_150_000,
-    675_000,
-    2_475_000,
+    4_050_000,
+    1_125_000,
+    2_925_000,
   ],
   [
     "H2",
@@ -84,9 +84,9 @@ it.each([company, store])(
 );
 
 it.each([
-  [3, 75_000],
-  [6, 150_000],
-  [12, 225_000],
+  [3, 125_000],
+  [6, 250_000],
+  [12, 375_000],
 ] as const)(
   "charges upgraded Care in full for %i months",
   (months, discount) => {
@@ -96,7 +96,7 @@ it.each([
       discount,
       prepaidCare: 500_000 * months,
       monthlyCare: 500_000,
-      total: 1_500_000 - discount + 500_000 * months,
+      total: 2_500_000 - discount + 500_000 * months,
     });
   },
 );

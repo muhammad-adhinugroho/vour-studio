@@ -10,7 +10,7 @@ import {
   type WebsitePackage,
 } from "@/config/pricing";
 import { estimate, lowestPrice } from "@/lib/pricing";
-import { BundleOffer, CareCatalog } from "./bundling-catalog";
+import { BundleOffer } from "./bundling-catalog";
 import { laterPaymentLabel } from "./cost-breakdown";
 import { CustomCatalog } from "./custom-catalog";
 import { OrderArea } from "./order-dialog";
@@ -30,16 +30,19 @@ const summaries: Record<
   Package["id"],
   {
     audience: string;
+    suitableFor?: string;
     features: readonly string[];
     example?: { name: string; href: string };
   }
 > = {
   "landing-page": {
-    audience: "Untuk promosi satu produk atau acara.",
+    audience:
+      "Halaman promosi satu halaman untuk campaign, produk, atau event. Didesain untuk konversi tinggi dengan animasi modern dan form lead capture.",
+    suitableFor: "Campaign iklan, launching produk, event, jasa personal",
     features: [
       "1 halaman full (maksimal 8 section)",
-      "Gratis domain 1 tahun (.my.id / .web.id)",
-      "Gratis hosting 1 bulan pertama",
+      "Gratis domain .my.id / .biz.id",
+      "Gratis hosting 1 tahun",
       "Integrasi tombol WhatsApp CTA & formulir kontak",
       "Dukungan pemeliharaan 1 bulan",
       "Revisi sampai sesuai",
@@ -50,30 +53,38 @@ const summaries: Record<
     },
   },
   "personal-portfolio": {
-    audience: "Untuk pekerja lepas yang ingin memamerkan karya.",
+    audience:
+      "Tampilkan karya terbaik Anda dengan website portfolio yang elegan dan profesional.",
+    suitableFor: "Freelancer, desainer, fotografer, arsitek, kreator konten",
     features: [
-      "3 halaman dengan 10 karya",
-      "Galeri dengan filter dan detail karya",
+      "3 halaman utama: Home, Projects/Karya, & Contact",
+      "Tombol Unduh CV (PDF)",
+      "Gratis domain .com 1 tahun",
+      "Gratis hosting 1 tahun & SSL gratis",
+      "Integrasi tombol WhatsApp CTA & formulir kontak",
+      "Desain responsif (mobile & desktop) + SEO dasar",
+      "Dukungan pemeliharaan 1 bulan",
     ],
     example: { name: "Adhi Nugroho", href: "https://adhinugroho.tech" },
   },
   "company-profile": {
-    audience: "Untuk perusahaan yang ingin mengenalkan layanan dan tim.",
-    features: ["5 halaman fleksibel", "Galeri proyek dan peta lokasi"],
+    audience:
+      "Bangun kesan profesional perusahaan dengan website yang informatif dan mudah dikelola. Dilengkapi CMS agar konten bisa diedit sendiri tanpa coding.",
+    suitableFor: "Perusahaan, CV/PT, UMKM, kontraktor, jasa logistik",
+    features: [
+      "Hingga 7–8 halaman utama (Home, Tentang Kami, Layanan, Produk, Berita, Galeri, & Kontak) + halaman detail otomatis dari CMS",
+      "Sistem CMS dinamis (Berita, Produk, atau Layanan — maks. 2–3 modul CRUD)",
+      "Gratis domain .com 1 tahun",
+      "Gratis hosting 1 tahun & SSL gratis",
+      "Gratis email bisnis (hingga 3–5 akun @namaperusahaan.com)",
+      "Embed Google Maps lokasi kantor, tombol WhatsApp CTA, formulir kontak, & tautan media sosial",
+      "Desain responsif (mobile & desktop) + SEO dasar",
+      "Dukungan pemeliharaan 2 bulan",
+    ],
     example: {
       name: "Agency AI",
       href: "https://agency-ai-six-black.vercel.app",
     },
-  },
-  "katalog-produk": {
-    audience: "Untuk toko yang menerima pesanan lewat WhatsApp.",
-    features: ["30 produk dalam 5 kategori", "Pesan berisi produk dan varian"],
-    example: { name: "Bakal Kopi", href: "https://bakalkopi.vour.dev" },
-  },
-  "booking-reservasi": {
-    audience: "Untuk usaha yang menerima janji temu.",
-    features: ["10 layanan dalam 1 kalender", "Pemeriksaan jadwal bentrok"],
-    example: { name: "Restro", href: "https://restro-nine-psi.vercel.app" },
   },
   "toko-online": {
     audience: "Untuk toko yang mengelola pembayaran dan stok online.",
@@ -83,19 +94,20 @@ const summaries: Record<
 
 function WebsiteCard({ item }: { item: Package }) {
   const pkg: WebsitePackage = item;
-  const { audience, features, example } = summaries[item.id];
+  const { audience, suitableFor, features, example } = summaries[item.id];
   const { total, developmentDP, laterPayments } = estimate({
     mode: "service",
     serviceId: item.id,
   });
   const days =
     pkg.workingDaysLabel ?? `${pkg.workingDays.join("–")} hari kerja`;
-  const cardFeatures = pkg.revisionsLabel
-    ? features
-    : [
-        ...features,
-        `Revisi minor ${pkg.minorRevisions}x, garansi ${pkg.warrantyDays} hari`,
-      ];
+  const cardFeatures =
+    pkg.revisionsLabel || pkg.supportLabel
+      ? features
+      : [
+          ...features,
+          `Revisi minor ${pkg.minorRevisions}x, garansi ${pkg.warrantyDays} hari`,
+        ];
   const excludedItems = [
     ...pkg.excluded,
     ...(pkg.includesInitialInfrastructure
@@ -108,6 +120,7 @@ function WebsiteCard({ item }: { item: Package }) {
       id={item.id}
       name={item.name}
       audience={audience}
+      suitableFor={suitableFor}
       amount={total}
       recommended={item.recommended}
       notes={[
@@ -212,7 +225,7 @@ export function WebsiteCatalog() {
           <PriceCarousel
             label="Paket website"
             names={websitePackages.map((item) => item.name)}
-            className="desktop:grid-cols-3"
+            className="desktop:grid-cols-4"
           >
             {websitePackages.map((item) => (
               <WebsiteCard key={item.id} item={item} />
@@ -236,7 +249,6 @@ export function WebsiteCatalog() {
             ))}
         </PriceBlock>
         <CustomCatalog />
-        <CareCatalog />
         <BundleOffer />
       </OrderArea>
       <aside

@@ -6,7 +6,7 @@ const services = [
   {
     title: "Website bisnis",
     description:
-      "Landing page, company profile, katalog, booking, dan toko online. Harga setiap paket tertulis di bawah.",
+      "Landing page, website portfolio, company profile, dan toko online. Harga setiap paket tertulis di bawah.",
   },
   {
     title: "Website custom",

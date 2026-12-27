@@ -10,6 +10,7 @@ export function PriceCard({
   mode,
   name,
   audience,
+  suitableFor,
   amount,
   minimum = false,
   period,
@@ -24,6 +25,7 @@ export function PriceCard({
   mode?: string;
   name: string;
   audience: string;
+  suitableFor?: string;
   amount: number;
   minimum?: boolean;
   period?: string;
@@ -60,7 +62,10 @@ export function PriceCard({
         )}
         <Heading className="font-heading text-package">{name}</Heading>
       </div>
-      <p className="mt-actions text-help text-text-secondary">{audience}</p>
+      <div className="mt-actions grid content-start gap-label text-help text-text-secondary">
+        <p>{audience}</p>
+        {suitableFor && <p>Cocok untuk: {suitableFor}</p>}
+      </div>
       <div className="flex min-w-0 flex-col">
         <div className="@container mt-glyph">
           <p className="text-help text-text-secondary tablet:min-h-[1lh]">

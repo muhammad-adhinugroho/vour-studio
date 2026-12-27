@@ -14,8 +14,6 @@ const purposes: Record<WebsiteId, string> = {
   "landing-page": "halaman promosi produk atau acara",
   "personal-portfolio": "website untuk menampilkan portofolio",
   "company-profile": "website untuk memperkenalkan usaha dan layanan",
-  "katalog-produk": "katalog dengan pemesanan lewat WhatsApp",
-  "booking-reservasi": "website untuk menerima reservasi dan mengatur jadwal",
   "toko-online": "toko dengan pembayaran online dan pengelolaan stok",
 };
 const customNeeds: Record<CustomId, [label: string, purpose: string]> = {

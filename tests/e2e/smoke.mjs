@@ -6,7 +6,6 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { basename } from "node:path";
 import { parse } from "yaml";
-import { carePlans } from "../../src/config/maintenance.ts";
 import {
   customServices,
   studentPackages,
@@ -238,14 +237,7 @@ if (production) {
 
 // Pair each amount with its package, since several packages share a price.
 const catalogs = {
-  "/": [
-    ...websitePackages,
-    ...customServices,
-    ...carePlans.map((plan) => ({
-      name: "Care " + plan.name,
-      price: plan.monthly,
-    })),
-  ],
+  "/": [...websitePackages, ...customServices],
   "/student-pack": studentPackages,
 };
 for (const [path, items] of Object.entries(catalogs)) {

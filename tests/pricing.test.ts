@@ -24,7 +24,7 @@ describe("Website Only", () => {
     });
   });
 
-  it("prices all six packages and recommends only Company Profile", () => {
+  it("prices all four packages and recommends only Company Profile", () => {
     expect(
       websitePackages.map(({ id, recommended }) => [
         id,
@@ -33,10 +33,8 @@ describe("Website Only", () => {
       ]),
     ).toEqual([
       ["landing-page", 500_000, false],
-      ["personal-portfolio", 750_000, false],
-      ["company-profile", 1_500_000, true],
-      ["katalog-produk", 2_000_000, false],
-      ["booking-reservasi", 3_000_000, false],
+      ["personal-portfolio", 1_200_000, false],
+      ["company-profile", 2_500_000, true],
       ["toko-online", 5_500_000, false],
     ]);
   });
