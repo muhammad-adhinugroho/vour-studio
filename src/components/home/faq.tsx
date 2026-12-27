@@ -18,7 +18,10 @@ export function Faq() {
           <p>
             Biayanya tergantung pada fitur dan jumlah halaman yang kamu
             butuhkan. Misalnya, jasa pembuatan {service.name} seharga{" "}
-            {formatRupiah(service.price)}. {websiteTerms.clientHosting}
+            {formatRupiah(service.price)}.{" "}
+            {"hostingNote" in service && service.hostingNote
+              ? service.hostingNote
+              : websiteTerms.clientHosting}
           </p>
         </FaqItem>
         <FaqItem question="Berapa DP dan kapan proyek dimulai?">
@@ -50,12 +53,14 @@ export function Faq() {
         <FaqItem question="Siapa yang menyediakan domain dan hosting?">
           <p>
             {websiteTerms.clientHosting} Kamu membeli dan memperpanjang keduanya
-            langsung di penyedia pilihanmu, kecuali untuk paket Landing Page.
+            langsung di penyedia pilihanmu, kecuali untuk paket Landing Page,
+            Website Portfolio, dan Company Profile.
           </p>
           <p>
-            Khusus paket Landing Page sudah termasuk gratis domain 1 tahun
-            (.my.id / .web.id) dan hosting 1 bulan pertama. Perpanjangan hosting
-            mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung
+            Paket Landing Page sudah termasuk gratis domain .my.id / .biz.id,
+            sedangkan Website Portfolio dan Company Profile sudah termasuk
+            gratis domain .com beserta hosting selama 1 tahun pertama.
+            Perpanjangan domain dan hosting pada tahun berikutnya ditanggung
             klien.
           </p>
           <p>
@@ -86,8 +91,11 @@ export function Faq() {
           <p>
             Garansi mencakup perbaikan fungsi yang tidak sesuai spesifikasi,
             termasuk integrasi dan peluncuran yang kami kerjakan. Durasi
-            dihitung sejak serah terima resmi. Untuk {service.name}, masa
-            garansinya {service.warrantyDays} hari kalender.
+            dihitung sejak serah terima resmi. Untuk {service.name}, masa{" "}
+            {"supportLabel" in service && service.supportLabel
+              ? `dukungan pemeliharaannya ${service.supportLabel}`
+              : `garansinya ${"warrantyDays" in service ? service.warrantyDays : 0} hari kalender`}
+            .
           </p>
           <p>
             Garansi tidak mencakup biaya perpanjangan, perubahan oleh pihak

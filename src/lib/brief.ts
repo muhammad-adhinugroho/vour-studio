@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { bundleDiscountPercent, carePlans } from "@/config/maintenance";
+import { websitePackages, type WebsitePackage } from "@/config/pricing";
 import type { Order } from "./order";
 
 type Option = { id: string; name: string; price?: string };
@@ -290,11 +291,19 @@ export function briefSections(
       [
         "packageId",
         "Estimasi",
-        chosen.price && b.packageId === "landing-page"
-          ? `${chosen.price} (termasuk domain 1 tahun dan hosting bulan pertama)`
-          : chosen.price && (b.service === "website" || b.service === "custom")
-            ? `${chosen.price} (domain dan hosting disediakan klien)`
-            : chosen.price,
+        (() => {
+          if (!chosen.price) return chosen.price;
+          const pkg: WebsitePackage | undefined = websitePackages.find(
+            (item) => item.id === b.packageId,
+          );
+          if (pkg?.includesInitialInfrastructure) {
+            return `${chosen.price} (termasuk domain dan hosting 1 tahun)`;
+          }
+          if (b.service === "website" || b.service === "custom") {
+            return `${chosen.price} (domain dan hosting disediakan klien)`;
+          }
+          return chosen.price;
+        })(),
       ],
       ["projectSlug", "Referensi proyek", chosen.project],
       ["pages", "Halaman", b.pages],

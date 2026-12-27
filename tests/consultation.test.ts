@@ -10,21 +10,21 @@ it.each([
     "Landing Page",
     "500.000",
     "250.000",
-    "Termasuk domain 1 tahun dan hosting bulan pertama",
+    "Termasuk domain .my.id / .biz.id dan hosting selama 1 tahun pertama",
+  ],
+  [
+    "personal-portfolio",
+    "Website Portfolio",
+    "1.200.000",
+    "600.000",
+    "Termasuk domain .com dan hosting selama 1 tahun pertama",
   ],
   [
     "company-profile",
     "Company Profile",
-    "1.500.000",
-    "750.000",
-    "Domain dan hosting kamu siapkan sendiri",
-  ],
-  [
-    "katalog-produk",
-    "Katalog Produk",
-    "2.000.000",
-    "1.000.000",
-    "Domain dan hosting kamu siapkan sendiri",
+    "2.500.000",
+    "1.250.000",
+    "Termasuk domain .com dan hosting selama 1 tahun pertama",
   ],
   [
     "toko-online",
@@ -80,6 +80,6 @@ it("offers every choice in one step and never asks for personal data", async () 
     expect(() => recommend(id)).not.toThrow();
   }
   expect(section.match(/type="radio"/g)).toHaveLength(needs.length);
-  expect(section).toMatch(/Rekomendasi:.*Company Profile.*1\.500\.000/s);
+  expect(section).toMatch(/Rekomendasi:.*Company Profile.*2\.500\.000/s);
   expect(section).not.toMatch(/type="(tel|email|text)"/);
 });

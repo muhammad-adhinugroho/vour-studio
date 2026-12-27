@@ -73,9 +73,9 @@ export default function TermsPage() {
         <PaymentSchedule />
         <p>
           Paket perawatan (Care) dibayar penuh di muka untuk periode yang kamu
-          pilih, terpisah dari DP jasa. Untuk paket selain Landing Page, kamu
-          menyediakan sendiri domain dan hosting. Keduanya tidak masuk dalam
-          tagihan vourdev.
+          pilih, terpisah dari DP jasa. Kecuali paket dengan ketentuan domain
+          dan hosting awal di bawah ini, kamu menyediakan sendiri domain dan
+          hosting dan keduanya tidak masuk dalam tagihan vourdev.
         </p>
         {websitePackages
           .filter(
@@ -238,13 +238,24 @@ export default function TermsPage() {
       </Section>
       <Section title="Perpanjangan dan ekspor">
         <p>
-          Untuk paket selain Landing Page, kamu membeli dan memperpanjang domain
-          serta hosting langsung di penyedia pilihanmu. Khusus paket Landing
-          Page: Termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan
-          hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya
-          ditanggung klien. Kelola akun, pembayaran, dan tanggal jatuh tempo
-          sesuai ketentuan penyedia.
+          Untuk paket tanpa domain dan hosting awal, kamu membeli dan
+          memperpanjang domain serta hosting langsung di penyedia pilihanmu.
+          Kelola akun, pembayaran, dan tanggal jatuh tempo sesuai ketentuan
+          penyedia.
         </p>
+        {websitePackages
+          .filter(
+            (
+              item,
+            ): item is (typeof websitePackages)[number] & {
+              hostingNote: string;
+            } => "hostingNote" in item && Boolean(item.hostingNote),
+          )
+          .map((item) => (
+            <p key={item.id}>
+              Khusus paket {item.name}: {item.hostingNote}
+            </p>
+          ))}
         <p>
           Kamu berhak memperoleh aset dan ekspor data sesuai kontrak. Bantuan
           migrasi aktif dapat dikenai biaya.

@@ -46,7 +46,7 @@ const services = [
     icon: PanelsTopLeft,
     title: "Pembuatan website",
     description:
-      "Landing page, portfolio, company profile, katalog, reservasi, dan toko online.",
+      "Landing page, website portfolio, company profile, dan toko online.",
     price: `Mulai ${lowestPrice(websitePackages)}`,
     href: "/#harga-website",
   },
@@ -64,7 +64,7 @@ const services = [
     description:
       "Pemantauan, backup, perbaikan error ringan, dan pembaruan teks serta gambar.",
     price: `Mulai ${formatRupiah(carePlans[0].monthly)}/bulan`,
-    href: "/#maintenance",
+    href: "/#paket-hemat",
   },
 ];
 

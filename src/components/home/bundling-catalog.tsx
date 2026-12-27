@@ -1,90 +1,15 @@
-import { Disclosure } from "@/components/ui/disclosure";
-import { ChatLink } from "@/components/shared/chat-link";
-import { Button } from "@/components/ui/button";
 import {
   bundleDiscountPercent,
-  carePlans,
-  careTerms,
   defaultBundleMonths,
   promoRatesApproved,
 } from "@/config/maintenance";
 import { websitePackages } from "@/config/pricing";
-import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { OrderLink } from "./order-link";
-import { PriceCarousel } from "@/components/shared/price-carousel";
-import { PriceCard } from "@/components/shared/price-card";
 import { PriceBlock } from "./price-block";
 
 // Care follows the recommended website, so the two never disagree.
 const recommendedWebsite =
   websitePackages.find((item) => item.recommended) ?? websitePackages[0];
-
-const careAudience = {
-  basic: "Untuk landing page dan portfolio yang jarang berubah.",
-  business: "Untuk company profile dan katalog yang rutin diperbarui.",
-  pro: "Untuk booking dan toko online dengan server dan database.",
-  custom: "Untuk web app, PWA, dan aplikasi mobile.",
-};
-
-/** Monthly care for a website that already runs. */
-export function CareCatalog() {
-  return (
-    <PriceBlock
-      id="maintenance"
-      title="Perawatan setelah online"
-      intro="Lewat Care, kami memantau, membuat backup, dan memperbarui website yang sudah berjalan."
-    >
-      <PriceCarousel
-        label="Perawatan setelah online"
-        names={carePlans.map((item) => "Care " + item.name)}
-        className="desktop:grid-cols-4"
-      >
-        {carePlans.map((plan, index) => {
-          const chat = buildWhatsAppLink({
-            type: "maintenance",
-            serviceId: websitePackages[0].id,
-            careId: plan.id,
-            system: plan.id === "custom" ? "aplikasi saya" : "website saya",
-          });
-          // Each tier repeats the one below it, so only the additions are listed.
-          const below = carePlans[index - 1];
-          return (
-            <PriceCard
-              key={plan.id}
-              name={"Care " + plan.name}
-              audience={careAudience[plan.id]}
-              amount={plan.monthly}
-              minimum={plan.kind === "from"}
-              period="/bulan"
-              notes={[]}
-              recommended={plan.id === recommendedWebsite.minimumCare}
-              action={
-                <Button asChild className="w-full px-actions">
-                  <ChatLink chat={chat}>Pilih Care {plan.name}</ChatLink>
-                </Button>
-              }
-              features={[
-                ...(below ? [`Semua cakupan ${below.name}`] : []),
-                ...plan.included.slice(below?.included.length ?? 0),
-              ]}
-            />
-          );
-        })}
-      </PriceCarousel>
-      <Disclosure
-        summary="Ketentuan Care"
-        className="mt-field max-w-article"
-        summaryClassName="text-link"
-      >
-        <ul className="list-disc space-y-label ps-5 text-text-secondary">
-          {careTerms.map((text) => (
-            <li key={text}>{text}</li>
-          ))}
-        </ul>
-      </Disclosure>
-    </PriceBlock>
-  );
-}
 
 /** Website and care together. Rates stay hidden until the owner approves them. */
 export function BundleOffer() {

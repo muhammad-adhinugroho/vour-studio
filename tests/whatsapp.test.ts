@@ -29,11 +29,15 @@ it.each([
   [{ type: "general" }, ["konsultasi tentang proyek saya"]],
   [
     { type: "widget", goal: special, input: { ...company, mode: "service" } },
-    [special, "Company Profile", "Rp 1.500.000", "domain", "hosting"],
+    [special, "Company Profile", "Rp 2.500.000"],
   ],
   [
     { type: "website", serviceId: "company-profile" },
-    ["Company Profile", "Rp 1.500.000", "domain dan hosting sendiri"],
+    ["Company Profile", "Rp 2.500.000"],
+  ],
+  [
+    { type: "website", serviceId: "toko-online" },
+    ["Toko Online", "Rp 5.500.000", "domain dan hosting sendiri"],
   ],
   [
     { type: "website", serviceId: "landing-page" },
@@ -94,12 +98,12 @@ it("omits unapproved savings and uses the pricing engine for an approved offer",
     type: "bundle",
     input: { ...company, careId: "business" },
   } as const;
-  expect(decoded(context)).not.toMatch(/diskon|hemat|%|3.150.000/i);
+  expect(decoded(context)).not.toMatch(/diskon|hemat|%|4\.050\.000/i);
   vi.spyOn(maintenance, "promoRatesApproved", "get").mockReturnValue(true);
   const message = decoded(context);
-  expect(message).toContain("diskon Rp 150.000");
-  expect(message).toContain("Rp 3.150.000");
-  expect(message).toContain("Rp 2.475.000");
+  expect(message).toContain("diskon Rp 250.000");
+  expect(message).toContain("Rp 4.050.000");
+  expect(message).toContain("Rp 2.925.000");
 });
 
 it("previews the brief before approval and excludes personal data and private links", () => {
@@ -156,17 +160,23 @@ it("omits private paths and empty fields", () => {
   ).toContain(special);
 });
 
-it("omits client-supplied hosting wording for Landing Page", () => {
-  expect(decoded({ type: "website", serviceId: "landing-page" })).not.toContain(
-    "domain dan hosting sendiri",
-  );
-  expect(
-    decoded({
-      type: "widget",
-      goal: "promosi produk",
-      input: { mode: "service", serviceId: "landing-page" },
-    }),
-  ).not.toContain("domain dan hosting sendiri");
+it("omits client-supplied hosting wording for packages with included infrastructure", () => {
+  for (const serviceId of [
+    "landing-page",
+    "personal-portfolio",
+    "company-profile",
+  ] as const) {
+    expect(decoded({ type: "website", serviceId })).not.toContain(
+      "domain dan hosting sendiri",
+    );
+    expect(
+      decoded({
+        type: "widget",
+        goal: "promosi produk",
+        input: { mode: "service", serviceId },
+      }),
+    ).not.toContain("domain dan hosting sendiri");
+  }
 });
 
 it("keeps the monthly minimum for Care in a widget", () => {

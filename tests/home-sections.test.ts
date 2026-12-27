@@ -60,6 +60,6 @@ it("explains client-supplied hosting and service-only payments in the FAQ", () =
   const faq = renderToStaticMarkup(createElement(Faq)).replace(/<[^>]*>/g, "");
   expect(faq).toContain("Domain dan hosting kamu siapkan sendiri.");
   expect(faq).toMatch(
-    /Company Profile seharga Rp\s?1\.500\.000, kamu membayar DP jasa Rp\s?750\.000 dan pelunasan Rp\s?750\.000/,
+    /Company Profile seharga Rp\s?2\.500\.000, kamu membayar DP jasa Rp\s?1\.250\.000 dan pelunasan Rp\s?1\.250\.000/,
   );
 });
