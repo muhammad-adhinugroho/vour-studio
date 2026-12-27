@@ -9,7 +9,7 @@ import {
 describe("Website Only", () => {
   it.each([
     ["W1", "landing-page", 500_000, 250_000, [250_000]],
-    ["W5", "toko-online", 5_500_000, 2_200_000, [1_650_000, 1_650_000]],
+    ["W2", "company-profile", 2_500_000, 1_250_000, [1_250_000]],
   ] as const)("%s — %s", (_, serviceId, total, dp, laterPayments) => {
     expect(estimate({ serviceId, mode: "service" })).toMatchObject({
       kind: "fixed",
@@ -24,7 +24,7 @@ describe("Website Only", () => {
     });
   });
 
-  it("prices all four packages and recommends only Company Profile", () => {
+  it("prices all three packages and recommends only Company Profile", () => {
     expect(
       websitePackages.map(({ id, recommended }) => [
         id,
@@ -35,7 +35,6 @@ describe("Website Only", () => {
       ["landing-page", 500_000, false],
       ["personal-portfolio", 1_200_000, false],
       ["company-profile", 2_500_000, true],
-      ["toko-online", 5_500_000, false],
     ]);
   });
 

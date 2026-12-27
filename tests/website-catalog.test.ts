@@ -19,7 +19,7 @@ it("lists every price block on one page in buying order", () => {
   expect(html).not.toContain('role="tab"');
 });
 
-it("serves four packages with their scope and an order link before hydration", () => {
+it("serves three packages with their scope and an order link before hydration", () => {
   const html = renderToStaticMarkup(createElement(WebsiteCatalog));
   const marked = html
     .split('<section id="')
@@ -32,7 +32,7 @@ it("serves four packages with their scope and an order link before hydration", (
     .split('id="harga-custom"')[0]
     .split("<article")
     .slice(1);
-  expect(cards).toHaveLength(4);
+  expect(cards).toHaveLength(3);
   websitePackages.forEach((item, i) => {
     const card = cards[i].split("</article>")[0].replaceAll("&amp;", "&");
     const words = card.replaceAll(/<[^>]+>/g, "");
@@ -77,14 +77,14 @@ it("serves four packages with their scope and an order link before hydration", (
     "Termasuk domain .my.id / .biz.id dan hosting selama 1 tahun pertama. Perpanjangan domain dan hosting pada tahun berikutnya ditanggung klien.",
   );
   expect(cards[0]).toContain(
-    "Halaman promosi satu halaman untuk campaign, produk, atau event.",
+    "Satu halaman khusus untuk promosi produk, jasa, atau acara agar pengunjung langsung menghubungi Anda.",
   );
   expect(cards[0]).toContain(
-    "Cocok untuk: Campaign iklan, launching produk, event, jasa personal",
+    "Cocok untuk: Iklan online, peluncuran produk, acara, jasa personal",
   );
   expect(cards[1]).toContain(formatRupiah(600000));
   expect(cards[1]).toContain(
-    "Tampilkan karya terbaik Anda dengan website portfolio yang elegan dan profesional.",
+    "Tampilkan profil dan hasil karya terbaik Anda dengan tampilan rapi dan profesional.",
   );
   expect(cards[1]).toContain(
     "Cocok untuk: Freelancer, desainer, fotografer, arsitek, kreator konten",
@@ -92,12 +92,9 @@ it("serves four packages with their scope and an order link before hydration", (
   expect(cards[1].replaceAll("&amp;", "&")).toContain(
     "Termasuk domain .com dan hosting selama 1 tahun pertama. Materi projects (gambar & teks) disediakan klien. Perpanjangan domain dan hosting pada tahun berikutnya ditanggung klien.",
   );
-  expect(websiteBlock.replaceAll("&amp;", "&")).toContain(
-    "Termasuk domain .com dan hosting selama 1 tahun pertama. Materi projects (gambar & teks) disediakan klien. Perpanjangan domain dan hosting pada tahun berikutnya ditanggung klien.",
-  );
   expect(cards[2]).toContain(formatRupiah(1250000));
   expect(cards[2]).toContain(
-    "Bangun kesan profesional perusahaan dengan website yang informatif dan mudah dikelola. Dilengkapi CMS agar konten bisa diedit sendiri tanpa coding.",
+    "Website resmi perusahaan yang informatif dan dilengkapi panel admin untuk edit konten sendiri.",
   );
   expect(cards[2]).toContain(
     "Cocok untuk: Perusahaan, CV/PT, UMKM, kontraktor, jasa logistik",
@@ -105,11 +102,11 @@ it("serves four packages with their scope and an order link before hydration", (
   expect(cards[2].replaceAll("&amp;", "&")).toContain(
     "Termasuk domain .com dan hosting selama 1 tahun pertama. Materi konten (teks, foto, & logo) disediakan klien. Perpanjangan domain dan hosting pada tahun berikutnya ditanggung klien.",
   );
-  expect(websiteBlock.replaceAll("&amp;", "&")).toContain(
-    "Termasuk domain .com dan hosting selama 1 tahun pertama. Materi konten (teks, foto, & logo) disediakan klien. Perpanjangan domain dan hosting pada tahun berikutnya ditanggung klien.",
-  );
-  expect(cards[3]).toContain(formatRupiah(2200000));
-  expect(cards[3].split(formatRupiah(1650000))).toHaveLength(3);
+  expect(html).not.toContain("email bisnis");
+  expect(html).not.toContain("Toko Online");
+  expect(websiteBlock).not.toContain("Ketentuan Landing Page:");
+  expect(websiteBlock).not.toContain("Ketentuan Website Portfolio:");
+  expect(websiteBlock).not.toContain("Ketentuan Company Profile:");
 });
 
 it("links to Student Pack once after the last price block", () => {
@@ -156,7 +153,6 @@ it("opens a live example website in a new tab instead of a project page", () => 
     ["landing-page", "https://gotravel-landing-page.vercel.app"],
     ["personal-portfolio", "https://adhinugroho.tech"],
     ["company-profile", "https://agency-ai-six-black.vercel.app"],
-    ["toko-online", null],
   ]);
   expect(html.match(/Lihat konsep/g)).toHaveLength(3);
 });

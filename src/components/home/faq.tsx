@@ -53,15 +53,14 @@ export function Faq() {
         <FaqItem question="Siapa yang menyediakan domain dan hosting?">
           <p>
             {websiteTerms.clientHosting} Kamu membeli dan memperpanjang keduanya
-            langsung di penyedia pilihanmu, kecuali untuk paket Landing Page,
-            Website Portfolio, dan Company Profile.
+            langsung di penyedia pilihanmu untuk website dan aplikasi custom.
           </p>
           <p>
-            Paket Landing Page sudah termasuk gratis domain .my.id / .biz.id,
-            sedangkan Website Portfolio dan Company Profile sudah termasuk
-            gratis domain .com beserta hosting selama 1 tahun pertama.
-            Perpanjangan domain dan hosting pada tahun berikutnya ditanggung
-            klien.
+            Khusus paket reguler website: Landing Page sudah termasuk gratis
+            domain .my.id / .biz.id, sedangkan Website Portfolio dan Company
+            Profile sudah termasuk gratis domain .com beserta hosting selama 1
+            tahun pertama. Perpanjangan domain dan hosting pada tahun berikutnya
+            ditanggung klien.
           </p>
           <p>
             Jika sudah punya hosting, kami bisa memeriksa apakah spesifikasinya

@@ -26,13 +26,6 @@ it.each([
     "1.250.000",
     "Termasuk domain .com dan hosting selama 1 tahun pertama",
   ],
-  [
-    "toko-online",
-    "Toko Online",
-    "5.500.000",
-    "2.200.000",
-    "Domain dan hosting kamu siapkan sendiri",
-  ],
 ])(
   "recommends %s at its service price with the correct deposit",
   (need, name, service, dp, hostingDetail) => {
