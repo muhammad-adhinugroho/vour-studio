@@ -8,7 +8,11 @@ const company = {
   mode: "bundle",
   careId: "business",
 } as const;
-const store = { ...company, serviceId: "toko-online", careId: "pro" } as const;
+const landing = {
+  serviceId: "landing-page",
+  mode: "bundle",
+  careId: "basic",
+} as const;
 
 function simulatePromo() {
   vi.spyOn(maintenance, "promoRatesApproved", "get").mockReturnValue(true);
@@ -29,14 +33,14 @@ it.each([
   ],
   [
     "H2",
-    store,
+    landing,
     "fixed",
-    550_000,
-    4_950_000,
-    500_000,
-    7_950_000,
-    2_475_000,
-    5_475_000,
+    50_000,
+    450_000,
+    150_000,
+    1_350_000,
+    225_000,
+    1_125_000,
   ],
 ] as const)(
   "%s applies the default six months and calculates DP on net development",
@@ -66,7 +70,7 @@ it.each([
   },
 );
 
-it.each([company, store])(
+it.each([company, landing])(
   "requests a quote without unapproved savings for $serviceId",
   (input) => {
     const result = estimate(input);
@@ -109,7 +113,6 @@ it.each([
   { careId: "invalid" },
   { careId: undefined },
   { serviceId: "web-app" },
-  { ...store, careId: "business" },
 ])("rejects invalid bundles before quoting %o", (options) => {
   expect(() => estimate({ ...company, ...options } as EstimateInput)).toThrow(
     RangeError,

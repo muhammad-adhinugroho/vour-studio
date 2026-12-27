@@ -45,8 +45,7 @@ const services = [
   {
     icon: PanelsTopLeft,
     title: "Pembuatan website",
-    description:
-      "Landing page, website portfolio, company profile, dan toko online.",
+    description: "Landing page, website portfolio, dan company profile.",
     price: `Mulai ${lowestPrice(websitePackages)}`,
     href: "/#harga-website",
   },

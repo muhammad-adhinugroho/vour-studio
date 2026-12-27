@@ -238,17 +238,16 @@ async function heroAndMenu(page) {
   await pick("Company Profile");
   await page.waitForTimeout(500);
   const before = await advice();
-  await pick("Toko Online");
+  await pick("Website custom");
   await page.waitForTimeout(80);
-  const store = await advice();
+  const custom = await advice();
   check(
     "consultation updates its recommendation in place",
     before.includes("Company Profile") &&
-      store.includes("Toko Online") &&
-      store.includes("5.500.000") &&
-      store.includes("2.200.000") &&
-      store.includes("kamu siapkan sendiri"),
-    [before, store, await advice()],
+      custom.includes("Custom Website") &&
+      custom.includes("3.500.000") &&
+      custom.includes("kamu siapkan sendiri"),
+    [before, custom, await advice()],
   );
 }
 

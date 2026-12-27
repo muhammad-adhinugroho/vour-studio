@@ -16,8 +16,8 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+const landing = findWebsite("landing-page")!;
 const company = findWebsite("company-profile")!;
-const shop = findWebsite("toko-online")!;
 
 it("starts with the service price and its deposit", () => {
   expect(estimateOrder(newOrder(company))).toMatchObject({
@@ -40,20 +40,22 @@ it("keeps Care unpriced until bundle rates are approved", () => {
   });
 });
 
-it("keeps client responsibility clear when adding Care", () => {
-  const order = newOrder(shop, true);
+it("omits client-supplied hosting wording when adding Care to included packages", () => {
+  const order = newOrder(company, true);
   const { message } = buildWhatsAppLink(orderContext(order));
-  expect(message).toContain("Saya menyiapkan domain dan hosting sendiri.");
+  expect(message).not.toContain("Saya menyiapkan domain dan hosting sendiri.");
   expect(message).not.toMatch(/perpanjangan|infrastruktur/i);
 });
 
 it("raises Care to the new package minimum", () => {
-  const order = newOrder(company, true);
-  expect(changeWebsite(order, shop)).toMatchObject({
-    serviceId: "toko-online",
-    careId: "pro",
+  const order = newOrder(landing, true);
+  expect(changeWebsite(order, company)).toMatchObject({
+    serviceId: "company-profile",
+    careId: "business",
   });
-  expect(estimateOrder(changeWebsite(order, shop)).care?.id).toBe("pro");
+  expect(estimateOrder(changeWebsite(order, company)).care?.id).toBe(
+    "business",
+  );
 });
 
 function stubStorage() {
@@ -70,7 +72,7 @@ it("remembers the latest order for its own package only", () => {
   const order = { ...newOrder(company, true), months: 12 as const };
   rememberOrder(order);
   expect(rememberedOrder("company-profile")).toEqual(order);
-  expect(rememberedOrder("toko-online")).toBeNull();
+  expect(rememberedOrder("landing-page")).toBeNull();
   expect(rememberedOrder(undefined)).toBeNull();
   rememberOrder(newOrder(company));
   expect(rememberedOrder("company-profile")?.care).toBe(false);

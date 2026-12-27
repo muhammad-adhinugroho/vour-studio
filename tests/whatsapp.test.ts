@@ -36,8 +36,8 @@ it.each([
     ["Company Profile", "Rp 2.500.000"],
   ],
   [
-    { type: "website", serviceId: "toko-online" },
-    ["Toko Online", "Rp 5.500.000", "domain dan hosting sendiri"],
+    { type: "custom", serviceId: "custom-website" },
+    ["Custom Website", "mulai Rp 3.500.000", "domain dan hosting sendiri"],
   ],
   [
     { type: "website", serviceId: "landing-page" },
@@ -183,7 +183,7 @@ it("keeps the monthly minimum for Care in a widget", () => {
   const message = decoded({
     type: "widget",
     input: {
-      serviceId: "toko-online",
+      serviceId: "company-profile",
       mode: "care",
       careId: "custom",
       months: 6,
@@ -234,12 +234,11 @@ it("carries only the public project reference through an edited brief", () => {
 it("quotes only development and the initial payment in the widget", () => {
   const message = decoded({
     type: "widget",
-    input: { mode: "service", serviceId: "toko-online" },
+    input: { mode: "service", serviceId: "company-profile" },
   });
-  expect(message).toContain("estimasi Rp 5.500.000");
-  expect(message).toContain("Tagihan awal Rp 2.200.000");
-  expect(message).toContain("Saya menyiapkan domain dan hosting sendiri.");
-  expect(message).not.toMatch(/perpanjangan|infrastruktur|6\.350\.000/i);
+  expect(message).toContain("estimasi Rp 2.500.000");
+  expect(message).toContain("Tagihan awal Rp 1.250.000");
+  expect(message).not.toMatch(/perpanjangan|infrastruktur/i);
 });
 
 it("excludes pasted private paths and phone numbers with separators", () => {

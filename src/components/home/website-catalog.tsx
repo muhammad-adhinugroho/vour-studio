@@ -37,15 +37,13 @@ const summaries: Record<
 > = {
   "landing-page": {
     audience:
-      "Halaman promosi satu halaman untuk campaign, produk, atau event. Didesain untuk konversi tinggi dengan animasi modern dan form lead capture.",
-    suitableFor: "Campaign iklan, launching produk, event, jasa personal",
+      "Satu halaman khusus untuk promosi produk, jasa, atau acara agar pengunjung langsung menghubungi Anda.",
+    suitableFor: "Iklan online, peluncuran produk, acara, jasa personal",
     features: [
-      "1 halaman full (maksimal 8 section)",
-      "Gratis domain .my.id / .biz.id",
-      "Gratis hosting 1 tahun",
-      "Integrasi tombol WhatsApp CTA & formulir kontak",
-      "Dukungan pemeliharaan 1 bulan",
-      "Revisi sampai sesuai",
+      "1 halaman lengkap (maks. 8 bagian)",
+      "Gratis domain (.my.id / .biz.id) & hosting 1 tahun",
+      "Tombol WhatsApp & formulir kontak langsung",
+      "Revisi sampai sesuai + pemeliharaan 1 bulan",
     ],
     example: {
       name: "GoTravel",
@@ -54,41 +52,30 @@ const summaries: Record<
   },
   "personal-portfolio": {
     audience:
-      "Tampilkan karya terbaik Anda dengan website portfolio yang elegan dan profesional.",
+      "Tampilkan profil dan hasil karya terbaik Anda dengan tampilan rapi dan profesional.",
     suitableFor: "Freelancer, desainer, fotografer, arsitek, kreator konten",
     features: [
-      "3 halaman utama: Home, Projects/Karya, & Contact",
-      "Tombol Unduh CV (PDF)",
-      "Gratis domain .com 1 tahun",
-      "Gratis hosting 1 tahun & SSL gratis",
-      "Integrasi tombol WhatsApp CTA & formulir kontak",
-      "Desain responsif (mobile & desktop) + SEO dasar",
-      "Dukungan pemeliharaan 1 bulan",
+      "3 halaman: Beranda, Karya, & Kontak",
+      "Gratis domain .com & hosting 1 tahun",
+      "Tombol unduh CV (PDF), WhatsApp, & formulir kontak",
+      "Tampilan rapi di HP & desktop + pemeliharaan 1 bulan",
     ],
     example: { name: "Adhi Nugroho", href: "https://adhinugroho.tech" },
   },
   "company-profile": {
     audience:
-      "Bangun kesan profesional perusahaan dengan website yang informatif dan mudah dikelola. Dilengkapi CMS agar konten bisa diedit sendiri tanpa coding.",
+      "Website resmi perusahaan yang informatif dan dilengkapi panel admin untuk edit konten sendiri.",
     suitableFor: "Perusahaan, CV/PT, UMKM, kontraktor, jasa logistik",
     features: [
-      "Hingga 7–8 halaman utama (Home, Tentang Kami, Layanan, Produk, Berita, Galeri, & Kontak) + halaman detail otomatis dari CMS",
-      "Sistem CMS dinamis (Berita, Produk, atau Layanan — maks. 2–3 modul CRUD)",
-      "Gratis domain .com 1 tahun",
-      "Gratis hosting 1 tahun & SSL gratis",
-      "Gratis email bisnis (hingga 3–5 akun @namaperusahaan.com)",
-      "Embed Google Maps lokasi kantor, tombol WhatsApp CTA, formulir kontak, & tautan media sosial",
-      "Desain responsif (mobile & desktop) + SEO dasar",
-      "Dukungan pemeliharaan 2 bulan",
+      "7–8 halaman lengkap + panel edit konten (CMS)",
+      "Gratis domain .com & hosting 1 tahun",
+      "Peta lokasi Google Maps, WhatsApp, & formulir kontak",
+      "Tampilan rapi di HP & desktop + pemeliharaan 2 bulan",
     ],
     example: {
       name: "Agency AI",
       href: "https://agency-ai-six-black.vercel.app",
     },
-  },
-  "toko-online": {
-    audience: "Untuk toko yang mengelola pembayaran dan stok online.",
-    features: ["50 produk dengan varian", "Midtrans dan pelacakan RajaOngkir"],
   },
 };
 
@@ -225,28 +212,12 @@ export function WebsiteCatalog() {
           <PriceCarousel
             label="Paket website"
             names={websitePackages.map((item) => item.name)}
-            className="desktop:grid-cols-4"
+            className="desktop:grid-cols-3"
           >
             {websitePackages.map((item) => (
               <WebsiteCard key={item.id} item={item} />
             ))}
           </PriceCarousel>
-          {websitePackages
-            .filter(
-              (item): item is Package & { hostingNote: string } =>
-                "hostingNote" in item && Boolean(item.hostingNote),
-            )
-            .map((item) => (
-              <p
-                key={item.id}
-                className="mt-field max-w-article text-help text-text-secondary"
-              >
-                <strong className="font-medium text-text">
-                  Ketentuan {item.name}:
-                </strong>{" "}
-                {item.hostingNote}
-              </p>
-            ))}
         </PriceBlock>
         <CustomCatalog />
         <BundleOffer />
