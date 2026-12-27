@@ -248,7 +248,13 @@ export function estimate(input: EstimateInput): Result {
     care,
     monthlyCare,
     prepaidCare,
-    notes: standalone ? [] : [websiteTerms.clientHosting],
+    notes: standalone
+      ? []
+      : [
+          "hostingNote" in service && service.hostingNote
+            ? service.hostingNote
+            : websiteTerms.clientHosting,
+        ],
   };
   if (bundle && !promoRatesApproved) {
     return {

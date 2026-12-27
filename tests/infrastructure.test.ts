@@ -2,17 +2,16 @@ import { expect, it } from "vitest";
 import { websitePackages } from "../src/config/pricing";
 import { estimate, type EstimateInput } from "../src/lib/pricing";
 
-it.each(websitePackages)(
-  "charges only the service for $id",
-  ({ id, price }) => {
-    const bill = estimate({ mode: "service", serviceId: id });
-    expect(bill.total).toBe(price);
-    expect(bill.dueAtStart).toBe(bill.developmentDP);
-    expect(bill.notes.join(" ")).toContain(
-      "Domain dan hosting kamu siapkan sendiri",
-    );
-  },
-);
+it.each(websitePackages)("charges only the service for $id", (pkg) => {
+  const bill = estimate({ mode: "service", serviceId: pkg.id });
+  expect(bill.total).toBe(pkg.price);
+  expect(bill.dueAtStart).toBe(bill.developmentDP);
+  expect(bill.notes.join(" ")).toContain(
+    "hostingNote" in pkg && pkg.hostingNote
+      ? pkg.hostingNote
+      : "Domain dan hosting kamu siapkan sendiri",
+  );
+});
 
 it.each([
   { mode: "online", ownsDomain: false, hosting: "none" },

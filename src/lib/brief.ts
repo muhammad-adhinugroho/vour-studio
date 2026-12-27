@@ -290,9 +290,11 @@ export function briefSections(
       [
         "packageId",
         "Estimasi",
-        chosen.price && (b.service === "website" || b.service === "custom")
-          ? `${chosen.price} (domain dan hosting disediakan klien)`
-          : chosen.price,
+        chosen.price && b.packageId === "landing-page"
+          ? `${chosen.price} (termasuk domain 1 tahun dan hosting bulan pertama)`
+          : chosen.price && (b.service === "website" || b.service === "custom")
+            ? `${chosen.price} (domain dan hosting disediakan klien)`
+            : chosen.price,
       ],
       ["projectSlug", "Referensi proyek", chosen.project],
       ["pages", "Halaman", b.pages],

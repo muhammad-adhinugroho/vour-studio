@@ -51,7 +51,7 @@ export function recommend(need: string): Recommendation {
     return {
       name: website.name,
       price: price(result.total),
-      detail: `DP jasa ${price(result.developmentDP)}. ${websiteTerms.clientHosting}`,
+      detail: `DP jasa ${price(result.developmentDP)}. ${"hostingNote" in website && website.hostingNote ? website.hostingNote : websiteTerms.clientHosting}`,
       chat: buildWhatsAppLink({
         type: "widget",
         goal: purposes[website.id],

@@ -638,8 +638,12 @@ function Steps({
                 { value: "", text: "Belum yakin, minta disarankan" },
               ])}
             <p className="text-help text-text-secondary tablet:col-span-2">
-              {(values.service === "website" || values.service === "custom") &&
-                websiteTerms.clientHosting}{" "}
+              {values.service === "website" &&
+              values.packageId === "landing-page"
+                ? "Landing Page termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien."
+                : (values.service === "website" ||
+                    values.service === "custom") &&
+                  websiteTerms.clientHosting}{" "}
               Detail paket ada di{" "}
               <Link href="/#harga" className={inlineLink}>
                 daftar harga

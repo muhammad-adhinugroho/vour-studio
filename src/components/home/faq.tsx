@@ -50,8 +50,13 @@ export function Faq() {
         <FaqItem question="Siapa yang menyediakan domain dan hosting?">
           <p>
             {websiteTerms.clientHosting} Kamu membeli dan memperpanjang keduanya
-            langsung di penyedia pilihanmu. vourdev tidak menagih biaya domain
-            atau hosting.
+            langsung di penyedia pilihanmu, kecuali untuk paket Landing Page.
+          </p>
+          <p>
+            Khusus paket Landing Page sudah termasuk gratis domain 1 tahun
+            (.my.id / .web.id) dan hosting 1 bulan pertama. Perpanjangan hosting
+            mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung
+            klien.
           </p>
           <p>
             Jika sudah punya hosting, kami bisa memeriksa apakah spesifikasinya

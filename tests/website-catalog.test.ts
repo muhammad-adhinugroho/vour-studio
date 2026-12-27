@@ -37,15 +37,25 @@ it("serves six packages with their scope and an order link before hydration", ()
     const card = cards[i].split("</article>")[0].replaceAll("&amp;", "&");
     const words = card.replaceAll(/<[^>]+>/g, "");
     expect(card.includes("Rekomendasi")).toBe(item.recommended);
+    const revisionText =
+      "revisionsLabel" in item && item.revisionsLabel
+        ? item.revisionsLabel
+        : `Revisi minor ${"minorRevisions" in item ? item.minorRevisions : 0}x`;
     for (const text of [
       item.name,
       formatRupiah(item.price),
       websiteTerms.payment,
-      `Revisi minor ${item.minorRevisions}x`,
+      revisionText,
       ...item.included,
       ...item.excluded,
     ])
       expect(words).toContain(text);
+    if (
+      "includesInitialInfrastructure" in item &&
+      item.includesInitialInfrastructure
+    ) {
+      expect(words).not.toContain("Di luar paketDomain dan hosting");
+    }
     expect(words).not.toMatch(
       /Kuota awal|Butuh hosting|hosting kamu siapkan sendiri|putaran/,
     );
@@ -56,6 +66,15 @@ it("serves six packages with their scope and an order link before hydration", ()
     expect(card).toContain(`data-order="${item.id}"`);
   });
   expect(cards[0]).toContain(formatRupiah(250000));
+  expect(cards[0]).toContain(
+    "Termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien.",
+  );
+  const websiteBlock = html
+    .split('id="harga-website"')[1]
+    .split('id="harga-custom"')[0];
+  expect(websiteBlock).toContain(
+    "Termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien.",
+  );
   expect(cards[5]).toContain(formatRupiah(2200000));
   expect(cards[5].split(formatRupiah(1650000))).toHaveLength(3);
 });

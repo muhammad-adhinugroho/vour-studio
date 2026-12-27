@@ -235,11 +235,17 @@ export default async function ProjectDetail(
             </p>
             <p className="price mt-label">{formatRupiah(offer.price)}</p>
             <p className="mt-label numeric">
-              Selesai {offer.workingDays.join("–")} hari kerja
+              Selesai{" "}
+              {"workingDaysLabel" in offer && offer.workingDaysLabel
+                ? offer.workingDaysLabel
+                : `${offer.workingDays.join("–")} hari kerja`}
             </p>
             <p className="mt-field max-w-description text-help text-text-secondary">
               Harga jasa untuk proyek baru, bukan biaya pembuatan{" "}
-              {project.title}. {websiteTerms.clientHosting}
+              {project.title}.{" "}
+              {"hostingNote" in offer && offer.hostingNote
+                ? offer.hostingNote
+                : websiteTerms.clientHosting}
             </p>
             <TextLink asChild className="mt-label text-link">
               <Link href={offer.href}>Lihat isi paket</Link>
