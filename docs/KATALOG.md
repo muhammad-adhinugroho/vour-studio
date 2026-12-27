@@ -6,11 +6,11 @@ Semua harga dalam rupiah. Durasi pengerjaan dalam hari kerja sejak persyaratan m
 
 ## 1. Website
 
-Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, WhatsApp, SEO dasar, Google Analytics dan Search Console. Klien menyediakan materi, domain dan hosting sendiri. Serahkan source code setelah lunas. Desain dari nol, animasi kompleks, integrasi ekstra, tambahan fitur, multibahasa dan copywriting penuh perlu penawaran tambahan.
+Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, WhatsApp, SEO dasar, Google Analytics dan Search Console. Untuk paket selain Landing Page, klien menyediakan materi, domain dan hosting sendiri. Khusus Landing Page, sudah termasuk domain 1 tahun (.my.id / .web.id) dan hosting 1 bulan pertama; perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien. Serahkan source code setelah lunas. Desain dari nol, animasi kompleks, integrasi ekstra, tambahan fitur, multibahasa dan copywriting penuh perlu penawaran tambahan.
 
-| Paket | Harga | Hari kerja | Revisi minor | Garansi | Infrastruktur / care minimum |
+| Paket | Harga | Hari kerja | Revisi | Garansi / dukungan | Infrastruktur / care minimum |
 |---|---:|---:|---:|---:|---|
-| Landing Page | 500.000 | 2–3 | 2 | 7 | Static / Basic |
+| Landing Page | 500.000 | 1–3 | Sampai sesuai | Pemeliharaan 1 bulan | Static / Basic |
 | Personal Portfolio | 750.000 | 3–5 | 2 | 7 | Static / Basic |
 | Company Profile · Rekomendasi | 1.500.000 | 5–7 | 3 | 14 | Static / Business |
 | Katalog Produk | 2.000.000 | 7–10 | 3 | 14 | Static / Business |
@@ -19,7 +19,7 @@ Semua paket reguler memakai template sesuai brand, responsive, animasi dasar, Wh
 
 ### Batas tiap paket
 
-- **Landing Page** — 1 halaman, 6 section di luar navbar dan footer, form ke WhatsApp, hover dan scroll sederhana. Tanpa CMS.
+- **Landing Page** — 1 halaman full (maksimal 8 section), waktu pengerjaan 1–3 hari, gratis domain 1 tahun (.my.id / .web.id), gratis hosting 1 bulan pertama, integrasi tombol WhatsApp CTA & formulir kontak, dukungan pemeliharaan 1 bulan, revisi sampai sesuai. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien. Tanpa CMS.
 - **Personal Portfolio** — 3 halaman, 10 karya awal, 3 kategori, galeri lightbox, filter, modal detail, CV, media sosial dan form WhatsApp. Halaman studi kasus individual, blog dan CMS merupakan tambahan.
 - **Company Profile** — 5 halaman fleksibel dengan kompleksitas setara, 8 layanan, 10 proyek, galeri, 6 anggota tim, 6 testimoni, 10 FAQ, Maps 1 lokasi, form WhatsApp dan perapian teks ringan. Detail terpisah dan CMS merupakan tambahan.
 - **Katalog Produk** — 5 halaman utama dan detail bertemplate di luar kuota. Input 30 produk, 5 kategori, 4 foto per produk, SKU, spesifikasi, status manual, varian sederhana tanpa selisih harga, opsi sembunyikan harga, pencarian, filter, sorting, produk terkait dan unggulan, bagikan tautan, pesan WhatsApp berisi produk dan varian. Tanpa CMS, keranjang, checkout, kalkulasi ongkir dan stok otomatis. CMS berbayar mengubah kebutuhan hosting.

@@ -276,7 +276,9 @@ export function OrderArea({ children }: { children: ReactNode }) {
             <CostBreakdown result={result} />
           </div>
           <p className="mt-actions text-help text-text-secondary">
-            {websiteTerms.clientHosting}{" "}
+            {"hostingNote" in website && website.hostingNote
+              ? website.hostingNote
+              : websiteTerms.clientHosting}{" "}
             {result.total === null
               ? "Kami mengirim harga paket, DP, dan termin lewat penawaran."
               : "Estimasi awal. Kami mengonfirmasi harga setelah melihat kebutuhanmu."}

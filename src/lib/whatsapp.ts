@@ -92,13 +92,20 @@ function price(amount: number, minimum: boolean) {
 
 const clientHosting = "Saya menyiapkan domain dan hosting sendiri.";
 
+function hasIncludedInfrastructure(service: object) {
+  return (
+    "includesInitialInfrastructure" in service &&
+    Boolean(service.includesInitialInfrastructure)
+  );
+}
+
 function bundleMessage(context: Extract<WhatsAppContext, { type: "bundle" }>) {
   const result = estimate({ ...context.input, mode: "bundle" });
   const { care } = result;
   if (!care) throw new RangeError("Pilihan Care tidak valid.");
   const lines = [
     `Saya memilih ${result.service.name}.`,
-    clientHosting,
+    ...(hasIncludedInfrastructure(result.service) ? [] : [clientHosting]),
     `Harga jasa awal ${formatRupiah(result.service.price)}${result.discount ? " dengan diskon " + formatRupiah(result.discount) : ""}.`,
     `Saya memilih Care ${care.name} selama ${care.months} bulan seharga ${price(result.prepaidCare, care.kind === "from")}.`,
   ];
@@ -138,7 +145,7 @@ function messageParts(context: ChatContext): string[] {
         throw new RangeError("Paket website tidak valid.");
       return [
         `Saya tertarik paket ${result.service.name} seharga ${formatRupiah(result.service.price)}.`,
-        clientHosting,
+        ...(hasIncludedInfrastructure(result.service) ? [] : [clientHosting]),
         "Bagaimana proses pemesanannya?",
       ];
     }
@@ -194,7 +201,9 @@ function messageParts(context: ChatContext): string[] {
         lines.push(
           `Rekomendasinya ${name}${amount === null ? "" : " dengan estimasi " + price(amount, result.kind === "from") + (care ? " per bulan" : "")}.`,
           ...(input.mode === "service" || input.mode === "bundle"
-            ? [clientHosting]
+            ? "service" in result && hasIncludedInfrastructure(result.service)
+              ? []
+              : [clientHosting]
             : result.notes.map((note) => sentence(note))),
         );
         if (input.mode === "service" && result.dueAtStart !== null)

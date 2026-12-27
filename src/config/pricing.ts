@@ -2,6 +2,7 @@ export const pricingVersion = 5;
 
 export const websiteTerms = {
   clientHosting: "Domain dan hosting kamu siapkan sendiri.",
+  clientHostingExcluded: "Domain dan hosting",
   refundWorkingDays: 7,
   included: [
     "Template sesuai brand dan tampilan responsif",
@@ -10,7 +11,6 @@ export const websiteTerms = {
     "Source code setelah lunas",
   ],
   excluded: [
-    "Domain dan hosting",
     "Materi disediakan klien",
     "Desain dari nol dan animasi kompleks",
     "Integrasi ekstra dan tambahan fitur",
@@ -26,10 +26,15 @@ export type WebsitePackage = {
   recommended: boolean;
   price: number;
   workingDays: readonly [number, number];
-  minorRevisions: number;
-  warrantyDays: number;
+  workingDaysLabel?: string;
+  minorRevisions?: number;
+  revisionsLabel?: string;
+  warrantyDays?: number;
+  supportLabel?: string;
   hosting: "static" | "dynamic";
   minimumCare: "basic" | "business" | "pro";
+  includesInitialInfrastructure?: boolean;
+  hostingNote?: string;
   initialQuota: readonly string[];
   included: readonly string[];
   excluded: readonly string[];
@@ -41,14 +46,29 @@ export const websitePackages = [
     name: "Landing Page",
     recommended: false,
     price: 500_000,
-    workingDays: [2, 3],
-    minorRevisions: 2,
-    warrantyDays: 7,
+    workingDays: [1, 3],
+    workingDaysLabel: "1–3 hari",
+    revisionsLabel: "Sampai sesuai",
+    supportLabel: "1 bulan",
     hosting: "static",
     minimumCare: "basic",
-    initialQuota: ["1 halaman", "6 bagian di luar navigasi dan footer"],
-    included: ["Formulir WhatsApp", "Efek hover dan scroll sederhana"],
-    excluded: ["CMS"],
+    includesInitialInfrastructure: true,
+    hostingNote:
+      "Termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya ditanggung klien.",
+    initialQuota: ["1 halaman full (maksimal 8 section)"],
+    included: [
+      "1 halaman full (maksimal 8 section)",
+      "Waktu pengerjaan 1–3 hari",
+      "Gratis domain 1 tahun (.my.id / .web.id)",
+      "Gratis hosting 1 bulan pertama",
+      "Integrasi tombol WhatsApp CTA & formulir kontak",
+      "Dukungan pemeliharaan 1 bulan",
+      "Revisi sampai sesuai",
+    ],
+    excluded: [
+      "Perpanjangan hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya",
+      "CMS",
+    ],
   },
   {
     id: "personal-portfolio",

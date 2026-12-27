@@ -7,6 +7,7 @@ import {
   studentPackages,
   websitePackages,
   websiteTerms,
+  type WebsitePackage,
 } from "@/config/pricing";
 import { estimate, lowestPrice } from "@/lib/pricing";
 import { BundleOffer, CareCatalog } from "./bundling-catalog";
@@ -24,18 +25,25 @@ import { cn } from "@/lib/utils";
 
 type Package = (typeof websitePackages)[number];
 
-/** Audience, two highlights and a live website of the same kind. */
+/** Audience, card highlights and a live website of the same kind. */
 const summaries: Record<
   Package["id"],
   {
     audience: string;
-    features: [string, string];
+    features: readonly string[];
     example?: { name: string; href: string };
   }
 > = {
   "landing-page": {
     audience: "Untuk promosi satu produk atau acara.",
-    features: ["1 halaman dengan 6 bagian", "Formulir langsung ke WhatsApp"],
+    features: [
+      "1 halaman full (maksimal 8 section)",
+      "Gratis domain 1 tahun (.my.id / .web.id)",
+      "Gratis hosting 1 bulan pertama",
+      "Integrasi tombol WhatsApp CTA & formulir kontak",
+      "Dukungan pemeliharaan 1 bulan",
+      "Revisi sampai sesuai",
+    ],
     example: {
       name: "GoTravel",
       href: "https://gotravel-landing-page.vercel.app",
@@ -74,12 +82,27 @@ const summaries: Record<
 };
 
 function WebsiteCard({ item }: { item: Package }) {
+  const pkg: WebsitePackage = item;
   const { audience, features, example } = summaries[item.id];
   const { total, developmentDP, laterPayments } = estimate({
     mode: "service",
     serviceId: item.id,
   });
-  const days = `${item.workingDays.join("–")} hari kerja`;
+  const days =
+    pkg.workingDaysLabel ?? `${pkg.workingDays.join("–")} hari kerja`;
+  const cardFeatures = pkg.revisionsLabel
+    ? features
+    : [
+        ...features,
+        `Revisi minor ${pkg.minorRevisions}x, garansi ${pkg.warrantyDays} hari`,
+      ];
+  const excludedItems = [
+    ...pkg.excluded,
+    ...(pkg.includesInitialInfrastructure
+      ? []
+      : [websiteTerms.clientHostingExcluded]),
+    ...websiteTerms.excluded,
+  ];
   return (
     <PriceCard
       id={item.id}
@@ -87,16 +110,15 @@ function WebsiteCard({ item }: { item: Package }) {
       audience={audience}
       amount={total}
       recommended={item.recommended}
-      notes={[`Selesai ${days}`]}
+      notes={[
+        pkg.workingDaysLabel ? `Waktu pengerjaan ${days}` : `Selesai ${days}`,
+      ]}
       action={
         <OrderLink service={item.id} className="w-full">
           Pesan {item.name}
         </OrderLink>
       }
-      features={[
-        ...features,
-        `Revisi minor ${item.minorRevisions}x, garansi ${item.warrantyDays} hari`,
-      ]}
+      features={cardFeatures}
     >
       <div className="flex flex-wrap justify-center gap-x-actions @min-[14.5rem]:gap-x-glyph">
         <DetailsDialog
@@ -126,23 +148,28 @@ function WebsiteCard({ item }: { item: Package }) {
             <Facts
               items={[
                 [CalendarDays, "Pengerjaan", days],
-                [PencilRuler, "Revisi minor", `${item.minorRevisions}x`],
-                [ShieldCheck, "Garansi", `${item.warrantyDays} hari kalender`],
+                pkg.revisionsLabel
+                  ? [PencilRuler, "Revisi", pkg.revisionsLabel]
+                  : [PencilRuler, "Revisi minor", `${pkg.minorRevisions}x`],
+                pkg.supportLabel
+                  ? [ShieldCheck, "Pemeliharaan", pkg.supportLabel]
+                  : [
+                      ShieldCheck,
+                      "Garansi",
+                      `${pkg.warrantyDays} hari kalender`,
+                    ],
               ]}
             />
-            <Scope title="Fitur paket" items={item.included} />
+            <Scope title="Fitur paket" items={pkg.included} />
             <Scope
               title="Termasuk di semua paket"
               items={websiteTerms.included}
             />
-            <Scope
-              excluded
-              title="Di luar paket"
-              items={[...item.excluded, ...websiteTerms.excluded]}
-            />
+            <Scope excluded title="Di luar paket" items={excludedItems} />
             <DetailRow title="Pembayaran">
               <div className="grid gap-actions text-text-secondary">
                 <p>{websiteTerms.payment}</p>
+                {pkg.hostingNote && <p>{pkg.hostingNote}</p>}
                 <p>
                   Jika kamu memilih Care, biaya perawatan dibayar penuh di muka.
                 </p>
@@ -191,6 +218,22 @@ export function WebsiteCatalog() {
               <WebsiteCard key={item.id} item={item} />
             ))}
           </PriceCarousel>
+          {websitePackages
+            .filter(
+              (item): item is Package & { hostingNote: string } =>
+                "hostingNote" in item && Boolean(item.hostingNote),
+            )
+            .map((item) => (
+              <p
+                key={item.id}
+                className="mt-field max-w-article text-help text-text-secondary"
+              >
+                <strong className="font-medium text-text">
+                  Ketentuan {item.name}:
+                </strong>{" "}
+                {item.hostingNote}
+              </p>
+            ))}
         </PriceBlock>
         <CustomCatalog />
         <CareCatalog />

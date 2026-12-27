@@ -73,9 +73,23 @@ export default function TermsPage() {
         <PaymentSchedule />
         <p>
           Paket perawatan (Care) dibayar penuh di muka untuk periode yang kamu
-          pilih, terpisah dari DP jasa. Kamu menyediakan sendiri domain dan
-          hosting. Keduanya tidak masuk dalam tagihan vourdev.
+          pilih, terpisah dari DP jasa. Untuk paket selain Landing Page, kamu
+          menyediakan sendiri domain dan hosting. Keduanya tidak masuk dalam
+          tagihan vourdev.
         </p>
+        {websitePackages
+          .filter(
+            (
+              item,
+            ): item is (typeof websitePackages)[number] & {
+              hostingNote: string;
+            } => "hostingNote" in item && Boolean(item.hostingNote),
+          )
+          .map((item) => (
+            <p key={item.id}>
+              Khusus paket {item.name}: {item.hostingNote}
+            </p>
+          ))}
         <p>{studentTerms.payment}</p>
       </Section>
       <Section title="Tahapan dan pelunasan">
@@ -159,7 +173,7 @@ export default function TermsPage() {
                 Revisi
               </th>
               <th scope="col" className="text-end ps-label">
-                Garansi
+                Garansi / dukungan
               </th>
             </tr>
           </thead>
@@ -168,13 +182,22 @@ export default function TermsPage() {
               <tr key={item.id}>
                 <th scope="row">{item.name}</th>
                 <td>
-                  {"minorRevisions" in item
-                    ? `${item.minorRevisions}x`
-                    : "developmentRevisions" in item
-                      ? `${item.developmentRevisions}x`
+                  {"revisionsLabel" in item && item.revisionsLabel
+                    ? item.revisionsLabel
+                    : "minorRevisions" in item &&
+                        item.minorRevisions !== undefined
+                      ? `${item.minorRevisions}x`
+                      : "developmentRevisions" in item
+                        ? `${item.developmentRevisions}x`
+                        : "Sesuai kontrak"}
+                </td>
+                <td className="whitespace-nowrap">
+                  {"supportLabel" in item && item.supportLabel
+                    ? `Pemeliharaan ${item.supportLabel}`
+                    : "warrantyDays" in item
+                      ? `${item.warrantyDays} hari`
                       : "Sesuai kontrak"}
                 </td>
-                <td className="whitespace-nowrap">{item.warrantyDays} hari</td>
               </tr>
             ))}
           </tbody>
@@ -215,8 +238,11 @@ export default function TermsPage() {
       </Section>
       <Section title="Perpanjangan dan ekspor">
         <p>
-          Kamu membeli dan memperpanjang domain serta hosting langsung di
-          penyedia pilihanmu. Kelola akun, pembayaran, dan tanggal jatuh tempo
+          Untuk paket selain Landing Page, kamu membeli dan memperpanjang domain
+          serta hosting langsung di penyedia pilihanmu. Khusus paket Landing
+          Page: Termasuk domain 1 tahun dan hosting bulan pertama. Perpanjangan
+          hosting mulai bulan ke-2 dan perpanjangan domain tahun berikutnya
+          ditanggung klien. Kelola akun, pembayaran, dan tanggal jatuh tempo
           sesuai ketentuan penyedia.
         </p>
         <p>

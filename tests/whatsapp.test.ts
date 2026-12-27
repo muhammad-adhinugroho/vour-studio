@@ -36,6 +36,10 @@ it.each([
     ["Company Profile", "Rp 1.500.000", "domain dan hosting sendiri"],
   ],
   [
+    { type: "website", serviceId: "landing-page" },
+    ["Landing Page", "Rp 500.000"],
+  ],
+  [
     { type: "custom", serviceId: "pwa-upgrade", goal: special },
     ["Upgrade PWA", "mulai Rp 2.000.000", special],
   ],
@@ -150,6 +154,19 @@ it("omits private paths and empty fields", () => {
   expect(
     decoded({ type: "student", serviceId: "student-basic", template: special }),
   ).toContain(special);
+});
+
+it("omits client-supplied hosting wording for Landing Page", () => {
+  expect(decoded({ type: "website", serviceId: "landing-page" })).not.toContain(
+    "domain dan hosting sendiri",
+  );
+  expect(
+    decoded({
+      type: "widget",
+      goal: "promosi produk",
+      input: { mode: "service", serviceId: "landing-page" },
+    }),
+  ).not.toContain("domain dan hosting sendiri");
 });
 
 it("keeps the monthly minimum for Care in a widget", () => {

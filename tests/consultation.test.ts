@@ -5,18 +5,42 @@ import { needs, recommend } from "../src/lib/consultation";
 vi.mock("server-only", () => ({}));
 
 it.each([
-  ["landing-page", "Landing Page", "500.000", "250.000"],
-  ["company-profile", "Company Profile", "1.500.000", "750.000"],
-  ["katalog-produk", "Katalog Produk", "2.000.000", "1.000.000"],
-  ["toko-online", "Toko Online", "5.500.000", "2.200.000"],
+  [
+    "landing-page",
+    "Landing Page",
+    "500.000",
+    "250.000",
+    "Termasuk domain 1 tahun dan hosting bulan pertama",
+  ],
+  [
+    "company-profile",
+    "Company Profile",
+    "1.500.000",
+    "750.000",
+    "Domain dan hosting kamu siapkan sendiri",
+  ],
+  [
+    "katalog-produk",
+    "Katalog Produk",
+    "2.000.000",
+    "1.000.000",
+    "Domain dan hosting kamu siapkan sendiri",
+  ],
+  [
+    "toko-online",
+    "Toko Online",
+    "5.500.000",
+    "2.200.000",
+    "Domain dan hosting kamu siapkan sendiri",
+  ],
 ])(
   "recommends %s at its service price with the correct deposit",
-  (need, name, service, dp) => {
+  (need, name, service, dp, hostingDetail) => {
     const result = recommend(need);
     expect(result.name).toBe(name);
     expect(result.price).toContain(service);
     expect(result.detail).toContain(dp);
-    expect(result.detail).toContain("Domain dan hosting kamu siapkan sendiri");
+    expect(result.detail).toContain(hostingDetail);
     expect(result.chat.message).toContain(service);
     expect(result.chat.message).toContain(dp);
   },
